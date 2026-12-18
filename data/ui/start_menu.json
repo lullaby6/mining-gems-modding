@@ -37,17 +37,24 @@
         "shadow_offset": [0, 6],
         "line_spacing": -18,
         "y": 0.16,
-        "y_with_mods": 0.08,
         "wobble_amplitude": 4,
         "wobble_speed": 2
     },
     "buttons": {
         "y": 0.40,
         "spacing": 68,
-        "y_with_mods": 0.31,
-        "spacing_with_mods": 68,
         "icon_size": 22,
-        "icon_color": [255, 214, 120]
+        "icon_color": [255, 214, 120],
+        "compact": {
+            "y": 0.395,
+            "spacing": 57,
+            "font_size": 20,
+            "padding_x": 20,
+            "padding_y": 10,
+            "min_width": 318,
+            "icon_size": 19,
+            "icon_spacing": 16
+        }
     },
     "footer": {
         "font_size": 12,
