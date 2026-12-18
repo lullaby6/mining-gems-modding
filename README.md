@@ -2,6 +2,8 @@
 
 Mods live in the `mods/` folder next to the game executable (or in the project root when running from source). Each mod is its own folder with a `mod.json` file at the top.
 
+Reference repository: https://github.com/lullaby6/mining-gems-modding — browse all vanilla `data/` configs, `src/` scripts, example mods, language files, and asset/sound paths to see how base game features work.
+
 > Note: LAN multiplayer does not support mods yet. Hosting or joining a LAN game always runs with mods disabled.
 
 ## Folder layout
@@ -154,22 +156,22 @@ or a list to combine base scripts with your own:
 
 Script paths are relative to `src/<kind>/`. The loader checks your mod's `src/` first, then falls back to the base game's `src/`. So `["throwable", "bloody_dagger"]` on an item uses the base game's `throwable` script plus your `mods/bloody_dagger/src/items/bloody_dagger.py`.
 
-If you want to see how any vanilla item, block, liquid, or enemy works, check the base scripts under `src/items/`, `src/blocks/`, `src/liquids/`, and `src/entities/`.
+If you want to see how any vanilla item, block, liquid, structure, or enemy works, check the base scripts under `src/items/`, `src/blocks/`, `src/liquids/`, `src/entities/`, and `src/world/` in the [modding reference repo](https://github.com/lullaby6/mining-gems-modding).
 
 ### Useful hooks
 
 - **Items**:
   - `on_image(item, surface)` -> return a modified `pygame.Surface` (e.g. using `art.tint_surface(surface, (220, 34, 34), 0.8)`).
   - `on_hit(item, attacker, target, damage, crit)` -> runs when a melee hit lands.
-  - `use(item, player)` -> right-click / use action.
-  - `on_equip(item, player)` / `on_tick(item, player, dt)` / `on_hurt(item, player, amount)` / `on_dash(item, player)` -> charm hooks.
+  - `on_use(item, player)` / `on_primary(item, player)` / `on_select(item, player, slot)` / `trajectory_spec(item, player)`.
+  - `on_charm_update(item, player, dt)` / `on_charm_damaged(item, player, amount)` / `charm_overlay(item, player)` -> charm hooks.
 - **Entities & projectiles**:
   - `on_image(entity_def, surface)` -> modify the entity sprite in code.
   - `on_hit(entity_def, projectile, target, damage, crit)` -> runs when an `Arrow` projectile hits a target.
 - **Blocks**:
-  - `on_place`, `on_break`, `on_step`, `on_touch`, `on_interact`, `on_tick`.
+  - `on_tick`, `on_mined`, `on_placed`, `on_overlap`, `on_ceiling_hit`, `on_land_hit`, `on_land_damage`, `mine_rate`.
 - **Liquids**:
-  - `on_enter(liquid, entity)`, `on_stay(liquid, entity, dt)`.
+  - `on_entity_touch(liquid, entity, dt)`, `on_item_touch(liquid, drop)`, `on_wet_block(liquid, world, tx, ty, block)`, `on_contact(liquid, liquids, tx, ty, ox, oy, other)`.
 
 ### Status effects on creatures
 
