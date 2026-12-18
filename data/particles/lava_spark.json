@@ -1,0 +1,15 @@
+{
+    "id": "lava_spark",
+    "tags": ["fire"],
+    "count": 3,
+    "shape": "square",
+    "size": [0.5, 1],
+    "colors": [[255, 200, 80], [255, 130, 40], [230, 70, 25]],
+    "speed": [35, 85],
+    "angle": [235, 305],
+    "gravity": 300,
+    "life": [0.4, 0.9],
+    "shrink": true,
+    "fade": true,
+    "spread": 2
+}

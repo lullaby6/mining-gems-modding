@@ -1,0 +1,27 @@
+{
+    "id": "boomerang",
+    "name": "items.boomerang",
+    "description": "items.boomerang.description",
+    "tags": [
+        "weapon",
+        "uncommon",
+        "usable",
+        "ranged",
+        "throwable"
+    ],
+    "image": "item/boomerang.png",
+    "category": "weapon",
+    "rarity": "uncommon",
+    "stack": 1,
+    "held_scale": 1.25,
+    "boomerang": {
+        "entity": "thrown_boomerang"
+    },
+    "cooldown": "boomerang_cooldown",
+    "sounds": {
+        "pickup": "pickup",
+        "use": "swing",
+        "catch": "pickup"
+    },
+    "script": "boomerang"
+}

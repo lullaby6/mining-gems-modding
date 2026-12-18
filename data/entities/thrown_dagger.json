@@ -1,0 +1,79 @@
+{
+    "id": "thrown_dagger",
+    "class": "Arrow",
+    "script": "arrow",
+    "name": "items.dagger",
+    "tags": [
+        "projectile",
+        "thrown",
+        "no_flip",
+        "hires"
+    ],
+    "image": "item/dagger.png",
+    "image_angle": 45,
+    "tip": 6,
+    "size": [
+        12,
+        12
+    ],
+    "z": 6,
+    "own_flight": true,
+    "max_fall": 520,
+    "flight_life": 8,
+    "blink": {
+        "last": 1.5,
+        "speed": 10
+    },
+    "embed": 4,
+    "water": {
+        "drag": 6,
+        "sink_speed": 28,
+        "turn": 3
+    },
+    "web": {
+        "drag": 14
+    },
+    "hit_particles": "hit",
+    "stick_particles": "mining_chips",
+    "gravity_scale": 0.35,
+    "damage": 2,
+    "knockback": [
+        160,
+        110
+    ],
+    "stuck_life": 120,
+    "pickup": {
+        "item": "dagger",
+        "range": 10,
+        "particles": "item_pickup"
+    },
+    "on_hit": "bounce",
+    "bounce": {
+        "speed": [
+            50,
+            90
+        ],
+        "lift": [
+            110,
+            150
+        ],
+        "gravity_scale": 0.8
+    },
+    "in_creature": {
+        "depth": 3,
+        "time": 4,
+        "floor_life": 120,
+        "fall": {
+            "speed": [
+                40,
+                90
+            ],
+            "gravity_scale": 0.6
+        }
+    },
+    "sounds": {
+        "stick": "pick_stick",
+        "burn": "item_burn",
+        "bounce": "hit"
+    }
+}

@@ -1,0 +1,23 @@
+{
+    "id": "charm_hiveblood",
+    "name": "items.charm_hiveblood",
+    "description": "items.charm_hiveblood.description",
+    "tags": ["charm", "epic", "health"],
+    "category": "charm",
+    "rarity": "epic",
+    "image": "item/charms/hiveblood.png",
+    "stack": 1,
+    "held_scale": 1.15,
+    "particle_color": [240, 174, 62],
+    "charm": {
+        "hiveblood": {
+            "delay": 10,
+            "amount": 1,
+            "particles": "charm_hive_heal",
+            "number_color": [255, 206, 86],
+            "sound": "heart_up"
+        }
+    },
+    "sounds": {"pickup": "pickup_gem"},
+    "script": ["charm", "charms/hiveblood"]
+}

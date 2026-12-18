@@ -1,0 +1,196 @@
+{
+    "z": 10,
+    "margin": 12,
+    "stats": {
+        "font_size": 18,
+        "icon_size": 18,
+        "padding": [12, 8],
+        "gap": 22,
+        "icon_gap": 8,
+        "text_color": [255, 238, 212],
+        "health": {"icon": "heart", "color": [236, 72, 72]},
+        "breath": {"icon": "lungs", "color": [120, 200, 255]},
+        "stamina": {"icon": "bolt", "color": [250, 204, 84], "low_color": [236, 110, 72], "low": 0.3},
+        "depth": {"icon": "depth", "color": [222, 186, 132]}
+    },
+    "toasts": {
+        "font_size": 14,
+        "icon_size": 18,
+        "padding": [10, 6],
+        "gap": 8,
+        "icon_gap": 8,
+        "spacing": 6,
+        "count_color": [255, 214, 60],
+        "text_color": [255, 238, 212],
+        "duration": 3.0,
+        "fade": 0.6,
+        "slide": 0.15,
+        "merge_window": 2.5,
+        "max": 5,
+        "rarity": {
+            "common": {"duration": 3.0, "color": [255, 238, 212]},
+            "uncommon": {"duration": 3.5, "color": [255, 200, 130]},
+            "rare": {"duration": 4.5, "color": "item", "mix": 0.4},
+            "epic": {"duration": 6.0, "color": "item", "mix": 0.25}
+        },
+        "warning": {"icon": "warning", "icon_color": [255, 120, 90], "color": [255, 190, 170], "duration": 2.5}
+    },
+    "vignette": {
+        "inner": 0.45,
+        "power": 1.8,
+        "pulse_depth": 0.3,
+        "health": {"below": 0.34, "color": [190, 16, 16], "alpha": [70, 170], "pulse": [1.6, 3.2]},
+        "breath": {"below": 0.4, "color": [30, 90, 210], "alpha": [40, 140], "pulse": [1.0, 1.0]},
+        "fade_speed": 3.0
+    },
+    "effects": {
+        "font_size": 14,
+        "icon_size": 18,
+        "padding": [10, 6],
+        "icon_gap": 8,
+        "line_gap": 6,
+        "margin_top": 8,
+        "text_color": [255, 238, 212]
+    },
+    "charms": {
+        "z": 8,
+        "margin_top": 6,
+        "padding": [8, 6],
+        "slot_size": 28,
+        "slot_gap": 6,
+        "icon_size": 24,
+        "cooldown_color": [255, 255, 255, 130],
+        "hive_color": [255, 206, 72, 135],
+        "fury_color": [236, 62, 54],
+        "fury_pulse": 4.0
+    },
+    "hotbar": {
+        "z": 5,
+        "slot_size": 46,
+        "slot_gap": 4,
+        "icon_size": 28,
+        "margin_bottom": 12,
+        "count": {"font_size": 12, "color": [255, 255, 255], "shadow_color": [20, 12, 6], "margin": [4, 2]},
+        "key": {"font_size": 10, "color": [255, 255, 255], "shadow_color": [20, 12, 6], "alpha": 130, "margin": [4, 3]},
+        "slot": {"noise": true, "color": [28, 18, 11, 220], "border_color": [96, 66, 40], "border_width": 2,
+                 "border_radius": 3},
+        "selected": {"noise": true, "color": [66, 45, 28, 240], "border_color": [255, 214, 96], "border_width": 3,
+                     "border_radius": 3}
+    },
+    "held_info": {
+        "z": 6,
+        "gap": 10,
+        "hold": 2.4,
+        "fade": 0.6,
+        "name_size": 15,
+        "shadow_color": [18, 10, 5]
+    },
+    "seed": {
+        "icon": "seed",
+        "color": [140, 208, 108],
+        "font_size": 12,
+        "icon_size": 14,
+        "padding": [10, 6],
+        "icon_gap": 8,
+        "text_color": [222, 200, 172]
+    },
+    "speech": {
+        "font_size": 13, "width": 260, "padding": [10, 7], "line_gap": 2, "gap": 8,
+        "color": [255, 238, 212], "shadow_color": [24, 12, 4], "fade": 0.4,
+        "prompt": {"font_size": 12, "color": [255, 214, 120], "icon": "comment", "icon_size": 12, "icon_gap": 6,
+                   "padding": [8, 5]}
+    },
+    "wheel": {
+        "z": 6, "hold": 0.18, "radius": 64, "dead_zone": 22, "start_angle": -90,
+        "slot_size": 40, "icon_size": 26, "selected_scale": 1.15,
+        "backdrop": {"radius": 96, "color": [12, 7, 4, 140]},
+        "label": {"font_size": 14, "color": [255, 238, 212], "shadow_color": [24, 12, 4], "gap": 14},
+        "open_sound": "inventory_open", "hover_sound": "hotbar_select"
+    },
+    "boss_bar": {
+        "z": 7, "width": 380, "margin_top": 12, "padding": [12, 8], "gap": 6,
+        "font_size": 14, "icon": "skull", "icon_size": 14, "icon_gap": 8,
+        "name_color": [255, 214, 150], "shadow_color": [24, 12, 4],
+        "pixel": 3, "bar_height": 6, "fill_enraged": [232, 92, 30], "flash": [255, 255, 255],
+        "bar": {"outline": [24, 12, 6], "back": [58, 28, 22], "fill": [196, 42, 36], "trail": [240, 200, 160],
+                "light": 0.35, "shade": -0.35, "segments": 10, "mark": [255, 226, 180]},
+        "slide": 0.45, "trail_delay": 0.35, "trail_speed": 0.55,
+        "flash_time": 0.1, "hit_shake": 3, "shake_time": 0.18,
+        "title": {"font_size": 34, "sub_size": 15, "color": [255, 226, 180], "sub_color": [214, 180, 140],
+                  "shadow_color": [24, 12, 4], "y": 0.26, "gap": 6, "fade_in": 0.35, "hold": 1.7, "fade_out": 0.6,
+                  "line": [196, 42, 36], "line_width": 220}
+    },
+    "temple_bar": {
+        "z": 7, "width": 360, "margin_top": 12, "padding": [12, 8], "gap": 6,
+        "font_size": 14, "sub_size": 12, "icon": "skull", "icon_size": 14, "icon_gap": 8,
+        "name_color": [255, 214, 150], "sub_color": [224, 192, 160], "shadow_color": [24, 12, 4],
+        "pixel": 3, "bar_height": 6, "fill_wave": [232, 148, 52], "flash": [255, 255, 255],
+        "bar": {"outline": [24, 12, 6], "back": [58, 28, 22], "fill": [214, 58, 72], "trail": [248, 206, 150],
+                "light": 0.35, "shade": -0.35, "segments": 8},
+        "slide": 0.4, "trail_delay": 0.3, "trail_speed": 0.65,
+        "flash_time": 0.1, "hit_shake": 2.5, "shake_time": 0.15,
+        "title": {"font_size": 32, "sub_size": 15, "color": [255, 214, 136], "sub_color": [242, 152, 138],
+                  "shadow_color": [24, 12, 4], "y": 0.25, "gap": 6, "fade_in": 0.3, "hold": 1.8, "fade_out": 0.55,
+                  "line": [214, 58, 72], "line_width": 220}
+    },
+    "notice": {
+        "duration": 5.0,
+        "kinds": {
+            "biome_locked": {"icon": "lock", "color": [255, 150, 120], "sound": "ui_warning"},
+            "boss_defeated": {"icon": "skull", "color": [255, 214, 60], "sound": "chest_open"},
+            "boss_final": {"icon": "skull", "color": [255, 214, 60], "sound": "chest_open"},
+            "last_tool": {"icon": "warning", "color": [255, 170, 90], "sound": "ui_failure"},
+            "keep_item": {"icon": "warning", "color": [255, 170, 90], "sound": "ui_failure"},
+            "whistle_failed": {"icon": "bullhorn", "color": [255, 170, 90], "sound": "ui_failure"},
+            "max_hearts": {"icon": "heart", "color": [255, 110, 120], "sound": "ui_failure"},
+            "tutorial_abandoned": {"icon": "comment", "color": [255, 170, 90], "sound": "ui_warning"},
+            "lan_join": {"icon": "users", "color": [146, 232, 162], "sound": "ui_click"},
+            "lan_leave": {"icon": "users", "color": [255, 170, 110], "sound": "ui_back"},
+            "lan_boss_tp": {"icon": "skull", "color": [255, 130, 100], "sound": "ui_warning"},
+            "lan_revive": {"icon": "heart", "color": [146, 232, 162], "sound": "chest_open"},
+            "temple_cleared": {"icon": "gem", "color": [255, 214, 72], "sound": "chest_open"},
+            "lan_temple_tp": {"icon": "warning", "color": [255, 130, 100], "sound": "ui_warning"},
+            "miner_died": {"icon": "skull", "color": [255, 120, 110], "sound": "player_death"},
+            "miner_no_coins": {"icon": "coins", "color": [255, 170, 90], "sound": "ui_failure"},
+            "miner_limit": {"icon": "users", "color": [255, 170, 90], "sound": "ui_failure"}
+        }
+    },
+    "player_bar": {
+        "width": 14, "height": 4, "gap": 1,
+        "tag": {"font_size": 12, "shadow": [20, 12, 6], "above": 6},
+        "style": {"outline": [20, 12, 6], "back": [58, 28, 22], "fill": [226, 64, 64], "trail": [240, 200, 160],
+                  "light": 0.35, "shade": -0.35}
+    },
+    "party": {
+        "margin_top": 10,
+        "font_size": 12,
+        "icon_size": 12,
+        "gap": 10,
+        "icon_gap": 5,
+        "padding": [10, 6],
+        "name_color": [242, 230, 214],
+        "me_color": [116, 224, 255],
+        "host_color": [255, 206, 92],
+        "status_color": [216, 194, 168],
+        "dead_color": [180, 140, 140],
+        "hp_color": [255, 116, 116],
+        "ping": {
+            "good": 60,
+            "warn": 140,
+            "good_color": [146, 232, 162],
+            "warn_color": [250, 204, 84],
+            "bad_color": [255, 116, 116]
+        }
+    },
+    "spectator": {
+        "y": 56,
+        "font_size": 16,
+        "hint_size": 12,
+        "color": [255, 224, 150],
+        "hint_color": [196, 168, 138],
+        "icon": "eye",
+        "icon_size": 16,
+        "icon_gap": 8,
+        "padding": [16, 10]
+    }
+}

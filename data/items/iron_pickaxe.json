@@ -1,0 +1,38 @@
+{
+    "id": "iron_pickaxe",
+    "name": "items.iron_pickaxe",
+    "tags": ["tool", "usable", "mining_tool"],
+    "image": "item/iron_pickaxe.png",
+    "category": "tool",
+    "held_scale": 1.5,
+    "tool": "pickaxe",
+    "mining_speed": 1.0,
+    "damage": 1,
+    "knockback": [
+        170,
+        130
+    ],
+    "attack_cooldown": 0.4,
+    "swing_time": 0.22,
+    "hit_stop": 0.05,
+    "hit_shake": {
+        "intensity": 1.5,
+        "duration": 0.1,
+        "decay": true
+    },
+    "stack": 1,
+    "sounds": {
+        "swing": "swing",
+        "hit": "hit",
+        "stick": "pick_stick",
+        "slip": "pick_slip"
+    },
+    "script": null,
+    "attack": {
+        "reach": 3.0,
+        "cone": 35,
+        "slash": "particle/slash.png",
+        "slash_angle": 0,
+        "slash_life": 0.16
+    }
+}

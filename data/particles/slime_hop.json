@@ -1,0 +1,15 @@
+{
+    "id": "slime_hop",
+    "tags": ["creature"],
+    "count": 6,
+    "shape": "square",
+    "size": [1.5, 1.5],
+    "colors": [[110, 210, 100], [70, 160, 70]],
+    "speed": [20, 50],
+    "angle": [170, 370],
+    "gravity": 200,
+    "drag": 2,
+    "life": [0.25, 0.45],
+    "shrink": false,
+    "spread": 4
+}

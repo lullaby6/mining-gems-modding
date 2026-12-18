@@ -1,0 +1,65 @@
+{
+    "id": "hornet",
+    "class": "Hornet",
+    "script": "hornet",
+    "name": "entities.hornet",
+    "tags": ["enemy", "flying"],
+
+    "image": "entity/hornet.png",
+    "image_offset": [-3, -4],
+    "size": [10, 8],
+    "corner_radius": 1,
+    "mass": 0.5,
+    "friction": 0,
+    "gravity_scale": 0,
+    "track_radius": 4,
+
+    "health": 1,
+    "damage": 2,
+    "contact_damage": "lunge",
+    "contact_knockback": [180, 120],
+    "invulnerability": 0.3,
+    "knockback_stun": 0.35,
+    "hurt_blink": {"color": [255, 40, 40, 170], "speed": 10},
+    "hit_color": [230, 170, 40],
+    "blood": {"color": [200, 190, 60], "stains": [1, 1]},
+    "hit_particles": "hit",
+    "death_particles": "bat_death",
+    "sounds": {"hurt": "bat_hurt", "death": "bat_death", "attack": "bat_attack"},
+    "death_animation": {"duration": 0.6, "spin": 120, "hop": 50, "flash": [255, 255, 255, 200]},
+
+    "motion": {
+        "speed": 70,
+        "accel": 600,
+        "slow_radius": 12,
+        "turn_speed": 8,
+        "bob": 22,
+        "bob_speed": 9
+    },
+
+    "ai": {
+        "follow_range": 13,
+        "stop_follow_range": 20,
+        "repath_interval": 0.3,
+        "max_nodes": 500,
+        "hover": 3.5,
+        "hover_slack": 1.5,
+        "lunge_range": 4.2,
+        "attack_cooldown": 0.6,
+        "charge": {"back_speed": 28, "speed": 210},
+        "telegraph": {"windup": 0.55, "lunge": 0.35, "rest": 1.6},
+        "wander": {"walk": [1, 2.5], "idle": [0.5, 1.5], "radius": 5, "attempts": 8}
+    },
+
+    "spawn": {
+        "on": "air",
+        "chance": 0.4,
+        "interval": 12,
+        "max_alive": 1,
+        "min_distance": 14,
+        "max_distance": 30,
+        "min_depth": 70,
+        "attempts": 30,
+        "despawn_distance": 60
+    }
+}

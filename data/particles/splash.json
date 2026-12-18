@@ -1,0 +1,15 @@
+{
+    "id": "splash",
+    "tags": ["liquid"],
+    "count": 12,
+    "shape": "square",
+    "size": [0.5, 1],
+    "colors": "block",
+    "speed": [40, 120],
+    "angle": [215, 325],
+    "gravity": 520,
+    "drag": 0.5,
+    "life": [0.3, 0.6],
+    "shrink": false,
+    "spread": 3
+}

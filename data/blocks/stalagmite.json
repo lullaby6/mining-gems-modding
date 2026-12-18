@@ -1,0 +1,60 @@
+{
+    "id": "stalagmite",
+    "name": "blocks.stalagmite",
+    "tags": ["decoration", "stalagmite", "natural"],
+    "image": "block/stalactite.png",
+    "image_flip": [false, true],
+    "flip": "none",
+    "solid": true,
+    "see_through": true,
+    "breaks_in_liquid": true,
+    "breakable": true,
+    "mine_time": 0.3,
+    "particle_color": [
+        120,
+        116,
+        112
+    ],
+    "break_particles": "debris",
+    "mine_particles": "mining_chips",
+    "mine_particle_interval": 0.07,
+    "decoration": {
+        "spawn": "floor",
+        "per_1000": 40,
+        "min_depth": 6,
+        "clearance": 1,
+        "cluster": [
+            1,
+            4
+        ],
+        "on": [
+            "stone",
+            "deepslate",
+            "andesite",
+            "granite",
+            "diorite",
+            "obsidian"
+        ],
+        "body": {
+            "block": "stalagmite_body",
+            "count": [
+                0,
+                2
+            ]
+        }
+    },
+    "sounds": {
+        "mine": "mine_rock",
+        "break": "rock_collapse"
+    },
+    "script": "spike",
+    "needs_support": "below",
+    "spike": {
+        "side": "top",
+        "min_height": 0.8,
+        "damage": 1,
+        "per_block": 0.4,
+        "max_damage": 4,
+        "knockback": [110, 140]
+    }
+}

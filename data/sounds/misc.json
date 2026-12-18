@@ -1,0 +1,22 @@
+{
+    "splash": {
+        "files": ["misc/splash_1.ogg", "misc/splash_2.ogg", "misc/splash_3.ogg"],
+        "volume": 0.45
+    },
+    "swim": {
+        "files": ["misc/swim_1.ogg"],
+        "volume": 0.3,
+        "cooldown": 0.25
+    },
+    "lava_burn": {
+        "files": ["misc/lava_burn_1.ogg", "misc/lava_burn_2.ogg", "misc/lava_burn_3.ogg"],
+        "volume": 0.5,
+        "cooldown": 0.3
+    },
+    "sizzle": {
+        "files": ["misc/sizzle_1.ogg", "misc/sizzle_2.ogg", "misc/sizzle_3.ogg"],
+        "volume": 0.35,
+        "cooldown": 0.2,
+        "max_instances": 2
+    }
+}

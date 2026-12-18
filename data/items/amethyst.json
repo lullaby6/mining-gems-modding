@@ -1,0 +1,14 @@
+{
+    "id": "amethyst",
+    "name": "items.amethyst",
+    "tags": ["ore", "rare", "sellable", "gem"],
+    "category": "ore",
+    "rarity": "rare",
+    "image": ["block/stone.png", "block/amethyst.png", "block/block_outline.png"],
+    "stack": 999,
+    "particle_color": [135, 29, 213],
+    "sounds": {"pickup": "pickup_gem"},
+    "script": null,
+    "value": 5,
+    "sell_lot": 32
+}

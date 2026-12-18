@@ -1,0 +1,19 @@
+{
+    "id": "thrown_torch",
+    "class": "ThrownBlock",
+    "script": "thrown_block",
+    "name": "items.torch",
+    "tags": ["thrown", "hires"],
+    "image": "block/torch.png",
+    "size": [8, 8],
+    "places": "torch",
+    "item": "torch",
+    "own_flight": true,
+    "gravity_scale": 0.55,
+    "max_fall": 520,
+    "spin": 540,
+    "flight_life": 6,
+    "flame_at": [-0.5, -1.5],
+    "flame": {"particles": "fire", "interval": 0.1},
+    "trail": {"particles": "fire_trail", "interval": 0.025, "min_speed": 60}
+}

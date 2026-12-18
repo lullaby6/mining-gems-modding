@@ -1,0 +1,22 @@
+{
+    "id": "charm_fury_of_the_fallen",
+    "name": "items.charm_fury_of_the_fallen",
+    "description": "items.charm_fury_of_the_fallen.description",
+    "tags": ["charm", "epic", "combat"],
+    "category": "charm",
+    "rarity": "epic",
+    "image": "item/charms/fury_of_the_fallen.png",
+    "stack": 1,
+    "held_scale": 1.15,
+    "particle_color": [224, 82, 58],
+    "charm": {
+        "fury": {
+            "at_health": 1,
+            "damage_mult": 1.75,
+            "particles": "charm_fury",
+            "interval": 0.12
+        }
+    },
+    "sounds": {"pickup": "pickup_gem"},
+    "script": ["charm", "charms/fury"]
+}

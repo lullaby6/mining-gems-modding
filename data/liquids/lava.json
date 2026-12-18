@@ -1,0 +1,45 @@
+{
+    "id": "lava",
+    "name": "liquids.lava",
+    "tags": ["liquid", "hot"],
+    "image": "block/lava.png",
+    "top": "block/lava_top.png",
+    "alpha": 235,
+    "interval": 3,
+    "particle_color": [235, 80, 25],
+    "drown": true,
+    "damage": 3,
+    "burns_items": true,
+    "burn_particles": "burn",
+    "light": {"radius": 56, "color": [255, 110, 40], "intensity": 0.75, "falloff": 1.8, "flicker": 0.04, "flicker_speed": 2},
+    "light_spacing": 4,
+    "glow": [255, 255, 255],
+    "physics": {
+        "min_depth": 0.2,
+        "gravity": 0.25,
+        "max_fall": 25,
+        "dive_fall": 45,
+        "max_rise": 60,
+        "max_speed_x": 22,
+        "brake": 4000
+    },
+    "swim": {
+        "speed": 40,
+        "accel": 400,
+        "jump": 0.8,
+        "jump_cooldown": 0.4
+    },
+    "splash": {"particles": "splash", "min_speed": 40},
+    "sparks": {"particles": "lava_spark", "chance": 0.12},
+    "contact": {
+        "water": {"block": "stone", "min_amount": 32, "particles": "burn", "sound": "sizzle"}
+    },
+    "pools": {
+        "per_1000_cave": 2.5,
+        "size": [20, 120],
+        "surface": [96, 255],
+        "depth": [25, 1000]
+    },
+    "sounds": {"splash": "lava_burn", "burn": "lava_burn", "burn_item": "item_burn"},
+    "script": ["burn", "contact"]
+}

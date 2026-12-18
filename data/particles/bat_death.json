@@ -1,0 +1,15 @@
+{
+    "id": "bat_death",
+    "tags": ["death"],
+    "count": 12,
+    "shape": "square",
+    "size": [1, 2],
+    "colors": "block",
+    "speed": [30, 110],
+    "angle": [180, 360],
+    "gravity": 450,
+    "drag": 0.8,
+    "life": [0.4, 0.8],
+    "shrink": false,
+    "spread": 4
+}

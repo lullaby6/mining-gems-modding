@@ -1,0 +1,22 @@
+{
+    "id": "temple_chest_locked",
+    "name": "blocks.temple_chest_locked",
+    "tags": ["container", "temple", "unbreakable", "light"],
+    "image": "block/chest.png",
+    "solid": false,
+    "breakable": false,
+    "mine_time": 15,
+    "particle_color": [220, 88, 68],
+    "light": {
+        "radius": 40,
+        "color": [255, 92, 68],
+        "intensity": 0.78,
+        "falloff": 1.5,
+        "flicker": 0.12,
+        "flicker_speed": 6.5
+    },
+    "sounds": {
+        "mine": "mine_rock"
+    },
+    "script": null
+}

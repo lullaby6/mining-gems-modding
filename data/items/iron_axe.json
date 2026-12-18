@@ -1,0 +1,41 @@
+{
+    "id": "iron_axe",
+    "name": "items.iron_axe",
+    "tags": ["weapon", "usable", "melee"],
+    "image": "item/iron_axe.png",
+    "tool": "axe",
+    "mining_speed": 0.6,
+    "image_flip": [
+        true,
+        false
+    ],
+    "category": "weapon",
+    "held_scale": 1.5,
+    "held_angle": 90,
+    "damage": 3,
+    "knockback": [
+        220,
+        150
+    ],
+    "attack_cooldown": 0.55,
+    "swing_time": 0.22,
+    "hit_stop": 0.05,
+    "hit_shake": {
+        "intensity": 1.5,
+        "duration": 0.1,
+        "decay": true
+    },
+    "attack": {
+        "reach": 3.6,
+        "cone": 40,
+        "slash": "particle/slash.png",
+        "slash_angle": 0,
+        "slash_life": 0.16
+    },
+    "stack": 1,
+    "sounds": {
+        "swing": "swing",
+        "hit": "hit"
+    },
+    "script": null
+}

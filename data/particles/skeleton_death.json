@@ -1,0 +1,15 @@
+{
+    "id": "skeleton_death",
+    "tags": ["death"],
+    "count": 16,
+    "shape": "square",
+    "size": [1, 2.5],
+    "colors": "block",
+    "speed": [40, 130],
+    "angle": [180, 360],
+    "gravity": 650,
+    "drag": 0.4,
+    "life": [0.5, 0.9],
+    "shrink": false,
+    "spread": 5
+}

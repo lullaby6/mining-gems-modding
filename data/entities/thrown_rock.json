@@ -1,0 +1,23 @@
+{
+    "id": "thrown_rock",
+    "class": "ThrownRock",
+    "script": "thrown_rock",
+    "name": "items.rock",
+    "tags": ["thrown", "hires"],
+    "image": "item/rock.png",
+    "size": [8, 8],
+    "z": 6,
+    "own_flight": true,
+    "gravity_scale": 0.55,
+    "max_fall": 520,
+    "spin": 540,
+    "flight_life": 6,
+    "damage": 1,
+    "knockback": [110, 80],
+    "particle_color": [88, 88, 88],
+    "hit_particles": "hit",
+    "break_particles": "debris",
+    "sounds": {
+        "break": "rock_collapse"
+    }
+}

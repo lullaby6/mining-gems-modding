@@ -1,0 +1,13 @@
+{
+    "id": "web_trail",
+    "tags": ["creature"],
+    "count": 1,
+    "shape": "square",
+    "size": [1, 1.5],
+    "colors": [[235, 235, 242], [200, 200, 214]],
+    "speed": [5, 20],
+    "angle": [0, 360],
+    "gravity": 40,
+    "life": [0.2, 0.4],
+    "shrink": true
+}

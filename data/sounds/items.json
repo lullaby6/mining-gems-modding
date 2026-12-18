@@ -1,0 +1,86 @@
+{
+    "pickup": {
+        "files": ["items/pickup_1.ogg", "items/pickup_2.ogg", "items/pickup_3.ogg", "items/pickup_4.ogg"],
+        "volume": 0.35,
+        "cooldown": 0.06
+    },
+    "pickup_ore": {
+        "files": ["items/pickup_ore_1.ogg", "items/pickup_ore_2.ogg", "items/pickup_ore_3.ogg"],
+        "volume": 0.4,
+        "cooldown": 0.08,
+        "max_instances": 2
+    },
+    "pickup_gem": {
+        "files": ["items/pickup_gem_1.ogg"],
+        "volume": 0.4,
+        "cooldown": 0.12,
+        "max_instances": 2
+    },
+    "pickup_bottle": {
+        "files": ["items/pickup_bottle_1.ogg", "items/pickup_bottle_2.ogg"],
+        "volume": 0.4,
+        "cooldown": 0.08,
+        "max_instances": 2
+    },
+    "heart_up": {
+        "files": ["items/heart_up_1.ogg"],
+        "volume": 0.6,
+        "cooldown": 0.2
+    },
+    "drink": {
+        "files": ["items/drink_1.ogg"],
+        "volume": 0.5,
+        "cooldown": 0.2
+    },
+    "item_burn": {
+        "files": ["items/burn_1.ogg", "items/burn_2.ogg", "items/burn_3.ogg"],
+        "volume": 0.35,
+        "cooldown": 0.1
+    },
+    "explosion": {
+        "files": ["items/explosion_1.ogg", "items/explosion_2.ogg"],
+        "volume": 0.8,
+        "range": 40
+    },
+    "fuse": {
+        "files": ["items/fuse_1.ogg"],
+        "volume": 0.5,
+        "range": 20
+    },
+    "coins": {
+        "files": ["items/coins_1.ogg", "items/coins_2.ogg"],
+        "volume": 0.6
+    },
+    "pickup_coin": {
+        "files": ["items/pickup_coin_1.ogg"],
+        "volume": 0.4,
+        "cooldown": 0.06
+    },
+    "place_torch": {
+        "files": ["items/fuse_1.ogg"],
+        "volume": 0.3,
+        "range": 20
+    },
+    "pick_stick": {
+        "files": ["items/pick_stick_1.ogg", "items/pick_stick_2.ogg", "items/pick_stick_3.ogg", "items/pick_stick_4.ogg"],
+        "volume": 0.15,
+        "cave": "pick_stick_cave"
+    },
+    "pick_stick_cave": {
+        "files": ["items/pick_stick_cave_1.ogg", "items/pick_stick_cave_2.ogg", "items/pick_stick_cave_3.ogg", "items/pick_stick_cave_4.ogg"],
+        "volume": 0.15
+    },
+    "pick_slip": {
+        "files": ["items/pick_slip_1.ogg", "items/pick_slip_2.ogg", "items/pick_slip_3.ogg"],
+        "volume": 0.5,
+        "cave": "pick_slip_cave"
+    },
+    "pick_slip_cave": {
+        "files": ["items/pick_slip_cave_1.ogg", "items/pick_slip_cave_2.ogg", "items/pick_slip_cave_3.ogg"],
+        "volume": 0.5
+    },
+    "whistle": {
+        "files": ["items/whistle_1.ogg"],
+        "volume": 0.5
+    }
+}

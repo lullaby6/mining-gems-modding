@@ -1,0 +1,23 @@
+{
+    "id": "rock",
+    "name": "items.rock",
+    "tags": ["throwable", "common", "usable"],
+    "image": "item/rock.png",
+    "category": "throwable",
+    "rarity": "common",
+    "stack": 99,
+    "held_scale": 1.25,
+    "particle_color": [88, 88, 88],
+    "throws": {
+        "entity": "thrown_rock",
+        "time_per_tile": 0.055,
+        "flight_time": [0.24, 0.65],
+        "max_speed": 480
+    },
+    "cooldown": "throw_cooldown",
+    "sounds": {
+        "pickup": "pickup",
+        "use": "swing"
+    },
+    "script": "throwable"
+}

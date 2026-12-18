@@ -1,0 +1,15 @@
+{
+    "id": "spider_death",
+    "tags": ["death"],
+    "count": 24,
+    "shape": "square",
+    "size": [1, 2],
+    "colors": "block",
+    "speed": [40, 140],
+    "angle": [0, 360],
+    "gravity": 500,
+    "drag": 0.6,
+    "life": [0.5, 0.9],
+    "shrink": false,
+    "spread": 8
+}

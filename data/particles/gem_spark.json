@@ -1,0 +1,17 @@
+{
+    "id": "gem_spark",
+    "tags": ["sparkle"],
+    "count": 3,
+    "shape": "square",
+    "size": [0.75, 1],
+    "colors": [[255, 255, 255], [255, 250, 230]],
+    "speed": [20, 45],
+    "angle": [0, 360],
+    "rotation": [0, 90],
+    "spin": [-420, 420],
+    "gravity": 8,
+    "drag": 1.2,
+    "life": [0.4, 0.7],
+    "shrink": false,
+    "fade": true
+}

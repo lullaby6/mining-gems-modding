@@ -1,0 +1,14 @@
+{
+    "id": "diamond",
+    "name": "items.diamond",
+    "tags": ["ore", "epic", "sellable", "gem"],
+    "category": "ore",
+    "rarity": "epic",
+    "image": ["block/stone.png", "block/diamond.png", "block/block_outline.png"],
+    "stack": 999,
+    "particle_color": [62, 225, 251],
+    "sounds": {"pickup": "pickup_gem"},
+    "script": null,
+    "value": 5,
+    "sell_lot": 8
+}

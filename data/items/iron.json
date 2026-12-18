@@ -1,0 +1,14 @@
+{
+    "id": "iron",
+    "name": "items.iron",
+    "tags": ["ore", "uncommon", "sellable", "mineral"],
+    "category": "ore",
+    "rarity": "uncommon",
+    "image": ["block/stone.png", "block/iron.png", "block/block_outline.png"],
+    "stack": 999,
+    "particle_color": [190, 126, 116],
+    "sounds": {"pickup": "pickup_ore"},
+    "script": null,
+    "value": 1,
+    "sell_lot": 16
+}

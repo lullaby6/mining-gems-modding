@@ -1,0 +1,153 @@
+{
+    "z": 185,
+    "overlay_color": [12, 7, 4, 155],
+    "close_sound": "ui_back",
+    "panel": {
+        "width": 920,
+        "height": 620,
+        "padding_x": 32,
+        "padding_y": 22
+    },
+    "title": {
+        "font_size": 32,
+        "color": [255, 206, 92],
+        "shadow_color": [38, 20, 8],
+        "shadow_offset": [0, 4],
+        "icon": "mods",
+        "icon_size": 24,
+        "icon_gap": 12,
+        "margin_bottom": 4
+    },
+    "subtitle": {
+        "font_size": 13,
+        "color": [186, 156, 126],
+        "margin_bottom": 12
+    },
+    "toolbar": {
+        "height": 34,
+        "gap": 10,
+        "sort_width": 176,
+        "filter_width": 196,
+        "margin_bottom": 12
+    },
+    "body": {
+        "height": 400,
+        "gap": 16,
+        "list_width": 446,
+        "margin_bottom": 14,
+        "box_style": {
+            "color": [34, 22, 14, 215],
+            "border_color": [96, 66, 42],
+            "border_width": 2,
+            "border_radius": 5,
+            "highlight_color": null,
+            "shadow_color": null,
+            "shadow_offset": [0, 0],
+            "noise": false
+        }
+    },
+    "list": {
+        "padding": 9,
+        "visible_rows": 5,
+        "row_height": 70,
+        "row_gap": 8,
+        "padding_x": 14,
+        "name_size": 16,
+        "meta_size": 12,
+        "name_color": [255, 228, 156],
+        "incompat_name_color": [255, 136, 130],
+        "meta_color": [182, 154, 126],
+        "compat_color": [146, 226, 162],
+        "incompat_color": [255, 112, 108],
+        "enabled_color": [146, 232, 162],
+        "disabled_color": [172, 146, 122],
+        "lang_color": [142, 208, 255],
+        "empty_size": 14,
+        "empty_color": [162, 134, 108],
+        "toggle_width": 66,
+        "shadow_color": [20, 12, 6],
+        "row_style": {
+            "color": [62, 40, 24, 230],
+            "border_color": [116, 80, 50],
+            "border_width": 2,
+            "border_radius": 5,
+            "highlight_color": [255, 220, 170, 20],
+            "shadow_color": [0, 0, 0, 75],
+            "shadow_offset": [0, 2],
+            "noise": true
+        },
+        "selected_row_style": {
+            "color": [86, 56, 34, 245],
+            "border_color": [255, 198, 96],
+            "border_width": 2,
+            "border_radius": 5,
+            "highlight_color": [255, 228, 170, 32],
+            "shadow_color": [0, 0, 0, 90],
+            "shadow_offset": [0, 2],
+            "noise": true
+        },
+        "incompat_row_style": {
+            "color": [68, 30, 26, 230],
+            "border_color": [178, 72, 68],
+            "border_width": 2,
+            "border_radius": 5,
+            "highlight_color": [255, 140, 130, 18],
+            "shadow_color": [0, 0, 0, 75],
+            "shadow_offset": [0, 2],
+            "noise": true
+        },
+        "incompat_selected_row_style": {
+            "color": [88, 36, 32, 245],
+            "border_color": [255, 128, 120],
+            "border_width": 2,
+            "border_radius": 5,
+            "highlight_color": [255, 156, 148, 26],
+            "shadow_color": [0, 0, 0, 90],
+            "shadow_offset": [0, 2],
+            "noise": true
+        }
+    },
+    "details": {
+        "padding": 18,
+        "name_size": 21,
+        "meta_size": 13,
+        "badge_size": 12,
+        "folder_size": 12,
+        "section_size": 12,
+        "desc_size": 13,
+        "note_size": 12,
+        "line_gap": 4,
+        "section_gap": 10,
+        "divider_color": [96, 66, 42],
+        "name_color": [255, 214, 120],
+        "incompat_name_color": [255, 136, 130],
+        "meta_color": [204, 176, 146],
+        "folder_color": [146, 122, 98],
+        "section_color": [255, 206, 92],
+        "contents_color": [210, 188, 164],
+        "desc_color": [232, 212, 190],
+        "note_color": [172, 144, 118],
+        "action_height": 34,
+        "shadow_color": [20, 12, 6]
+    },
+    "scrollbar": {
+        "width": 8,
+        "gap": 8,
+        "radius": 4,
+        "track_color": [24, 15, 9, 180],
+        "thumb_color": [146, 100, 56],
+        "thumb_hover_color": [196, 140, 76],
+        "thumb_drag_color": [255, 206, 92],
+        "min_thumb": 26
+    },
+    "footer": {
+        "font_size": 12,
+        "note_color": [176, 144, 114],
+        "warn_color": [255, 156, 108]
+    },
+    "back": {
+        "min_width": 152,
+        "icon_size": 15,
+        "icon_color": [255, 214, 120]
+    }
+}

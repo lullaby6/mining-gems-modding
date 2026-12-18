@@ -1,0 +1,17 @@
+{
+    "id": "slingshot",
+    "name": "items.slingshot",
+    "tags": ["weapon", "uncommon", "usable", "ranged"],
+    "image": "item/slingshot.png",
+    "category": "weapon",
+    "stack": 1,
+    "rarity": "uncommon",
+    "held_scale": 1.25,
+    "held_aim": 0,
+    "held_flip": true,
+    "cooldown": "slingshot_cooldown",
+    "shoots": {"ammo": "rock", "entity": "slingshot_rock", "damage": 2, "time_per_tile": 0.03,
+               "flight_time": [0.08, 0.5], "max_speed": 540, "empty_sound": "ui_warning"},
+    "sounds": {"use": "swing"},
+    "script": "ranged"
+}

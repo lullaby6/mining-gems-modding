@@ -1,0 +1,57 @@
+{
+    "id": "hearth",
+    "name": "items.hearth",
+    "tags": ["consumable", "epic", "usable", "health"],
+    "description": "items.hearth.description",
+    "category": "consumable",
+    "rarity": "epic",
+    "image": "item/hearth.png",
+    "stack": 16,
+    "held_scale": 1.25,
+    "particle_color": [
+        226,
+        58,
+        72
+    ],
+    "max_health": {
+        "amount": 1,
+        "heal": 1,
+        "max": 7
+    },
+    "use_fx": {
+        "particles": [
+            "heart_burst",
+            "heart_spark"
+        ],
+        "number_color": [
+            255,
+            110,
+            120
+        ],
+        "flash": {
+            "radius": 60,
+            "color": [
+                255,
+                90,
+                100
+            ],
+            "intensity": 1.0,
+            "duration": 0.6
+        },
+        "shake": {
+            "intensity": 2.0,
+            "duration": 0.2,
+            "decay": true
+        },
+        "hit_stop": 0.06,
+        "squash": [
+            1.3,
+            0.75
+        ]
+    },
+    "sounds": {
+        "pickup": "pickup_gem",
+        "use": "heart_up"
+    },
+    "script": "hearth"
+}

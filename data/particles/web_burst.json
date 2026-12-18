@@ -1,0 +1,15 @@
+{
+    "id": "web_burst",
+    "tags": ["death"],
+    "count": 16,
+    "shape": "square",
+    "size": [1, 2],
+    "colors": [[240, 240, 246], [205, 205, 220]],
+    "speed": [40, 120],
+    "angle": [0, 360],
+    "gravity": 260,
+    "drag": 0.8,
+    "life": [0.3, 0.6],
+    "shrink": false,
+    "spread": 4
+}

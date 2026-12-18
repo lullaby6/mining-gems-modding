@@ -1,0 +1,16 @@
+{
+    "id": "torch_fire",
+    "tags": ["fire"],
+    "count": 2,
+    "shape": "square",
+    "size": [1, 1.75],
+    "colors": [[255, 236, 140], [255, 196, 80], [255, 150, 50], [230, 90, 30]],
+    "speed": [10, 26],
+    "angle": [245, 295],
+    "gravity": -45,
+    "drag": 1.5,
+    "life": [0.3, 0.65],
+    "shrink": true,
+    "fade": true,
+    "spread": 1.5
+}

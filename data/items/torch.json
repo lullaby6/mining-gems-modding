@@ -1,0 +1,20 @@
+{
+    "id": "torch",
+    "name": "items.torch",
+    "tags": ["placeable", "common", "usable", "light"],
+    "image": "block/torch.png",
+    "category": "placeable",
+    "rarity": "common",
+    "stack": 99,
+    "held_scale": 1.5,
+    "places": "torch",
+    "flame": {"particles": "fire", "interval": 0.09, "at": [-0.5, -1.5]},
+    "held_flame": {"particles": "torch_fire", "interval": 0.1, "at": [-0.5, -1.5]},
+    "drop_light": {"radius": 50, "color": [255, 196, 120], "intensity": 0.6, "flicker": 0.08},
+    "throws": {"entity": "thrown_torch", "time_per_tile": 0.055, "flight_time": [0.24, 0.65], "max_speed": 480},
+    "sounds": {
+        "pickup": "pickup",
+        "use": "place_torch"
+    },
+    "script": ["placeable", "throwable"]
+}

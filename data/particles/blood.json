@@ -1,0 +1,38 @@
+{
+    "id": "blood",
+    "tags": ["combat"],
+    "count": 10,
+    "shape": "square",
+    "size": [
+        0.75,
+        1.5
+    ],
+    "colors": [
+        [
+            170,
+            24,
+            30
+        ]
+    ],
+    "shades": [
+        1.0,
+        0.8,
+        0.62
+    ],
+    "speed": [
+        40,
+        120
+    ],
+    "angle": [
+        0,
+        360
+    ],
+    "gravity": 380,
+    "drag": 1.2,
+    "life": [
+        0.3,
+        0.6
+    ],
+    "shrink": true,
+    "spread": 3
+}

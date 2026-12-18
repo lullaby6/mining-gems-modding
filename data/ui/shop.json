@@ -1,0 +1,72 @@
+{
+    "overlay_color": [12, 7, 4, 160],
+    "z": 60,
+    "sell_categories": ["ore"],
+    "panel": {
+        "padding_x": 28,
+        "padding_y": 24
+    },
+    "header": {
+        "portrait": 64,
+        "portrait_gap": 16,
+        "name_size": 26,
+        "name_color": [255, 206, 92],
+        "greeting_size": 13,
+        "greeting_color": [222, 196, 160],
+        "line_gap": 6,
+        "margin_bottom": 20
+    },
+    "wallet": {
+        "font_size": 18,
+        "color": [255, 214, 120],
+        "icon_size": 24,
+        "icon_gap": 8,
+        "padding": [12, 8]
+    },
+    "column": {
+        "width": 420,
+        "gap": 20,
+        "padding": 12,
+        "title_size": 15,
+        "title_color": [232, 200, 160],
+        "title_icon_size": 14,
+        "title_icon_gap": 8,
+        "title_margin": 10,
+        "empty_size": 13,
+        "empty_color": [170, 136, 104],
+        "scrollbar": {"width": 8, "gap": 8, "radius": 4, "track_color": [30, 18, 10, 170], "thumb_color": [150, 104, 56], "thumb_hover_color": [196, 140, 76], "thumb_drag_color": [255, 206, 92], "min_thumb": 24},
+        "style": {"noise": true, "color": [24, 15, 9, 200], "border_color": [86, 58, 36], "border_width": 2, "border_radius": 4}
+    },
+    "row": {
+        "height": 56,
+        "spacing": 6,
+        "padding": 8,
+        "slot_size": 40,
+        "icon_size": 28,
+        "text_gap": 12,
+        "name_size": 15,
+        "name_color": [255, 238, 212],
+        "sub_size": 11,
+        "sub_color": [180, 150, 118],
+        "shadow_color": [20, 10, 4],
+        "price_size": 15,
+        "price_color": [255, 214, 120],
+        "poor_color": [214, 104, 84],
+        "coin_size": 16,
+        "coin_gap": 5,
+        "price_gap": 12,
+        "button_gap": 6,
+        "button_width": 76,
+        "max_rows": 6,
+        "style": {"noise": true, "color": [52, 34, 21, 235], "border_color": [104, 72, 44], "border_width": 2, "border_radius": 4},
+        "slot_style": {"noise": true, "color": [26, 17, 10, 240], "border_color": [96, 66, 40], "border_width": 2, "border_radius": 3}
+    },
+    "hint": {
+        "font_size": 12,
+        "color": [196, 160, 122],
+        "icon": "keyboard",
+        "icon_size": 14,
+        "icon_gap": 10,
+        "margin_top": 14
+    }
+}

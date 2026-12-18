@@ -1,0 +1,211 @@
+{
+    "font_size": 14,
+    "icon_size": 18,
+    "padding": [
+        12,
+        8
+    ],
+    "icon_gap": 8,
+    "line_gap": 4,
+    "min_width": 260,
+    "title_color": [
+        255,
+        214,
+        60
+    ],
+    "text_color": [
+        255,
+        238,
+        212
+    ],
+    "bar": {
+        "height": 5,
+        "gap": 8,
+        "back": [
+            40,
+            24,
+            14
+        ],
+        "fill": [
+            255,
+            214,
+            60
+        ],
+        "done": [
+            120,
+            220,
+            110
+        ]
+    },
+    "slide": 0.25,
+    "start_delay": 0.8,
+    "done_delay": 0.9,
+    "next_delay": 0.6,
+    "approach_timeout": 8.0,
+    "abandon": {
+        "distance": 30
+    },
+    "done_sound": "ui_toggle_on",
+    "skip": {
+        "hold": 1.0,
+        "bar": [
+            200,
+            90,
+            70
+        ],
+        "hint_color": [
+            170,
+            140,
+            110
+        ]
+    },
+    "steps": [
+        {
+            "id": "move",
+            "icon": "keyboard",
+            "keys": [
+                "left",
+                "right"
+            ],
+            "goal": 4,
+            "track": "distance",
+            "ground_only": true,
+            "say": [
+                "seller.intro.1",
+                "tutorial.move.say"
+            ]
+        },
+        {
+            "id": "jump",
+            "icon": "keyboard",
+            "keys": [
+                "jump"
+            ],
+            "goal": 3,
+            "say": [
+                "tutorial.jump.say"
+            ]
+        },
+        {
+            "id": "sneak",
+            "icon": "keyboard",
+            "keys": [
+                "sneak"
+            ],
+            "goal": 3,
+            "track": "distance",
+            "state": "sneaking",
+            "ground_only": true,
+            "say": [
+                "tutorial.sneak.say"
+            ]
+        },
+        {
+            "id": "sprint",
+            "icon": "keyboard",
+            "keys": [
+                "sprint"
+            ],
+            "goal": 8,
+            "track": "distance",
+            "state": "sprinting",
+            "hint": [
+                "left",
+                "right"
+            ],
+            "say": [
+                "tutorial.sprint.say"
+            ]
+        },
+        {
+            "id": "mine",
+            "icon": "dig",
+            "goal": 3,
+            "solid_only": true,
+            "say": [
+                "tutorial.mine.say"
+            ]
+        },
+        {
+            "id": "kill",
+            "track": "target",
+            "icon": "skull",
+            "goal": 1,
+            "entity": "slime_tutorial",
+            "distance": [
+                6,
+                10
+            ],
+            "search_rows": 6,
+            "particles": "slime_death",
+            "say": [
+                "tutorial.kill.say"
+            ]
+        },
+        {
+            "id": "inventory",
+            "track": "overlay",
+            "overlay": "inventory",
+            "icon": "inventory",
+            "keys": [
+                "inventory"
+            ],
+            "goal": 1,
+            "say": [
+                "tutorial.inventory.say"
+            ]
+        },
+        {
+            "id": "talk",
+            "icon": "comment",
+            "keys": [
+                "interact"
+            ],
+            "goal": 1,
+            "seller": true,
+            "say": [
+                "seller.intro.2",
+                "seller.intro.3",
+                "seller.intro.4",
+                "seller.intro.5",
+                "tutorial.talk.say"
+            ]
+        },
+        {
+            "id": "buy",
+            "icon": "coins",
+            "goal": 1,
+            "seller": true
+        },
+        {
+            "id": "wheel",
+            "track": "wheel",
+            "icon": "wheel",
+            "keys": [
+                "cycle_item"
+            ],
+            "goal": 1,
+            "hint": [],
+            "say": [
+                "tutorial.wheel.say"
+            ]
+        }
+    ],
+    "outro": [
+        "tutorial.outro"
+    ],
+    "finish": {
+        "icon": "check",
+        "icon_color": [
+            120,
+            220,
+            110
+        ],
+        "color": [
+            255,
+            238,
+            212
+        ],
+        "duration": 6.0
+    }
+}

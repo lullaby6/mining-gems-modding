@@ -1,0 +1,50 @@
+{
+    "id": "ladder",
+    "name": "blocks.ladder",
+    "tags": ["climbable", "placeable"],
+    "image": "block/ladder.png",
+    "solid": false,
+    "place_on": "below",
+    "needs_support": "below",
+    "stacks": true,
+    "support_drops": true,
+    "breakable": true,
+    "breaks_in_liquid": false,
+    "flip": "none",
+    "mine_time": 0.3,
+    "particle_color": [
+        150,
+        104,
+        56
+    ],
+    "break_particles": "debris",
+    "mine_particles": "mining_chips",
+    "mine_particle_interval": 0.07,
+    "drops": {
+        "item": "ladder",
+        "count": [
+            1,
+            1
+        ],
+        "bonus_chance": 0,
+        "bonus_count": [
+            1,
+            1
+        ]
+    },
+    "climb": {
+        "up_speed": 45,
+        "down_speed": 90,
+        "slide_speed": 18,
+        "top_jump": {
+            "probe": 3,
+            "coyote": 0.25,
+            "ignore": 0.3,
+            "boost": 1.0
+        }
+    },
+    "sounds": {
+        "break": "break_wood"
+    },
+    "script": null
+}

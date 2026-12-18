@@ -1,0 +1,14 @@
+{
+    "count": 8,
+    "speed": [18, 56],
+    "angle": [0, 360],
+    "life": [0.32, 0.62],
+    "size": [2, 4],
+    "end_size": 0,
+    "gravity": -45,
+    "drag": 2.4,
+    "color": [238, 76, 98],
+    "end_color": [140, 42, 185],
+    "fade": true,
+    "spread": 6
+}

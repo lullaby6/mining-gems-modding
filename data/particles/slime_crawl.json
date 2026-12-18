@@ -1,0 +1,14 @@
+{
+    "id": "slime_crawl",
+    "tags": ["creature"],
+    "count": 1,
+    "shape": "square",
+    "size": [1.5, 1.5],
+    "colors": [[110, 210, 100], [70, 160, 70]],
+    "speed": [4, 14],
+    "angle": [200, 340],
+    "gravity": 90,
+    "life": [0.3, 0.55],
+    "shrink": false,
+    "spread": 3
+}

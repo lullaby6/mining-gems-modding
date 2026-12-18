@@ -1,0 +1,15 @@
+{
+    "id": "coin",
+    "name": "items.coin",
+    "tags": ["currency", "uncommon"],
+    "image": "item/coin.png",
+    "category": "currency",
+    "slot": "hotbar_last",
+    "rarity": "uncommon",
+    "stack": 999,
+    "held_scale": 1.25,
+    "sounds": {
+        "pickup": "pickup_coin"
+    },
+    "script": null
+}

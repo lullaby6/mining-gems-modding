@@ -1,0 +1,85 @@
+{
+    "id": "bloody_dagger",
+    "name": "items.bloody_dagger",
+    "description": "items.bloody_dagger.description",
+    "tags": [
+        "weapon",
+        "rare",
+        "usable",
+        "melee",
+        "ranged",
+        "throwable"
+    ],
+    "image": "item/dagger.png",
+    "particle_color": [
+        200,
+        28,
+        32
+    ],
+    "category": "weapon",
+    "rarity": "rare",
+    "stack": 1,
+    "held_scale": 1.5,
+    "tool": "dagger",
+    "mining_speed": 0.3,
+    "damage": 2,
+    "knockback": [
+        150,
+        110
+    ],
+    "attack_cooldown": 0.3,
+    "swing_time": 0.16,
+    "hit_stop": 0.04,
+    "hit_shake": {
+        "intensity": 1.2,
+        "duration": 0.08,
+        "decay": true
+    },
+    "attack": {
+        "reach": 2.6,
+        "cone": 35,
+        "slash": "particle/slash.png",
+        "slash_angle": 0,
+        "slash_life": 0.14
+    },
+    "throws": {
+        "entity": "thrown_bloody_dagger",
+        "time_per_tile": 0.035,
+        "flight_time": [
+            0.15,
+            0.45
+        ],
+        "max_speed": 560
+    },
+    "cooldown": "throw_cooldown",
+    "bleed": {
+        "chance": 0.45,
+        "duration": 4.0,
+        "tick_damage": 1,
+        "damage_interval": 1.2,
+        "particle_interval": 0.18,
+        "particle_count": 5,
+        "speed_mult": 0.72,
+        "color": [
+            190,
+            22,
+            26
+        ],
+        "tint": [
+            220,
+            34,
+            34
+        ],
+        "tint_mix": 0.8
+    },
+    "sounds": {
+        "swing": "swing",
+        "hit": "hit",
+        "pickup": "pickup",
+        "use": "swing"
+    },
+    "script": [
+        "throwable",
+        "bloody_dagger"
+    ]
+}

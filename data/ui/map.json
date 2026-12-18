@@ -1,0 +1,42 @@
+{
+    "z": 50,
+    "view_z": 10,
+    "overlay_color": [8, 5, 3, 170],
+    "margin": [70, 46],
+    "panel": {"padding_x": 22, "padding_y": 18},
+    "title": {
+        "font_size": 28,
+        "color": [255, 206, 92],
+        "shadow_color": [38, 20, 8],
+        "shadow_offset": [0, 4],
+        "icon": "map",
+        "icon_size": 24,
+        "icon_gap": 14,
+        "margin_bottom": 14
+    },
+    "hint": {
+        "font_size": 12,
+        "color": [196, 160, 122],
+        "icon": "keyboard",
+        "icon_size": 14,
+        "icon_gap": 10,
+        "margin_top": 12
+    },
+    "view_border": {"color": [96, 66, 40], "width": 2},
+    "drag_button": 1,
+    "zoom": {"levels": [1, 2, 3, 4, 6, 8], "start": 4},
+    "refresh": 1.0,
+    "colors": {
+        "fog": [16, 12, 10],
+        "sky": [120, 165, 215],
+        "open": [34, 28, 24],
+        "wall_shade": 0.42,
+        "liquid_alpha": 0.75
+    },
+    "player_marker": {"icon": "marker", "size": 18, "color": [255, 214, 60], "outline": [50, 26, 0], "blink": 1.5},
+    "seller_marker": {"icon": "store", "size": 14, "color": [140, 225, 150], "outline": [16, 50, 24]},
+    "info": {"font_size": 12, "color": [255, 238, 212], "shadow_color": [20, 12, 6], "offset": [16, 14]},
+    "open_sound": "inventory_open",
+    "close_sound": "inventory_close",
+    "zoom_sound": "hotbar_select"
+}

@@ -1,0 +1,9 @@
+{
+    "id": "arrow",
+    "name": "items.arrow",
+    "tags": ["ammo", "ranged"],
+    "image": "item/arrow.png",
+    "category": "ammo",
+    "stack": 64,
+    "script": null
+}

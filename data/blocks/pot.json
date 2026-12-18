@@ -1,0 +1,41 @@
+{
+    "id": "pot",
+    "name": "blocks.pot",
+    "tags": ["container", "falls", "decoration"],
+    "image": "block/pot.png",
+    "solid": false,
+    "breakable": true,
+    "mine_time": 0.15,
+    "loot": "pot",
+    "falls": {
+        "break_height": 4,
+        "break_in": [
+            "lava"
+        ]
+    },
+    "particle_color": [
+        87,
+        66,
+        53
+    ],
+    "break_particles": "debris",
+    "mine_particles": "mining_chips",
+    "mine_particle_interval": 0.07,
+    "break_shake": {
+        "intensity": 1.0,
+        "duration": 0.06
+    },
+    "decoration": {
+        "spawn": "floor",
+        "per_1000": 10,
+        "size": [
+            1,
+            1
+        ],
+        "min_depth": 8
+    },
+    "sounds": {
+        "break": "break_pot"
+    },
+    "script": null
+}

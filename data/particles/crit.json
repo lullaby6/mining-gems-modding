@@ -1,0 +1,15 @@
+{
+    "id": "crit",
+    "tags": ["combat"],
+    "count": 18,
+    "shape": "square",
+    "size": [1, 2],
+    "colors": [[120, 82, 48], [92, 60, 34], [150, 106, 64]],
+    "speed": [60, 150],
+    "angle": [0, 360],
+    "gravity": 260,
+    "drag": 1.2,
+    "life": [0.35, 0.7],
+    "shrink": true,
+    "spread": 3
+}

@@ -1,0 +1,15 @@
+{
+    "id": "slime_death",
+    "tags": ["death"],
+    "count": 22,
+    "shape": "square",
+    "size": [1, 2],
+    "colors": "block",
+    "speed": [40, 140],
+    "angle": [180, 360],
+    "gravity": 500,
+    "drag": 0.5,
+    "life": [0.4, 0.8],
+    "shrink": false,
+    "spread": 5
+}

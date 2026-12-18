@@ -1,0 +1,15 @@
+{
+    "id": "haste",
+    "name": "effects.haste",
+    "tags": ["potion", "timed"],
+    "description": "effects.haste.description",
+    "color": [
+        246,
+        206,
+        46
+    ],
+    "duration": 90,
+    "modifiers": {
+        "mining_speed": 1.5
+    }
+}

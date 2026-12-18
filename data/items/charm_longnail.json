@@ -1,0 +1,18 @@
+{
+    "id": "charm_longnail",
+    "name": "items.charm_longnail",
+    "description": "items.charm_longnail.description",
+    "tags": ["charm", "rare", "combat"],
+    "category": "charm",
+    "rarity": "rare",
+    "image": "item/charms/longnail.png",
+    "stack": 1,
+    "held_scale": 1.15,
+    "particle_color": [182, 198, 214],
+    "charm": {
+        "attack_reach": 1.35,
+        "mining_reach": 1.25
+    },
+    "sounds": {"pickup": "pickup_gem"},
+    "script": "charm"
+}

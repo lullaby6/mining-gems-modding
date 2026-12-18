@@ -1,0 +1,18 @@
+{
+    "output": "assets/images/icon.png",
+    "size": 64,
+    "scale": 4,
+    "padding": 2,
+    "border": 3,
+    "radius": 6,
+    "shadow": 4,
+    "noise_cell": [3, 2],
+    "noise_boost": 1.5,
+    "seed": 7,
+    "text": "MG",
+    "font_size": 30,
+    "text_color": [255, 206, 92],
+    "text_shadow": [38, 20, 8],
+    "text_shadow_offset": 3,
+    "text_offset": -1
+}

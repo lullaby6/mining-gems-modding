@@ -1,0 +1,15 @@
+{
+    "id": "item_pickup",
+    "tags": ["sparkle"],
+    "count": 8,
+    "shape": "square",
+    "size": [0.75, 1.5],
+    "colors": "block",
+    "speed": [20, 60],
+    "angle": [0, 360],
+    "gravity": -20,
+    "drag": 3,
+    "life": [0.25, 0.5],
+    "shrink": true,
+    "fade": true
+}

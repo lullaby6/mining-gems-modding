@@ -1,0 +1,14 @@
+{
+    "id": "copper",
+    "name": "items.copper",
+    "tags": ["ore", "common", "sellable", "mineral"],
+    "category": "ore",
+    "rarity": "common",
+    "image": ["block/stone.png", "block/copper.png", "block/block_outline.png"],
+    "stack": 999,
+    "particle_color": [207, 108, 84],
+    "sounds": {"pickup": "pickup_ore"},
+    "script": null,
+    "value": 1,
+    "sell_lot": 32
+}

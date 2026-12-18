@@ -1,0 +1,29 @@
+{
+    "id": "thrown_boomerang",
+    "class": "Boomerang",
+    "script": "boomerang",
+    "name": "items.boomerang",
+    "tags": ["thrown", "hires"],
+    "image": "item/boomerang.png",
+    "item": "boomerang",
+    "size": [10, 10],
+    "z": 6,
+    "own_flight": true,
+    "speed": 280,
+    "range": 9,
+    "return_speed": 320,
+    "return_accel": 800,
+    "spin": 960,
+    "catch_range": 6,
+    "life": 10,
+    "damage": 1,
+    "knockback": [100, 80],
+    "hit_particles": "hit",
+    "wall_particles": "mining_chips",
+    "whoosh_interval": 0.25,
+    "sounds": {
+        "whoosh": "swing",
+        "wall": "pick_stick",
+        "catch": "pickup"
+    }
+}

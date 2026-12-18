@@ -1,0 +1,23 @@
+{
+    "id": "temple_reward",
+    "tags": ["container", "temple"],
+    "rolls": [5, 8],
+    "entries": [
+        {"item": "gold", "weight": 14, "count": [2, 5]},
+        {"item": "silver", "weight": 12, "count": [2, 5]},
+        {"item": "iron", "weight": 10, "count": [3, 6]},
+        {"item": "amethyst", "weight": 10, "count": [1, 4]},
+        {"item": "lapis_lazuli", "weight": 8, "count": [1, 3]},
+        {"item": "ruby", "weight": 7, "count": [1, 3]},
+        {"item": "sapphire", "weight": 7, "count": [1, 3]},
+        {"item": "emerald", "weight": 5, "count": [1, 2], "min_depth": 120},
+        {"item": "diamond", "weight": 4, "count": [1, 2], "min_depth": 200},
+        {"item": "potion_health", "weight": 5, "count": [1, 2]},
+        {"item": "potion_strength", "weight": 4, "count": [1, 1]},
+        {"item": "potion_speed", "weight": 4, "count": [1, 1]},
+        {"item": "potion_haste", "weight": 4, "count": [1, 1]},
+        {"item": "dynamite", "weight": 5, "count": [2, 4]},
+        {"item": "coin", "weight": 10, "count": [2, 5], "max": 8},
+        {"tag": "charm", "weight": 6, "count": [1, 1], "max": 1}
+    ]
+}

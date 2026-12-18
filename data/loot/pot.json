@@ -1,0 +1,26 @@
+{
+    "id": "pot",
+    "tags": ["container"],
+    "rolls": [1, 3],
+    "entries": [
+        {"empty": true, "weight": 45},
+        {"item": "coal", "weight": 30, "count": [1, 4]},
+        {"item": "copper", "weight": 22, "count": [1, 3]},
+        {"item": "iron", "weight": 18, "count": [1, 2]},
+        {"item": "quartz", "weight": 14, "count": [1, 3], "min_depth": 40},
+        {"item": "silver", "weight": 10, "count": [1, 2], "min_depth": 80},
+        {"item": "gold", "weight": 8, "count": [1, 2], "min_depth": 150},
+        {"item": "amethyst", "weight": 6, "count": [1, 2], "min_depth": 100},
+        {"item": "lapis_lazuli", "weight": 3, "count": [1, 2], "min_depth": 250},
+        {"item": "ruby", "weight": 2, "count": [1, 1], "min_depth": 300},
+        {"item": "sapphire", "weight": 2, "count": [1, 1], "min_depth": 300},
+        {"item": "emerald", "weight": 1.5, "count": [1, 1], "min_depth": 400},
+        {"item": "diamond", "weight": 1, "count": [1, 1], "min_depth": 500},
+        {"item": "potion_health", "weight": 0.3, "count": [1, 1]},
+        {"item": "potion_haste", "weight": 0.3, "count": [1, 1]},
+        {"item": "potion_glowing", "weight": 0.3, "count": [1, 1]},
+        {"item": "potion_strength", "weight": 0.3, "count": [1, 1]},
+        {"item": "potion_speed", "weight": 0.3, "count": [1, 1]},
+        {"item": "coin", "weight": 3, "count": [1, 1], "max": 1}
+    ]
+}

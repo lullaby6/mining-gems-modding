@@ -1,0 +1,38 @@
+{
+    "id": "sticky_dynamite",
+    "name": "items.sticky_dynamite",
+    "tags": [
+        "throwable",
+        "uncommon",
+        "usable"
+    ],
+    "image": "item/sticky_dynamite.png",
+    "category": "throwable",
+    "rarity": "uncommon",
+    "stack": 32,
+    "held_scale": 1.5,
+    "throws": {
+        "entity": "sticky_dynamite",
+        "time_per_tile": 0.055,
+        "flight_time": [
+            0.24,
+            0.65
+        ],
+        "max_speed": 480
+    },
+    "cooldown": "throw_cooldown",
+    "held_flame": {
+        "particles": "fuse_spark",
+        "interval": 0.12,
+        "at": [
+            0.5,
+            -3.5
+        ]
+    },
+    "sounds": {
+        "pickup": "pickup",
+        "use": "fuse"
+    },
+    "script": "throwable",
+    "description": "items.sticky_dynamite.description"
+}

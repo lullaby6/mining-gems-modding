@@ -1,0 +1,48 @@
+{
+    "id": "vine",
+    "name": "blocks.vine",
+    "tags": ["plant", "climbable", "decoration"],
+    "image": "block/vine.png",
+    "solid": false,
+    "breakable": true,
+    "breaks_in_liquid": true,
+    "mine_time": 0.12,
+    "fast_break": {
+        "tags": ["mining_tool", "melee"],
+        "mine_time": 0.06
+    },
+    "particle_color": [
+        70,
+        120,
+        40
+    ],
+    "break_particles": "debris",
+    "mine_particles": "mining_chips",
+    "mine_particle_interval": 0.07,
+    "decoration": {
+        "spawn": "ceiling",
+        "per_1000": 60,
+        "length": [
+            2,
+            8
+        ],
+        "full_chance": 0.75,
+        "max_length": 60,
+        "min_depth": 4
+    },
+    "climb": {
+        "up_speed": 45,
+        "down_speed": 90,
+        "slide_speed": 18,
+        "top_jump": {
+            "probe": 3,
+            "coyote": 0.25,
+            "ignore": 0.3,
+            "boost": 1.0
+        }
+    },
+    "sounds": {
+        "break": "break_plant"
+    },
+    "script": "fast_break"
+}

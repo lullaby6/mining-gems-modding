@@ -1,0 +1,16 @@
+{
+    "id": "ladder",
+    "name": "items.ladder",
+    "tags": ["placeable", "common", "usable"],
+    "image": "block/ladder.png",
+    "category": "placeable",
+    "rarity": "common",
+    "stack": 99,
+    "held_scale": 1.5,
+    "places": "ladder",
+    "sounds": {
+        "pickup": "pickup",
+        "use": "place_wood"
+    },
+    "script": "placeable"
+}

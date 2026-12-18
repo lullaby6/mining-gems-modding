@@ -1,0 +1,15 @@
+{
+    "id": "creature_burst",
+    "tags": ["death"],
+    "count": 26,
+    "shape": "square",
+    "size": [1, 2.5],
+    "colors": "block",
+    "speed": [60, 170],
+    "angle": [0, 360],
+    "gravity": 420,
+    "drag": 0.4,
+    "life": [0.4, 0.8],
+    "shrink": false,
+    "spread": 6
+}

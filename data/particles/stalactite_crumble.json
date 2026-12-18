@@ -1,0 +1,15 @@
+{
+    "id": "stalactite_crumble",
+    "tags": ["block"],
+    "count": 2,
+    "shape": "square",
+    "size": [1, 1.5],
+    "colors": [[120, 116, 112], [96, 92, 88], [150, 146, 140]],
+    "speed": [5, 25],
+    "angle": [70, 110],
+    "gravity": 320,
+    "life": [0.4, 0.8],
+    "shrink": false,
+    "fade": true,
+    "spread": 5
+}

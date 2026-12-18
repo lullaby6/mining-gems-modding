@@ -1,0 +1,15 @@
+{
+    "id": "hit",
+    "tags": ["combat"],
+    "count": 9,
+    "shape": "square",
+    "size": [0.75, 1.5],
+    "colors": "block",
+    "speed": [45, 120],
+    "angle": [0, 360],
+    "gravity": 320,
+    "drag": 1.5,
+    "life": [0.2, 0.45],
+    "shrink": true,
+    "spread": 3
+}

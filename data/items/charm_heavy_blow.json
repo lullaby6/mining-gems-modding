@@ -1,0 +1,17 @@
+{
+    "id": "charm_heavy_blow",
+    "name": "items.charm_heavy_blow",
+    "description": "items.charm_heavy_blow.description",
+    "tags": ["charm", "rare", "combat"],
+    "category": "charm",
+    "rarity": "rare",
+    "image": "item/charms/heavy_blow.png",
+    "stack": 1,
+    "held_scale": 1.15,
+    "particle_color": [126, 152, 174],
+    "charm": {
+        "knockback_mult": [1.85, 1.35]
+    },
+    "sounds": {"pickup": "pickup_gem"},
+    "script": "charm"
+}

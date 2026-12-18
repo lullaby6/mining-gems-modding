@@ -1,0 +1,36 @@
+{
+    "id": "iron_sword",
+    "name": "items.iron_sword",
+    "tags": ["weapon", "usable", "melee"],
+    "image": "item/iron_sword.png",
+    "category": "weapon",
+    "tool": "sword",
+    "mining_speed": 0.3,
+    "held_scale": 1.5,
+    "damage": 2,
+    "knockback": [
+        180,
+        130
+    ],
+    "attack_cooldown": 0.4,
+    "swing_time": 0.22,
+    "hit_stop": 0.05,
+    "hit_shake": {
+        "intensity": 1.5,
+        "duration": 0.1,
+        "decay": true
+    },
+    "attack": {
+        "reach": 4.2,
+        "cone": 55,
+        "slash": "particle/long_slash.png",
+        "slash_angle": 0,
+        "slash_life": 0.16
+    },
+    "stack": 1,
+    "sounds": {
+        "swing": "swing",
+        "hit": "hit"
+    },
+    "script": null
+}

@@ -1,0 +1,16 @@
+{
+    "id": "fire_trail",
+    "tags": ["fire"],
+    "count": 2,
+    "shape": "square",
+    "size": [0.5, 1],
+    "colors": [[255, 236, 140], [255, 176, 60], [240, 104, 32], [150, 80, 50]],
+    "speed": [0, 12],
+    "angle": [0, 360],
+    "gravity": -25,
+    "drag": 2.0,
+    "life": [0.2, 0.45],
+    "shrink": true,
+    "fade": true,
+    "spread": 1
+}

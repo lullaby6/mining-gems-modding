@@ -1,0 +1,16 @@
+{
+    "id": "charm_dash",
+    "tags": ["charm", "mobility"],
+    "count": 8,
+    "shape": "square",
+    "size": [1, 2.5],
+    "colors": [[110, 210, 255], [220, 244, 255], [64, 152, 224]],
+    "speed": [20, 75],
+    "angle": [0, 360],
+    "gravity": 0,
+    "drag": 4.0,
+    "life": [0.16, 0.34],
+    "shrink": true,
+    "fade": true,
+    "spread": 4
+}

@@ -1,0 +1,14 @@
+{
+    "id": "player_walk",
+    "tags": ["player"],
+    "count": 1,
+    "shape": "square",
+    "size": [1.5, 1.5],
+    "colors": [[150, 140, 128], [118, 110, 100]],
+    "speed": [6, 22],
+    "angle": [200, 340],
+    "gravity": 90,
+    "life": [0.25, 0.45],
+    "shrink": false,
+    "spread": 2
+}

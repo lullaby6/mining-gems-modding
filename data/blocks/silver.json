@@ -1,0 +1,62 @@
+{
+    "id": "silver",
+    "name": "blocks.silver",
+    "tags": ["ore"],
+    "image": "block/stone.png",
+    "flip": "none",
+    "overlay": "block/silver.png",
+    "solid": true,
+    "breakable": true,
+    "mine_time": 0.6,
+    "drops": {
+        "item": "silver",
+        "count": [
+            1,
+            1
+        ],
+        "bonus_chance": 0.08,
+        "bonus_count": [
+            2,
+            2
+        ]
+    },
+    "particle_color": [
+        185,
+        200,
+        208
+    ],
+    "break_particles": "debris",
+    "break_shake": {
+        "intensity": 1.6,
+        "duration": 0.1,
+        "decay": true
+    },
+    "hit_stop": 0.035,
+    "sparkle": {
+        "particles": "ore_sparkle",
+        "rate": 0.22,
+        "tint_chance": 0.5
+    },
+    "mine_particles": "mining_chips",
+    "mine_particle_interval": 0.07,
+    "veins": {
+        "per_1000_exposed": 5.0,
+        "size": [
+            3,
+            7
+        ],
+        "depth": [
+            50,
+            1000
+        ],
+        "max_depth": 3,
+        "replace": [
+            "stone"
+        ]
+    },
+    "sounds": {
+        "step": "step_stone",
+        "mine": "mine_ore"
+    },
+    "script": null
+}

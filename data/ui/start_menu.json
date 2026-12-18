@@ -1,0 +1,78 @@
+{
+    "world": {
+        "width": 160,
+        "ambient": [34, 28, 26],
+        "spawn_rate": 2.5
+    },
+    "camera": {
+        "zoom": 2.5,
+        "delay": 22
+    },
+    "explorer": {
+        "speed": 42,
+        "accel": 60,
+        "ease_distance": 40,
+        "min_speed": 0.2,
+        "place_attempts": 500,
+        "fallback_reach": 0.7,
+        "goal_jitter": 6,
+        "retry_wait": 0.5,
+        "light": {"radius": 200, "color": [255, 226, 190], "intensity": 1.0, "falloff": 1.8, "flicker": 0.03, "flicker_speed": 2.5},
+        "start_depth": [15, 700],
+        "min_cave": 1500,
+        "search_nodes": 6000,
+        "trip": [30, 110],
+        "samples": 40,
+        "memory": 8,
+        "smoothing": 4,
+        "pause": [0.8, 2.2]
+    },
+    "panel": {
+        "width": 440
+    },
+    "title": {
+        "font_size": 68,
+        "color": [255, 206, 92],
+        "shadow_color": [38, 20, 8],
+        "shadow_offset": [0, 6],
+        "line_spacing": -18,
+        "y": 0.16,
+        "y_with_mods": 0.08,
+        "wobble_amplitude": 4,
+        "wobble_speed": 2
+    },
+    "buttons": {
+        "y": 0.40,
+        "spacing": 68,
+        "y_with_mods": 0.31,
+        "spacing_with_mods": 68,
+        "icon_size": 22,
+        "icon_color": [255, 214, 120]
+    },
+    "footer": {
+        "font_size": 12,
+        "color": [176, 140, 104],
+        "margin_bottom": 20
+    },
+    "version": {
+        "font_size": 15,
+        "color": [255, 238, 212],
+        "padding": [12, 7],
+        "margin": 16
+    },
+    "toast": {
+        "font_size": 15,
+        "padding": [14, 10],
+        "icon_gap": 10,
+        "line_gap": 4,
+        "icon": "plug",
+        "icon_size": 16,
+        "icon_color": [255, 130, 112],
+        "title_color": [255, 214, 120],
+        "detail_color": [238, 220, 198],
+        "duration": 5.0,
+        "slide": 0.25,
+        "fade": 0.6,
+        "margin": 20
+    }
+}

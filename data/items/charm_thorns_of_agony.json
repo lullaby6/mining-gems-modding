@@ -1,0 +1,24 @@
+{
+    "id": "charm_thorns_of_agony",
+    "name": "items.charm_thorns_of_agony",
+    "description": "items.charm_thorns_of_agony.description",
+    "tags": ["charm", "rare", "combat", "defense"],
+    "category": "charm",
+    "rarity": "rare",
+    "image": "item/charms/thorns_of_agony.png",
+    "stack": 1,
+    "held_scale": 1.15,
+    "particle_color": [108, 174, 86],
+    "charm": {
+        "thorns": {
+            "radius": 3.2,
+            "damage": 2,
+            "knockback": [190, 140],
+            "particles": "charm_thorns",
+            "sound": "hit",
+            "shake": {"intensity": 2.0, "duration": 0.14, "decay": true}
+        }
+    },
+    "sounds": {"pickup": "pickup_gem"},
+    "script": ["charm", "charms/thorns"]
+}

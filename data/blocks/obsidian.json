@@ -1,0 +1,33 @@
+{
+    "id": "obsidian",
+    "name": "blocks.obsidian",
+    "tags": ["light", "liquid_made"],
+    "image": "block/obsidian.png",
+    "flip": "hv",
+    "solid": true,
+    "breakable": true,
+    "mine_time": 6.0,
+    "particle_color": [
+        52,
+        40,
+        78
+    ],
+    "break_particles": "debris",
+    "mine_particles": "mining_chips",
+    "mine_particle_interval": 0.07,
+    "light": {
+        "radius": 12,
+        "color": [
+            150,
+            100,
+            255
+        ],
+        "intensity": 0.12,
+        "falloff": 2.0
+    },
+    "sounds": {
+        "step": "step_stone",
+        "mine": "mine_ore"
+    },
+    "script": null
+}

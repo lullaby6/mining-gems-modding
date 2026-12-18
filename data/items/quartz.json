@@ -1,0 +1,14 @@
+{
+    "id": "quartz",
+    "name": "items.quartz",
+    "tags": ["ore", "uncommon", "sellable", "mineral"],
+    "category": "ore",
+    "rarity": "uncommon",
+    "image": ["block/stone.png", "block/quartz.png", "block/block_outline.png"],
+    "stack": 999,
+    "particle_color": [166, 158, 146],
+    "sounds": {"pickup": "pickup_gem"},
+    "script": null,
+    "value": 1,
+    "sell_lot": 16
+}

@@ -1,0 +1,15 @@
+{
+    "id": "land_dust",
+    "tags": ["player"],
+    "count": 6,
+    "shape": "square",
+    "size": [1, 1.75],
+    "colors": [[160, 150, 138], [120, 112, 102]],
+    "speed": [25, 70],
+    "angle": [160, 380],
+    "gravity": 120,
+    "drag": 3,
+    "life": [0.25, 0.55],
+    "shrink": true,
+    "spread": 3
+}

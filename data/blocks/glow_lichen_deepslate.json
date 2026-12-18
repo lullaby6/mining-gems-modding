@@ -1,0 +1,49 @@
+{
+    "id": "glow_lichen_deepslate",
+    "name": "blocks.glow_lichen_stone",
+    "tags": ["natural", "plant", "light"],
+    "image": "block/deepslate.png",
+    "flip": "none",
+    "overlay": "block/glow_lichen.png",
+    "solid": true,
+    "breakable": true,
+    "mine_time": 0.6,
+    "particle_color": [
+        120,
+        160,
+        110
+    ],
+    "break_particles": "debris",
+    "mine_particles": "mining_chips",
+    "mine_particle_interval": 0.07,
+    "veins": {
+        "per_1000_exposed": 12,
+        "size": [
+            1,
+            4
+        ],
+        "depth": [
+            4,
+            1000
+        ],
+        "max_depth": 1,
+        "replace": [
+            "deepslate"
+        ]
+    },
+    "light": {
+        "radius": 40,
+        "color": [
+            120,
+            230,
+            170
+        ],
+        "intensity": 0.18,
+        "falloff": 1.6
+    },
+    "sounds": {
+        "step": "step_stone",
+        "mine": "mine_rock"
+    },
+    "script": null
+}

@@ -1,0 +1,46 @@
+{
+    "id": "arrow",
+    "class": "Arrow",
+    "script": "arrow",
+    "name": "entities.arrow",
+    "tags": ["projectile", "no_flip"],
+    "image": "item/arrow.png",
+    "image_angle": 45,
+    "size": [
+        8,
+        8
+    ],
+    "z": 6,
+    "tip": 4,
+    "own_flight": true,
+    "gravity_scale": 0.15,
+    "max_fall": 520,
+    "damage": 1,
+    "knockback": [
+        120,
+        90
+    ],
+    "flight_life": 8,
+    "stuck_life": 15,
+    "pickup": {"item": "arrow", "range": 10, "particles": "item_pickup"},
+    "in_creature": {"depth": 3, "time": 4, "floor_life": 4, "fall": {"speed": [40, 90], "gravity_scale": 0.6}},
+    "blink": {
+        "last": 1.5,
+        "speed": 10
+    },
+    "embed": 3,
+    "water": {
+        "drag": 6,
+        "sink_speed": 28,
+        "turn": 3
+    },
+    "web": {
+        "drag": 14
+    },
+    "hit_particles": "hit",
+    "stick_particles": "mining_chips",
+    "sounds": {
+        "stick": "mine_rock",
+        "burn": "item_burn"
+    }
+}

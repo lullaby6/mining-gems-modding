@@ -1,0 +1,38 @@
+{
+    "id": "fuse_spark",
+    "tags": ["fire"],
+    "count": 2,
+    "shape": "square",
+    "size": [
+        0.5,
+        1
+    ],
+    "colors": [
+        [
+            255,
+            240,
+            170
+        ],
+        [
+            255,
+            180,
+            80
+        ]
+    ],
+    "speed": [
+        20,
+        60
+    ],
+    "angle": [
+        200,
+        340
+    ],
+    "gravity": 200,
+    "drag": 1.0,
+    "life": [
+        0.15,
+        0.35
+    ],
+    "shrink": true,
+    "spread": 1
+}

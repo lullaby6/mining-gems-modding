@@ -1,0 +1,39 @@
+{
+    "overlay_color": [12, 7, 4, 170],
+    "z": 200,
+    "show_sound": "ui_warning",
+    "accept_icon": "world",
+    "accept_icons": {
+        "new_world": "world",
+        "delete_save": "trash",
+        "edit_world_mods": "mods"
+    },
+    "panel": {
+        "padding_x": 40,
+        "padding_y": 32
+    },
+    "title": {
+        "font_size": 30,
+        "color": [255, 206, 92],
+        "shadow_color": [38, 20, 8],
+        "shadow_offset": [0, 4],
+        "icon": "warning",
+        "icon_size": 26,
+        "icon_gap": 14,
+        "margin_bottom": 20
+    },
+    "text": {
+        "font_size": 16,
+        "width": 420,
+        "color": [255, 238, 212],
+        "shadow_color": [20, 12, 6],
+        "shadow_offset": [0, 2],
+        "line_gap": 8,
+        "margin_bottom": 28
+    },
+    "buttons": {
+        "gap": 20,
+        "icon_size": 22,
+        "icon_color": [255, 214, 120]
+    }
+}

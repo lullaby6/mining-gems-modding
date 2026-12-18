@@ -1,0 +1,106 @@
+{
+    "z": 170,
+    "overlay_color": [12, 7, 4, 150],
+    "close_sound": "ui_back",
+    "panel": {
+        "width": 980,
+        "padding_x": 36,
+        "padding_y": 28
+    },
+    "title": {
+        "font_size": 38,
+        "color": [255, 206, 92],
+        "shadow_color": [38, 20, 8],
+        "shadow_offset": [0, 5],
+        "icon": "world",
+        "icon_size": 28,
+        "icon_gap": 16,
+        "margin_bottom": 18
+    },
+    "port_bar": {
+        "height": 34,
+        "margin_bottom": 14,
+        "label_size": 15,
+        "label_color": [255, 214, 120],
+        "info_size": 13,
+        "info_color": [186, 156, 126],
+        "width": 100,
+        "gap": 12
+    },
+    "card": {
+        "height": 84,
+        "gap": 12,
+        "padding_x": 18,
+        "padding_y": 14,
+        "line_gap": 10,
+        "title_size": 18,
+        "title_color": [255, 228, 156],
+        "empty_title_color": [174, 146, 120],
+        "biome_size": 13,
+        "biome_color": [212, 184, 152],
+        "active_color": [146, 232, 162],
+        "mp_color": [116, 212, 255],
+        "mods_color": [228, 174, 255],
+        "time_size": 12,
+        "time_color": [156, 130, 104],
+        "empty_size": 14,
+        "empty_color": [134, 110, 88],
+        "header_gap": 10,
+        "shadow_color": [20, 12, 6],
+        "stat_size": 14,
+        "stat_icon_size": 14,
+        "stat_icon_gap": 6,
+        "stat_gap": 16,
+        "stat_color": [244, 228, 204],
+        "stat_colors": {
+            "time": [174, 224, 186],
+            "depth": [160, 214, 255],
+            "health": [255, 112, 112],
+            "coins": [255, 214, 96],
+            "bosses": [228, 156, 255],
+            "seed": [168, 144, 118]
+        },
+        "button_gap": 10,
+        "mods_width": 98,
+        "play_width": 118,
+        "delete_width": 44,
+        "new_width": 172,
+        "icon_size": 14,
+        "icon_color": [255, 214, 120],
+        "delete_icon_color": [255, 220, 210],
+        "style": {
+            "color": [64, 42, 26, 230],
+            "border_color": [126, 86, 54],
+            "border_width": 2,
+            "border_radius": 5,
+            "highlight_color": [255, 220, 170, 22],
+            "shadow_color": [0, 0, 0, 95],
+            "shadow_offset": [0, 3],
+            "noise": true
+        },
+        "empty_style": {
+            "color": [46, 30, 19, 185],
+            "border_color": [92, 62, 40],
+            "border_width": 2,
+            "border_radius": 5,
+            "highlight_color": [255, 220, 170, 12],
+            "shadow_color": [0, 0, 0, 75],
+            "shadow_offset": [0, 2],
+            "noise": true
+        }
+    },
+    "back": {
+        "margin_top": 22,
+        "min_width": 220,
+        "icon_size": 18,
+        "icon_color": [255, 214, 120]
+    },
+    "hint": {
+        "font_size": 13,
+        "color": [182, 148, 112],
+        "icon": "keyboard",
+        "icon_size": 13,
+        "icon_gap": 8,
+        "margin_top": 12
+    }
+}

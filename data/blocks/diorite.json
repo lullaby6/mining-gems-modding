@@ -1,0 +1,43 @@
+{
+    "id": "diorite",
+    "name": "blocks.diorite",
+    "tags": ["stone", "natural"],
+    "image": "block/diorite.png",
+    "flip": "hv",
+    "wall": true,
+    "solid": true,
+    "breakable": true,
+    "mine_time": 0.4,
+    "particle_color": [
+        198,
+        198,
+        198
+    ],
+    "break_particles": "debris",
+    "mine_particles": "mining_chips",
+    "mine_particle_interval": 0.07,
+    "patches": {
+        "per_1000_tiles": 0.3,
+        "radius": [
+            2.0,
+            4.0
+        ],
+        "blobs": [
+            3,
+            7
+        ],
+        "spread": 3.0,
+        "depth": [
+            4,
+            1000
+        ],
+        "replace": [
+            "stone"
+        ]
+    },
+    "sounds": {
+        "step": "step_stone",
+        "mine": "mine_rock"
+    },
+    "script": null
+}

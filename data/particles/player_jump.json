@@ -1,0 +1,15 @@
+{
+    "id": "player_jump",
+    "tags": ["player"],
+    "count": 7,
+    "shape": "square",
+    "size": [1.5, 1.5],
+    "colors": [[160, 150, 138], [120, 112, 102]],
+    "speed": [20, 55],
+    "angle": [170, 370],
+    "gravity": 160,
+    "drag": 2,
+    "life": [0.25, 0.5],
+    "shrink": false,
+    "spread": 3
+}

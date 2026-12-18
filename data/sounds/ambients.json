@@ -1,0 +1,14 @@
+{
+    "cave_entrance": {"files": ["ambients/cave_entrance.ogg"], "loop": true, "volume": 0.45, "ambient": {"depth": [-1000, 12], "fade": 10}},
+    "damp_cave": {"files": ["ambients/damp_cave.ogg"], "loop": true, "volume": 0.5, "ambient": {"depth": [6, 160], "fade": 30}},
+    "dripping_grotto": {"files": ["ambients/dripping_grotto.ogg"], "loop": true, "volume": 0.45, "ambient": {"depth": [130, 420], "fade": 60}},
+    "deep_cavern": {"files": ["ambients/deep_cavern.ogg"], "loop": true, "volume": 0.5, "ambient": {"depth": [380, 1000], "fade": 80}},
+    "crystal_cave": {"files": ["ambients/crystal_cave.ogg"], "loop": true, "volume": 0.3, "ambient": {"depth": [650, 1000], "fade": 100}},
+    "water": {"files": ["ambients/underground_lake.ogg"], "loop": true, "volume": 0.35, "ambient": {"liquid": "water", "cells": 40}},
+    "lava": {"files": ["ambients/lava_cave.ogg"], "loop": true, "volume": 0.4, "ambient": {"liquid": "lava", "cells": 25}},
+    "drop": {"files": ["ambients/drop_1.ogg", "ambients/drop_2.ogg", "ambients/drop_3.ogg", "ambients/drop_4.ogg", "ambients/drop_5.ogg", "ambients/drop_6.ogg"], "volume": 0.3, "ambient": {"interval": [2.5, 7], "spawn": "cave_ceiling", "min_depth": 6}},
+    "rumble": {"files": ["ambients/rumble_1.ogg", "ambients/rumble_2.ogg", "ambients/rumble_3.ogg"], "volume": 0.2, "ambient": {"interval": [45, 120], "min_depth": 40}},
+    "boss_intro": {"files": ["ambients/boss_intro.ogg"], "volume": 0.6, "max_instances": 1},
+    "boss_victory": {"files": ["ambients/boss_victory.ogg"], "volume": 0.6, "max_instances": 1},
+    "boss_drone": {"files": ["ambients/boss_drone.ogg"], "loop": true, "volume": 0.55, "ambient": {"boss": true}}
+}

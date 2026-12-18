@@ -1,0 +1,52 @@
+{
+    "id": "rock",
+    "name": "blocks.rock",
+    "tags": ["falls", "decoration"],
+    "image": "block/rock.png",
+    "solid": false,
+    "breakable": true,
+    "mine_time": 0.2,
+    "drops": {
+        "item": "rock",
+        "chance": 0.75,
+        "fail": {
+            "particles": "rock_shatter",
+            "sound": "gravel_fall",
+            "shake": {"intensity": 1.2, "duration": 0.1, "decay": true}
+        },
+        "count": [
+            1,
+            1
+        ],
+        "bonus_chance": 0,
+        "bonus_count": [
+            1,
+            1
+        ]
+    },
+    "falls": {
+        "break_in": []
+    },
+    "particle_color": [
+        88,
+        88,
+        88
+    ],
+    "break_particles": "debris",
+    "mine_particles": "mining_chips",
+    "mine_particle_interval": 0.07,
+    "decoration": {
+        "spawn": "floor",
+        "per_1000": 25,
+        "size": [
+            1,
+            1
+        ],
+        "min_depth": 4
+    },
+    "sounds": {
+        "mine": "mine_rock",
+        "break": "rock_collapse"
+    },
+    "script": null
+}

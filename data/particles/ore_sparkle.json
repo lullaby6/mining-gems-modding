@@ -1,0 +1,14 @@
+{
+    "id": "ore_sparkle",
+    "tags": ["sparkle"],
+    "count": 1,
+    "shape": "square",
+    "size": [0.75, 1.25],
+    "colors": [[255, 255, 255]],
+    "speed": [0, 4],
+    "angle": [250, 290],
+    "gravity": -4,
+    "life": [0.35, 0.7],
+    "shrink": true,
+    "fade": true
+}

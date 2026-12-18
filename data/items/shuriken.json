@@ -1,0 +1,31 @@
+{
+    "id": "shuriken",
+    "name": "items.shuriken",
+    "description": "items.shuriken.description",
+    "tags": [
+        "throwable",
+        "uncommon",
+        "usable",
+        "ranged"
+    ],
+    "image": "item/shuriken.png",
+    "category": "throwable",
+    "rarity": "uncommon",
+    "stack": 16,
+    "held_scale": 1.25,
+    "throws": {
+        "entity": "thrown_shuriken",
+        "time_per_tile": 0.024,
+        "flight_time": [
+            0.1,
+            0.38
+        ],
+        "max_speed": 600
+    },
+    "cooldown": "shuriken_cooldown",
+    "sounds": {
+        "pickup": "pickup",
+        "use": "swing"
+    },
+    "script": "throwable"
+}

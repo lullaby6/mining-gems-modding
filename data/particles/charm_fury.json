@@ -1,0 +1,16 @@
+{
+    "id": "charm_fury",
+    "tags": ["charm", "combat"],
+    "count": 2,
+    "shape": "square",
+    "size": [1, 2],
+    "colors": [[235, 54, 48], [255, 118, 64], [176, 24, 30]],
+    "speed": [12, 34],
+    "angle": [240, 300],
+    "gravity": -25,
+    "drag": 1.8,
+    "life": [0.25, 0.55],
+    "shrink": true,
+    "fade": true,
+    "spread": 6
+}

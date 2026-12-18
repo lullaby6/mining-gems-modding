@@ -1,0 +1,14 @@
+{
+    "id": "mining_chips",
+    "tags": ["block"],
+    "count": 1,
+    "shape": "square",
+    "size": [1.5, 1.5],
+    "colors": "block",
+    "speed": [20, 70],
+    "angle": [210, 330],
+    "gravity": 600,
+    "life": [0.2, 0.4],
+    "shrink": false,
+    "spread": 5
+}

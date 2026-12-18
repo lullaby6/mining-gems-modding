@@ -1,0 +1,16 @@
+{
+    "id": "charm_hive_heal",
+    "tags": ["charm", "health"],
+    "count": 18,
+    "shape": "square",
+    "size": [1, 2],
+    "colors": [[255, 198, 68], [255, 228, 128], [232, 138, 36], [255, 246, 200]],
+    "speed": [25, 70],
+    "angle": [0, 360],
+    "gravity": -45,
+    "drag": 2.4,
+    "life": [0.45, 0.9],
+    "shrink": true,
+    "fade": true,
+    "spread": 4
+}

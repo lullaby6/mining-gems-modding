@@ -1,0 +1,63 @@
+{
+    "z": 60,
+    "overlay_color": [
+        12,
+        7,
+        4,
+        70
+    ],
+    "click_pad": 6,
+    "intro": [
+        "seller.intro.1",
+        "seller.intro.2",
+        "seller.intro.3",
+        "seller.intro.4",
+        "seller.intro.5",
+        "seller.intro.6"
+    ],
+    "panel": {
+        "width": 680,
+        "padding_x": 24,
+        "padding_y": 20,
+        "margin_bottom": 96
+    },
+    "portrait": {
+        "entity": "seller",
+        "size": 72,
+        "gap": 20
+    },
+    "name": {
+        "text": "entities.seller",
+        "font_size": 18,
+        "color": [
+            255,
+            206,
+            92
+        ],
+        "margin_bottom": 8
+    },
+    "text": {
+        "font_size": 15,
+        "color": [
+            255,
+            238,
+            212
+        ],
+        "shadow_color": [
+            20,
+            12,
+            6
+        ],
+        "line_gap": 6,
+        "chars_per_second": 55
+    },
+    "hint": {
+        "font_size": 11,
+        "color": [
+            196,
+            160,
+            122
+        ],
+        "margin_top": 10
+    }
+}

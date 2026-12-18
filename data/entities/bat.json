@@ -1,0 +1,68 @@
+{
+    "id": "bat",
+    "class": "Bat",
+    "script": "bat",
+    "name": "entities.bat",
+    "tags": ["enemy", "flying"],
+
+    "image": "entity/bat.png",
+    "image_offset": [-4, -1],
+    "size": [10, 5],
+    "corner_radius": 1,
+    "mass": 0.5,
+    "friction": 0,
+    "gravity_scale": 0,
+    "track_radius": 4,
+
+    "health": 2,
+    "damage": 1,
+    "contact_knockback": [110, 90],
+    "invulnerability": 0.3,
+    "knockback_stun": 0.3,
+    "hurt_blink": {"color": [255, 40, 40, 170], "speed": 10},
+    "hit_color": [149, 110, 138],
+    "blood": {"color": [170, 24, 30], "stains": [1, 2]},
+    "hit_particles": "hit",
+    "death_particles": "bat_death",
+    "sounds": {"hurt": "bat_hurt", "death": "bat_death", "flap": "bat_flap", "attack": "bat_attack"},
+    "flap_sound_interval": [1.6, 3.0],
+    "voice": {"sound": "bat_attack", "interval": [10, 22]},
+    "death_animation": {"duration": 0.6, "spin": 60, "hop": 60, "flash": [255, 255, 255, 200]},
+
+    "motion": {
+        "speed": 75,
+        "accel": 700,
+        "slow_radius": 10,
+        "flap_speed": 13,
+        "bob": 55,
+        "sway": 18,
+        "sway_speed": 2.2,
+        "turn_speed": 8,
+        "flap_squash": 0.45,
+        "hang_fold": 0.55,
+        "roost_after": 6,
+        "roost_reach": 24,
+        "perch_distance": 3
+    },
+
+    "ai": {
+        "follow_range": 4,
+        "stop_follow_range": 10,
+        "repath_interval": 0.3,
+        "max_nodes": 400,
+        "lunge_range": 1.0,
+        "attack_cooldown": 0.9,
+        "wander": {"walk": [1, 2.5], "idle": [0.5, 1.5], "radius": 4, "attempts": 8}
+    },
+
+    "spawn": {
+        "on": "ceiling",
+        "interval": 4,
+        "max_alive": 4,
+        "min_distance": 12,
+        "max_distance": 30,
+        "min_depth": 10,
+        "attempts": 40,
+        "despawn_distance": 60
+    }
+}

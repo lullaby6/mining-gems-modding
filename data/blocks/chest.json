@@ -1,0 +1,53 @@
+{
+    "id": "chest",
+    "name": "blocks.chest",
+    "tags": ["container", "decoration", "light"],
+    "image": "block/chest.png",
+    "solid": false,
+    "breakable": true,
+    "mine_time": 0.3,
+    "loot": "chest",
+    "particle_color": [
+        120,
+        84,
+        46
+    ],
+    "light": {
+        "radius": 26,
+        "color": [
+            255,
+            200,
+            80
+        ],
+        "intensity": 0.5,
+        "falloff": 1.6
+    },
+    "break_particles": "debris",
+    "mine_particles": "mining_chips",
+    "mine_particle_interval": 0.07,
+    "break_shake": {
+        "intensity": 1.5,
+        "duration": 0.08
+    },
+    "decoration": {
+        "spawn": "floor",
+        "per_1000": 1.2,
+        "size": [
+            1,
+            1
+        ],
+        "min_depth": 40
+    },
+    "sounds": {
+        "break": "chest_open"
+    },
+    "script": null,
+    "becomes": "chest_opened",
+    "spawns": {
+        "entity": "mimic",
+        "chance": 0.15,
+        "delay": 1.0,
+        "particles": "creature_burst",
+        "replace_loot": true
+    }
+}

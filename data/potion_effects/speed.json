@@ -1,0 +1,15 @@
+{
+    "id": "speed",
+    "name": "effects.speed",
+    "tags": ["potion", "timed"],
+    "description": "effects.speed.description",
+    "color": [
+        112,
+        206,
+        248
+    ],
+    "duration": 90,
+    "modifiers": {
+        "run_speed": 1.3
+    }
+}

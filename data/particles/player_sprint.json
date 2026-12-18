@@ -1,0 +1,15 @@
+{
+    "id": "player_sprint",
+    "tags": ["player"],
+    "count": 4,
+    "shape": "square",
+    "size": [1, 3],
+    "colors": [[175, 165, 150], [138, 130, 118], [105, 98, 90]],
+    "speed": [90, 210],
+    "angle": [185, 245],
+    "gravity": 150,
+    "drag": 1.8,
+    "life": [0.3, 0.7],
+    "shrink": true,
+    "spread": 3
+}

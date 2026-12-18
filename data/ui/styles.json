@@ -1,0 +1,104 @@
+{
+    "button": {
+        "font": "text",
+        "font_size": 24,
+        "font_color": [255, 238, 212],
+        "hover_font_color": [255, 214, 120],
+        "color": [92, 61, 38],
+        "hover_color": [122, 82, 50],
+        "pressed_color": [70, 46, 28],
+        "border_width": 3,
+        "border_color": [146, 102, 62],
+        "hover_border_color": [255, 198, 96],
+        "border_radius": 4,
+        "shadow_offset": [0, 5],
+        "shadow_color": [18, 10, 4, 200],
+        "pressed_offset": [0, 4],
+        "hover_scale": 1.03,
+        "padding_x": 24,
+        "padding_y": 14,
+        "min_width": 340,
+        "align": "left",
+        "icon_spacing": 20,
+        "hover_sound": "ui_hover",
+        "click_sound": "ui_click",
+        "noise": true
+    },
+    "danger": {
+        "extends": "button",
+        "click_sound": "ui_back",
+        "color": [116, 44, 34],
+        "hover_color": [150, 58, 44],
+        "pressed_color": [90, 34, 26],
+        "border_color": [186, 92, 68],
+        "hover_border_color": [255, 140, 110]
+    },
+    "tab": {
+        "extends": "button",
+        "font_size": 18,
+        "min_width": 0,
+        "padding_x": 18,
+        "padding_y": 10,
+        "align": "center",
+        "icon_spacing": 10,
+        "shadow_offset": [0, 4],
+        "pressed_offset": [0, 3],
+        "toggle": true,
+        "toggled_color": [160, 108, 56],
+        "hover_scale": 1.0
+    },
+    "option": {
+        "extends": "button",
+        "font_size": 18,
+        "min_width": 250,
+        "padding_y": 10,
+        "align": "center",
+        "shadow_offset": [0, 4],
+        "pressed_offset": [0, 3],
+        "hover_scale": 1.0,
+        "click_sound": null
+    },
+    "slider": {
+        "extends": "option",
+        "pressed_offset": [0, 0]
+    },
+    "small": {
+        "extends": "button",
+        "font_size": 14,
+        "min_width": 0,
+        "padding_x": 12,
+        "padding_y": 7,
+        "align": "center",
+        "icon_spacing": 8,
+        "border_width": 2,
+        "shadow_offset": [0, 3],
+        "pressed_offset": [0, 2],
+        "hover_scale": 1.0
+    },
+    "small_danger": {
+        "extends": "small",
+        "click_sound": "ui_back",
+        "color": [116, 44, 34],
+        "hover_color": [150, 58, 44],
+        "pressed_color": [90, 34, 26],
+        "border_color": [186, 92, 68],
+        "hover_border_color": [255, 140, 110]
+    },
+    "panel": {
+        "color": [44, 28, 18, 222],
+        "border_color": [120, 82, 50],
+        "border_width": 3,
+        "border_radius": 6,
+        "highlight_color": [255, 220, 170, 26],
+        "shadow_color": [0, 0, 0, 110],
+        "shadow_offset": [0, 6],
+        "noise": true
+    },
+    "hud_panel": {
+        "extends": "panel",
+        "color": [44, 28, 18, 200],
+        "border_width": 2,
+        "border_radius": 4,
+        "shadow_offset": [0, 3]
+    }
+}

@@ -1,0 +1,158 @@
+import math, random
+import pygame
+from engine import Sprite, lerp, move_towards
+from src import art, audio, config, content, fx
+from src.world.liquids import apply_physics, dominant
+
+D = config.DROPS
+
+
+class ItemDrop(Sprite):
+    def __init__(self, item_id, x, y, age=0.0, launch=True, pickup_delay=None):
+        item = content.items[item_id]
+        size = D['size']
+        image = art.item_image(item)
+        super().__init__(x=x - size / 2, y=y - size / 2, z=D['z'], width=size, height=size, image=image,
+                         image_width=size, image_height=size, tags=['item_drop'],
+                         physics=dict(body='dynamic', shape='box', friction=D['friction'], fixed_rotation=True,
+                                      gravity_scale=D['gravity_scale'], max_speed=D['max_speed']))
+        self.item = item
+        self.age = age
+        self.pickup_delay = D['pickup_delay'] if pickup_delay is None else pickup_delay
+        self.phase = random.uniform(0, math.tau)
+        self.white = None
+        # lit items (a torch on the floor) keep burning: small flames and light, until they touch a liquid
+        self.flames = fx.Flames(item) if item.get('flame') else None
+        self.light = dict(item.drop_light) if item.get('drop_light') else None
+        self.wet = False
+        self.swarming = False
+        if launch:
+            self.velocity = (random.uniform(*D['launch_x']), random.uniform(*D['launch_y']))
+
+    def should_collide(self, other, arbiter):
+        if self.swarming:
+            return False
+        return not ({'item_drop', 'player', 'enemy', 'npc'} & set(other.tags))
+
+    @property
+    def time_left(self):
+        return D['lifetime'] - self.age
+
+    def update(self):
+        self.age += self.dt
+        if self.time_left <= 0:
+            self.destroy()
+            return
+        if self.update_liquid():
+            return
+        bob = D['bob']
+        self.image_offset_y = -bob['pixels'] * (0.5 + 0.5 * math.sin(self.age * bob['speed'] + self.phase))
+        self.update_flames()
+        self.update_despawn()
+        self.swarming = False
+        player = getattr(self.scene, 'player', None)
+        if self.age < self.pickup_delay:
+            return
+        if player is not None and not player.dead and player.active:
+            r = D['pickup_range']
+            near = (self.x - r < player.x + player.width and player.x < self.x + self.width + r and
+                    self.y - r < player.y + player.height and player.y < self.y + self.height + r)
+            if player.inventory.can_add(self.item.id):
+                if near:
+                    self.pick_up(player)
+                    return
+                if self.attract(player):
+                    return
+            elif near:
+                self.scene.inventory_full()
+        # in LAN host mode, remote players with Gathering Swarm also attract drops toward them
+        all_players = getattr(self.scene, 'all_players', None)
+        if all_players is not None:
+            for other in all_players(alive_only=True):
+                if other is not player and getattr(other, '_charm_gathering', None) is not None:
+                    if self.attract(other):
+                        return
+
+    def attract(self, player):
+        m = D['magnet']
+        g = getattr(player, '_charm_gathering', None)
+        rng = (g['range'] if g else m['range']) * config.TILE
+        dx, dy = player.center_x - self.center_x, player.center_y - self.center_y
+        dist = math.hypot(dx, dy)
+        if dist <= 0 or dist > rng:
+            return False
+        through = bool(g and g.get('through_walls'))
+        if not through and self.scene.world.raycast(self.center_x, self.center_y, player.center_x, player.center_y) is not None:
+            return False
+        speed = m['speed'] * (g['speed_mult'] if g else 1.0)
+        accel = m['accel'] * (g['accel_mult'] if g else 1.0)
+        vx, vy = self.velocity
+        step = accel * self.dt
+        nx = move_towards(vx, dx / dist * speed, step)
+        ny = move_towards(vy, dy / dist * speed, step)
+        if through:
+            self.swarming = True
+            ny -= self.scene.space.gravity[1] * D['gravity_scale'] * self.dt / 2
+        self.velocity = (nx, ny)
+        return True
+
+    def update_liquid(self):
+        found = self.scene.liquids.touching(self.x, self.y, self.width, self.height)
+        for liquid in found:
+            if liquid.call_first('on_item_touch', self):
+                return True
+        liquid, depth = dominant(found)
+        self.wet = self.wet or liquid is not None
+        if liquid is not None and depth >= liquid.physics['min_depth']:
+            apply_physics(self, liquid, self.dt, self.scene.space.gravity[1] * D['gravity_scale'],
+                          max_rise=liquid.physics['max_rise'])
+        return False
+
+    def update_flames(self):
+        if self.flames is None:
+            return
+        if self.wet:
+            self.flames, self.light = None, None
+            return
+        dx, dy = self.item.flame['at']
+        k = self.width / self.image.get_width()
+        self.flames.update(self.scene, self.dt, 0.0,
+                           (self.center_x + dx * k, self.center_y + self.image_offset_y + dy * k))
+
+    def warning(self):
+        return max(0.0, 1 - self.time_left / D['despawn']['warning'])
+
+    def update_despawn(self):
+        k = self.warning()
+        self.image_alpha = round(255 * lerp(1, D['despawn']['fade_to'], k))
+
+    def blinking(self):
+        k = self.warning()
+        if not k:
+            return False
+        speed = lerp(*D['despawn']['blink_speed'], k)
+        return math.sin(self.age * speed * math.tau) > 0
+
+    def draw(self):
+        if not self.blinking():
+            return
+        if self.white is None:
+            mask = pygame.mask.from_surface(self.drawing_image_surface())
+            self.white = mask.to_surface(setcolor=(255, 255, 255, 255), unsetcolor=(0, 0, 0, 0))
+        self.white.set_alpha(round(D['despawn']['blink_alpha'] * self.image_alpha / 255))
+        g = self.game
+        self.game.screen.blit(self.white, (round(self.x + self.image_offset_x - g._ox),
+                                           round(self.y + self.image_offset_y - g._oy)))
+
+    def drawing_image_surface(self):
+        return pygame.transform.scale(self.image, (self.width, self.height))
+
+    def pick_up(self, player):
+        player.give(self.item.id)
+        fx = getattr(self.scene, 'particles', None)
+        if fx is not None:
+            fx.play(D['pickup_particles'], self.center_x, self.center_y, color=self.item.get('particle_color'))
+        self.destroy()
+
+    def to_save(self):
+        return [self.item.id, round(self.center_x, 2), round(self.center_y, 2), round(self.age, 2)]

@@ -1,0 +1,13 @@
+{
+    "id": "water_drip",
+    "tags": ["liquid"],
+    "count": 1,
+    "shape": "square",
+    "size": [1, 1],
+    "colors": [[120, 170, 250]],
+    "speed": [0, 0],
+    "angle": [90, 90],
+    "gravity": 420,
+    "life": [1, 1],
+    "shrink": false
+}

@@ -1,0 +1,67 @@
+{
+    "id": "thrown_shuriken",
+    "class": "Arrow",
+    "script": "arrow",
+    "name": "items.shuriken",
+    "tags": [
+        "projectile",
+        "thrown",
+        "hires",
+        "no_flip"
+    ],
+    "image": "item/shuriken.png",
+    "image_angle": 0,
+    "tip": 3,
+    "spin": 900,
+    "size": [
+        8,
+        8
+    ],
+    "z": 6,
+    "own_flight": true,
+    "max_fall": 520,
+    "flight_life": 8,
+    "blink": {
+        "last": 1.5,
+        "speed": 10
+    },
+    "embed": 3,
+    "water": {
+        "drag": 6,
+        "sink_speed": 28,
+        "turn": 3
+    },
+    "web": {
+        "drag": 14
+    },
+    "hit_particles": "hit",
+    "stick_particles": "mining_chips",
+    "gravity_scale": 0.08,
+    "damage": 2,
+    "knockback": [
+        120,
+        80
+    ],
+    "stuck_life": 30,
+    "pickup": {
+        "item": "shuriken",
+        "range": 10,
+        "particles": "item_pickup"
+    },
+    "in_creature": {
+        "depth": 2,
+        "time": 3,
+        "floor_life": 3,
+        "fall": {
+            "speed": [
+                40,
+                90
+            ],
+            "gravity_scale": 0.6
+        }
+    },
+    "sounds": {
+        "stick": "pick_stick",
+        "burn": "item_burn"
+    }
+}

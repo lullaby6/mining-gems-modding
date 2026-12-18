@@ -1,0 +1,26 @@
+{
+    "done_delay": 0.9,
+    "show_sound": "inventory_slot",
+    "done_sound": "ui_toggle_on",
+    "hints": [
+        {
+            "id": "hang",
+            "icon": "dig",
+            "trigger": "near_wall",
+            "delay": 0.15,
+            "goal": "hang",
+            "timeout": 7.0
+        },
+        {
+            "id": "hang_jump",
+            "icon": "dig",
+            "trigger": "hanging",
+            "after": "hang",
+            "delay": 0.8,
+            "goal": "jump_off",
+            "timeout": 6.0,
+            "keys": ["jump"],
+            "hint": ["left", "right"]
+        }
+    ]
+}

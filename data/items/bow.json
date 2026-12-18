@@ -1,0 +1,16 @@
+{
+    "id": "bow",
+    "name": "items.bow",
+    "tags": ["weapon", "rare", "usable", "ranged"],
+    "image": "item/bow.png",
+    "category": "weapon",
+    "stack": 1,
+    "rarity": "rare",
+    "held_scale": 1.5,
+    "held_aim": -135,
+    "cooldown": "bow_cooldown",
+    "shoots": {"ammo": "arrow", "entity": "arrow", "damage": 2, "time_per_tile": 0.02,
+               "flight_time": [0.06, 0.5], "max_speed": 520, "empty_sound": "ui_warning"},
+    "sounds": {"use": "arrow_shoot"},
+    "script": "ranged"
+}

@@ -1,0 +1,57 @@
+{
+    "id": "iron",
+    "name": "blocks.iron",
+    "tags": ["ore"],
+    "image": "block/stone.png",
+    "flip": "none",
+    "overlay": "block/iron.png",
+    "solid": true,
+    "breakable": true,
+    "mine_time": 0.55,
+    "drops": {
+        "item": "iron",
+        "count": [
+            1,
+            1
+        ],
+        "bonus_chance": 0.1,
+        "bonus_count": [
+            2,
+            2
+        ]
+    },
+    "particle_color": [
+        190,
+        126,
+        116
+    ],
+    "break_particles": "debris",
+    "break_shake": {
+        "intensity": 1.4,
+        "duration": 0.09,
+        "decay": true
+    },
+    "hit_stop": 0.03,
+    "mine_particles": "mining_chips",
+    "mine_particle_interval": 0.07,
+    "veins": {
+        "per_1000_exposed": 13.0,
+        "size": [
+            4,
+            10
+        ],
+        "depth": [
+            20,
+            1000
+        ],
+        "max_depth": 4,
+        "replace": [
+            "stone"
+        ]
+    },
+    "sounds": {
+        "step": "step_stone",
+        "mine": "mine_ore"
+    },
+    "script": null
+}

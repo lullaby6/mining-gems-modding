@@ -1,0 +1,14 @@
+{
+    "id": "silver",
+    "name": "items.silver",
+    "tags": ["ore", "uncommon", "sellable", "mineral"],
+    "category": "ore",
+    "rarity": "uncommon",
+    "image": ["block/stone.png", "block/silver.png", "block/block_outline.png"],
+    "stack": 999,
+    "particle_color": [185, 200, 208],
+    "sounds": {"pickup": "pickup_ore"},
+    "script": null,
+    "value": 3,
+    "sell_lot": 32
+}

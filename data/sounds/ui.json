@@ -1,0 +1,15 @@
+{
+    "ui_hover": {"files": ["ui/hover.ogg"], "volume": 0.25, "cooldown": 0.03},
+    "ui_click": {"files": ["ui/click.ogg"], "volume": 0.4},
+    "ui_back": {"files": ["ui/back.ogg"], "volume": 0.4},
+    "ui_toggle_on": {"files": ["ui/toggle_on.ogg"], "volume": 0.45},
+    "ui_toggle_off": {"files": ["ui/toggle_off.ogg"], "volume": 0.45},
+    "pause": {"files": ["ui/pause.ogg"], "volume": 0.4},
+    "resume": {"files": ["ui/resume.ogg"], "volume": 0.4},
+    "inventory_open": {"files": ["ui/sack_1.ogg", "ui/sack_2.ogg", "ui/sack_3.ogg"], "volume": 0.35},
+    "inventory_close": {"files": ["ui/sack_1.ogg", "ui/sack_2.ogg", "ui/sack_3.ogg"], "volume": 0.35},
+    "inventory_slot": {"files": ["ui/inventory_slot.ogg"], "volume": 0.3},
+    "hotbar_select": {"files": ["ui/inventory_slot.ogg"], "volume": 0.15, "cooldown": 0.04},
+    "ui_warning": {"files": ["ui/warning.ogg"], "volume": 0.4, "cooldown": 0.5},
+    "ui_failure": {"files": ["ui/failure.ogg"], "volume": 0.45}
+}

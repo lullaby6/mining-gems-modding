@@ -1,0 +1,40 @@
+{
+    "id": "water",
+    "name": "liquids.water",
+    "tags": ["liquid", "swimmable"],
+    "image": "block/water.png",
+    "top": "block/water_top.png",
+    "alpha": 150,
+    "interval": 1,
+    "particle_color": [70, 130, 245],
+    "drown": true,
+    "physics": {
+        "min_depth": 0.3,
+        "gravity": 0.3,
+        "max_fall": 55,
+        "dive_fall": 140,
+        "max_rise": 160,
+        "max_speed_x": 60,
+        "brake": 2500
+    },
+    "swim": {
+        "speed": 110,
+        "accel": 900,
+        "jump": 1.1,
+        "jump_cooldown": 0.3
+    },
+    "splash": {"particles": "splash", "min_speed": 40},
+    "bubbles": {"particles": "bubble", "interval": [0.25, 0.7]},
+    "drips": {"rate": 1.5, "attempts": 40, "max_height": 14, "particles": "water_drip", "ripple": "ripple", "sound": "drop"},
+    "contact": {
+        "lava": {"block": "obsidian", "min_amount": 32, "particles": "burn", "sound": "sizzle"}
+    },
+    "pools": {
+        "per_1000_cave": 5,
+        "size": [25, 160],
+        "surface": [96, 255],
+        "depth": [6, 1000]
+    },
+    "sounds": {"splash": "splash", "swim": "swim"},
+    "script": ["wash", "contact"]
+}

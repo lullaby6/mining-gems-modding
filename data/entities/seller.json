@@ -1,0 +1,189 @@
+{
+    "id": "seller",
+    "class": "Seller",
+    "script": "seller",
+    "name": "entities.seller",
+    "tags": ["npc", "digger"],
+    "image": "entity/seller.png",
+    "image_offset": [
+        -4,
+        -5
+    ],
+    "size": [
+        8,
+        10
+    ],
+    "corner_radius": 1,
+    "mass": 1,
+    "track_radius": 4,
+    "run_speed": 55,
+    "ground_accel": 1400,
+    "air_accel": 800,
+    "jump_height": 2,
+    "jump_margin": 6,
+    "max_fall": 720,
+    "coyote_time": 0.08,
+    "jump_buffer": 0.1,
+    "jump_cooldown": 0.15,
+    "wall_probe_inset": 2,
+    "head_offset": 2,
+    "walk_min_speed": 10,
+    "walk_bob": {
+        "pixels": 1,
+        "speed": 12
+    },
+    "walk_particles": "player_walk",
+    "walk_particle_interval": 0.12,
+    "walk_particle_min_speed": 0.5,
+    "jump_particles": "player_jump",
+    "health": 1,
+    "damage": 0,
+    "contact_knockback": [
+        170,
+        160
+    ],
+    "invulnerability": 0.35,
+    "knockback_stun": 0.3,
+    "hurt_blink": {
+        "color": [
+            255,
+            40,
+            40,
+            170
+        ],
+        "speed": 10
+    },
+    "hit_color": [
+        150,
+        104,
+        56
+    ],
+    "hit_particles": "hit",
+    "death_particles": "skeleton_death",
+    "surface_steps": true,
+    "step_gain": 0.6,
+    "sounds": {
+        "step": "step",
+        "land": "land"
+    },
+    "step_interval": 0.45,
+    "fall_damage": {
+        "min_height": 6,
+        "per_block": 0.25
+    },
+    "ai": {
+        "follow_range": 1000,
+        "stop_follow_range": 1000,
+        "repath_interval": 0.4,
+        "max_nodes": 600,
+        "jump_tiles": 2,
+        "max_drop": 6,
+        "lunge_range": 0,
+        "arrive": 2,
+        "attack_cooldown": 0.8,
+        "swims": true,
+        "swim_up": 0.5,
+        "wander": {
+            "walk": [
+                1.5,
+                4
+            ],
+            "idle": [
+                1,
+                3
+            ]
+        }
+    },
+    "mine": {
+        "range": 1000,
+        "time_factor": 0.35,
+        "strike_interval": 0.35,
+        "path_cost": 3,
+        "walk_detour": 2.5,
+        "max_block_time": 5
+    },
+    "tool": {
+        "item": "iron_pickaxe",
+        "scale": 1.5,
+        "hand_offset": [
+            8,
+            -5
+        ],
+        "idle_angle": -20,
+        "swing": {
+            "from": -70,
+            "range": 110
+        }
+    },
+    "contact_damage": false,
+    "trade": {
+        "talk_range": 2.2,
+        "arrive": 1.6,
+        "leave_distance": 40,
+        "roam_notice": 7,
+        "greet_time": 4.0,
+        "fade_in": 0.6,
+        "stuck": {"time": 6.0, "progress": 1.0},
+        "stock": {
+            "surface": [
+                {
+                    "item": "torch",
+                    "count": 8,
+                    "price": 1,
+                    "max": [3, 5]
+                },
+                {
+                    "item": "ladder",
+                    "count": 4,
+                    "price": 1,
+                    "max": [3, 5]
+                },
+                {
+                    "item": "dynamite",
+                    "count": 1,
+                    "price": 2,
+                    "max": [2, 3]
+                }
+            ],
+            "cave": {
+                "base": [
+                    {"item": "torch", "count": 8, "price": 1, "max": [3, 5]},
+                    {"item": "ladder", "count": 4, "price": 1, "max": [3, 5]},
+                    {"item": "dynamite", "count": 1, "price": 2, "max": [2, 3]}
+                ],
+                "picks": [2, 3],
+                "max_extra": 3,
+                "random": [
+                    {"weight": 3, "offers": [{"item": "potion_health", "count": 1, "price": [6, 10], "max": [2, 3]}]},
+                    {"weight": 2, "offers": [{"item": "potion_haste", "count": 1, "price": [5, 8], "max": [1, 2]}]},
+                    {"weight": 2, "offers": [{"item": "potion_strength", "count": 1, "price": [6, 9], "max": [1, 2]}]},
+                    {"weight": 2, "offers": [{"item": "potion_speed", "count": 1, "price": [4, 7], "max": [1, 2]}]},
+                    {"weight": 2, "offers": [{"item": "potion_glowing", "count": 1, "price": [3, 6], "max": [2, 3]}]},
+                    {"weight": 2, "offers": [{"item": "sticky_dynamite", "count": 1, "price": [2, 4], "max": [1, 2]}]},
+                    {"weight": 1, "offers": [{"item": "iron_sword", "count": 1, "price": [14, 20], "max": 1}]},
+                    {"weight": 1, "offers": [{"item": "iron_axe", "count": 1, "price": [16, 22], "max": 1}]},
+                    {"weight": 2, "offers": [{"item": "dagger", "count": 1, "price": [8, 12], "max": 1}]},
+                    {"weight": 1, "offers": [{"item": "iron_spear", "count": 1, "price": [16, 22], "max": 1}]},
+                    {"weight": 2, "offers": [{"item": "boomerang", "count": 1, "price": [7, 11], "max": 1}]},
+                    {"weight": 2, "offers": [{"item": "whistle", "count": 1, "price": [10, 15], "max": 1}]},
+                    {"weight": 2, "offers": [{"item": "shuriken", "count": 6, "price": [4, 8], "max": [1, 2]}]},
+                    {"weight": 2, "offers": [{"item": "slingshot", "count": 1, "price": [6, 10], "max": 1}]},
+                    {"weight": 1, "offers": [{"item": "bow", "count": 1, "price": [12, 18], "max": 1},
+                                             {"item": "arrow", "count": 8, "price": [2, 4], "max": [1, 2]}]},
+                    {"weight": 4, "pick": 1, "offers": [
+                        {"item": "charm_dash", "count": 1, "price": [20, 28], "max": 1},
+                        {"item": "charm_fragile_heart", "count": 1, "price": [20, 28], "max": 1},
+                        {"item": "charm_fury_of_the_fallen", "count": 1, "price": [20, 28], "max": 1},
+                        {"item": "charm_gathering", "count": 1, "price": [14, 22], "max": 1},
+                        {"item": "charm_heavy_blow", "count": 1, "price": [14, 20], "max": 1},
+                        {"item": "charm_hiveblood", "count": 1, "price": [22, 30], "max": 1},
+                        {"item": "charm_longnail", "count": 1, "price": [16, 24], "max": 1},
+                        {"item": "charm_quick_slash", "count": 1, "price": [22, 30], "max": 1},
+                        {"item": "charm_stalwart_shell", "count": 1, "price": [14, 22], "max": 1},
+                        {"item": "charm_thorns_of_agony", "count": 1, "price": [16, 24], "max": 1}
+                    ]}
+                ]
+            }
+        }
+    }
+}

@@ -1,0 +1,13 @@
+{
+    "id": "health",
+    "name": "effects.health",
+    "tags": ["potion", "instant"],
+    "description": "effects.health.description",
+    "color": [
+        226,
+        44,
+        52
+    ],
+    "duration": 0,
+    "heal": 1
+}

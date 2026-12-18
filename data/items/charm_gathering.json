@@ -1,0 +1,22 @@
+{
+    "id": "charm_gathering",
+    "name": "items.charm_gathering",
+    "description": "items.charm_gathering.description",
+    "tags": ["charm", "rare", "utility"],
+    "category": "charm",
+    "rarity": "rare",
+    "image": "item/charms/gathering.png",
+    "stack": 1,
+    "held_scale": 1.15,
+    "particle_color": [172, 128, 92],
+    "charm": {
+        "gathering": {
+            "range": 8,
+            "speed_mult": 1.6,
+            "accel_mult": 1.8,
+            "through_walls": true
+        }
+    },
+    "sounds": {"pickup": "pickup_gem"},
+    "script": "charm"
+}

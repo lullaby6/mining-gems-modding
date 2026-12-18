@@ -1,0 +1,14 @@
+{
+    "id": "ripple",
+    "tags": ["liquid"],
+    "count": 6,
+    "shape": "square",
+    "size": [0.75, 1],
+    "colors": "block",
+    "speed": [12, 35],
+    "angle": [200, 340],
+    "gravity": 180,
+    "life": [0.2, 0.4],
+    "shrink": true,
+    "spread": 1
+}

@@ -1,0 +1,73 @@
+{
+    "id": "stalactite",
+    "name": "blocks.stalactite",
+    "tags": ["falls", "decoration", "stalactite", "hazard"],
+    "image": "block/stalactite.png",
+    "flip": "none",
+    "solid": true,
+    "see_through": true,
+    "breaks_in_liquid": true,
+    "breakable": true,
+    "mine_time": 0.3,
+    "particle_color": [
+        120,
+        116,
+        112
+    ],
+    "break_particles": "debris",
+    "mine_particles": "mining_chips",
+    "mine_particle_interval": 0.07,
+    "decoration": {
+        "spawn": "ceiling",
+        "per_1000": 60,
+        "length": [
+            1,
+            1
+        ],
+        "min_depth": 6,
+        "clearance": 1,
+        "cluster": [
+            1,
+            6
+        ],
+        "on": [
+            "stone",
+            "deepslate",
+            "andesite",
+            "granite",
+            "diorite",
+            "obsidian"
+        ],
+        "body": {
+            "block": "stalactite_body",
+            "count": [
+                0,
+                2
+            ]
+        }
+    },
+    "falls": {
+        "break_height": 0,
+        "break_in": [
+            "lava",
+            "water"
+        ],
+        "damage": 1
+    },
+    "sounds": {
+        "mine": "mine_rock",
+        "break": "rock_collapse"
+    },
+    "script": "spike",
+    "needs_support": "above",
+    "column": {
+        "id": "stalactite",
+        "body_damage": 1
+    },
+    "spike": {
+        "side": "bottom",
+        "min_speed": 60,
+        "damage": 1,
+        "knockback": [90, -80]
+    }
+}

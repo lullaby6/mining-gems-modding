@@ -1,0 +1,86 @@
+{
+    "id": "mole",
+    "class": "Mole",
+    "script": "mole",
+    "name": "entities.mole",
+    "tags": ["enemy", "burrower"],
+
+    "image": "entity/mole.png",
+    "image_offset": [-2, -8],
+    "size": [12, 7],
+    "corner_radius": 1,
+    "mass": 1,
+    "friction": 0,
+    "gravity_scale": 0,
+    "track_radius": 4,
+
+    "health": 2,
+    "damage": 1,
+    "contact_damage": "lunge",
+    "contact_knockback": [150, 130],
+    "invulnerability": 0.35,
+    "knockback_stun": 0.3,
+    "hurt_blink": {"color": [255, 40, 40, 170], "speed": 10},
+    "hit_color": [110, 90, 80],
+    "blood": {"color": [170, 24, 30], "stains": [1, 2]},
+    "hit_particles": "hit",
+    "death_particles": "rat_death",
+    "sounds": {"hurt": "rat_squeak", "death": "rat_death", "step": "critter_step", "attack": "gravel_fall",
+               "dig": "gravel_fall", "emerge": "rat_squeak"},
+    "step_interval": 0.2,
+    "death_animation": {"duration": 0.5, "spin": 50, "hop": 90, "flash": [255, 255, 255, 200]},
+
+    "motion": {
+        "speed": 48,
+        "accel": 500,
+        "slow_radius": 4,
+        "turn_speed": 6
+    },
+
+    "surface": {
+        "time": [1.2, 2.0],
+        "speed": 40,
+        "accel": 500,
+        "air_accel": 250
+    },
+
+    "burrow": {
+        "max_block_time": 1.0,
+        "avoid_tags": ["stalactite", "stalagmite"],
+        "emerge_range": 1.2,
+        "burst_particles": "debris",
+        "trail": {
+            "particles": "mole_dirt",
+            "move_interval": 0.12,
+            "idle_interval": 0.9,
+            "windup_interval": 0.04,
+            "sound_interval": 0.6
+        }
+    },
+
+    "ai": {
+        "follow_range": 9,
+        "hear_range": 5,
+        "stop_follow_range": 16,
+        "repath_interval": 0.4,
+        "max_nodes": 400,
+        "max_drop": 3,
+        "jump_tiles": 1,
+        "attack_cooldown": 0.8,
+        "charge": {"speed": 80, "hop": 170},
+        "telegraph": {"windup": 0.75, "lunge": 0.45, "rest": 2.2},
+        "wander": {"walk": [1, 3], "idle": [1, 3]}
+    },
+
+    "spawn": {
+        "on": "ground",
+        "chance": 0.5,
+        "interval": 10,
+        "max_alive": 2,
+        "min_distance": 14,
+        "max_distance": 30,
+        "min_depth": 10,
+        "attempts": 30,
+        "despawn_distance": 60
+    }
+}

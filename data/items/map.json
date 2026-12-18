@@ -1,0 +1,12 @@
+{
+    "id": "map",
+    "name": "items.map",
+    "tags": ["tool", "uncommon", "keep", "navigation"],
+    "image": "item/map.png",
+    "category": "tool",
+    "rarity": "uncommon",
+    "keep": true,
+    "opens_map": true,
+    "sounds": {"pickup": "pickup"},
+    "script": "map"
+}

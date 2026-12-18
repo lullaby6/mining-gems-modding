@@ -1,0 +1,15 @@
+{
+    "id": "whistle",
+    "name": "items.whistle",
+    "description": "items.whistle.description",
+    "tags": ["tool", "uncommon", "usable", "npc"],
+    "image": "item/whistle.png",
+    "category": "tool",
+    "rarity": "uncommon",
+    "stack": 1,
+    "held_scale": 1.25,
+    "calls_seller": true,
+    "cooldown": "whistle_cooldown",
+    "sounds": {"pickup": "pickup", "use": "whistle"},
+    "script": "whistle"
+}

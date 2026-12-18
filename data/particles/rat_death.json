@@ -1,0 +1,15 @@
+{
+    "id": "rat_death",
+    "tags": ["death"],
+    "count": 14,
+    "shape": "square",
+    "size": [1, 2],
+    "colors": "block",
+    "speed": [40, 120],
+    "angle": [180, 360],
+    "gravity": 600,
+    "drag": 0.5,
+    "life": [0.4, 0.8],
+    "shrink": false,
+    "spread": 4
+}

@@ -1,0 +1,14 @@
+{
+    "id": "coal",
+    "name": "items.coal",
+    "tags": ["ore", "common", "sellable", "mineral"],
+    "category": "ore",
+    "rarity": "common",
+    "image": ["block/stone.png", "block/coal.png", "block/block_outline.png"],
+    "stack": 999,
+    "particle_color": [83, 83, 83],
+    "sounds": {"pickup": "pickup_ore"},
+    "script": null,
+    "value": 1,
+    "sell_lot": 32
+}

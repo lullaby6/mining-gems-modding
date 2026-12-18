@@ -1,0 +1,65 @@
+{
+    "id": "dynamite",
+    "class": "Dynamite",
+    "script": "dynamite",
+    "name": "items.dynamite",
+    "tags": ["thrown", "hires"],
+    "image": "item/dynamite.png",
+    "size": [
+        8,
+        8
+    ],
+    "friction": 0.6,
+    "bounce": {"wall": 0.5, "floor": 0.2, "min_speed": 60, "stop_ratio": 0.3},
+    "roll_damping": 16.0,
+    "rest_speed": 5,
+    "settle": {"below": 20, "speed": 360},
+    "spin": 540,
+    "fuse": 2.5,
+    "radius": 2.6,
+    "damage": 2,
+    "knockback": [
+        260,
+        220
+    ],
+    "push": {"range": 4.5, "speed": [140, 460], "lift": 180},
+    "breaks": true,
+    "max_block_time": 6,
+    "shake": {
+        "intensity": 6,
+        "duration": 0.4,
+        "decay": true
+    },
+    "hit_stop": 0.06,
+    "particles": "explosion",
+    "spark_particles": "fuse_spark",
+    "spark_interval": 0.06,
+    "fuse_tip": [0.5, -3.5],
+    "flame": {"particles": "fire", "interval": 0.12},
+    "trail": {"particles": "fire_trail", "interval": 0.025, "min_speed": 60},
+    "light": {
+        "radius": 40,
+        "color": [
+            255,
+            170,
+            80
+        ],
+        "intensity": 0.6,
+        "flicker": 0.25
+    },
+    "flash": {
+        "radius": 140,
+        "color": [
+            255,
+            200,
+            120
+        ],
+        "intensity": 1.0,
+        "duration": 0.25
+    },
+    "sounds": {
+        "explode": "explosion"
+    },
+    "gravity_scale": 0.55,
+    "spin_speed": 120
+}

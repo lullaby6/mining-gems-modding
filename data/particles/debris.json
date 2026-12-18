@@ -1,0 +1,14 @@
+{
+    "id": "debris",
+    "tags": ["block"],
+    "count": 10,
+    "shape": "square",
+    "size": [1.5, 1.5],
+    "colors": "block",
+    "speed": [40, 130],
+    "angle": [200, 340],
+    "gravity": 650,
+    "life": [0.35, 0.7],
+    "shrink": false,
+    "spread": 4
+}

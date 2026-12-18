@@ -1,0 +1,36 @@
+{
+    "overlay_color": [0, 0, 0, 0],
+    "z": 90,
+    "panel": {
+        "padding_x": 44,
+        "padding_y": 34,
+        "min_width": 440
+    },
+    "title": {
+        "font_size": 48,
+        "color": [236, 72, 72],
+        "shadow_color": [40, 6, 6],
+        "shadow_offset": [0, 5],
+        "icon": "skull",
+        "icon_size": 36,
+        "icon_gap": 18,
+        "margin_bottom": 26
+    },
+    "depth": {
+        "font_size": 18,
+        "icon": "depth",
+        "time_icon": "clock",
+        "icon_size": 18,
+        "icon_color": [222, 186, 132],
+        "color": [255, 238, 212],
+        "padding": [12, 8],
+        "gap": 24,
+        "icon_gap": 8,
+        "margin_bottom": 28
+    },
+    "buttons": {
+        "spacing": 76,
+        "icon_size": 22,
+        "icon_color": [255, 214, 120]
+    }
+}

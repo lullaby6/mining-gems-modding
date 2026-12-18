@@ -1,0 +1,57 @@
+{
+    "id": "dagger",
+    "name": "items.dagger",
+    "description": "items.dagger.description",
+    "tags": [
+        "weapon",
+        "uncommon",
+        "usable",
+        "melee",
+        "ranged",
+        "throwable"
+    ],
+    "image": "item/dagger.png",
+    "category": "weapon",
+    "rarity": "uncommon",
+    "stack": 1,
+    "held_scale": 1.5,
+    "tool": "dagger",
+    "mining_speed": 0.3,
+    "damage": 2,
+    "knockback": [
+        150,
+        110
+    ],
+    "attack_cooldown": 0.3,
+    "swing_time": 0.16,
+    "hit_stop": 0.04,
+    "hit_shake": {
+        "intensity": 1.2,
+        "duration": 0.08,
+        "decay": true
+    },
+    "attack": {
+        "reach": 2.6,
+        "cone": 35,
+        "slash": "particle/slash.png",
+        "slash_angle": 0,
+        "slash_life": 0.14
+    },
+    "throws": {
+        "entity": "thrown_dagger",
+        "time_per_tile": 0.035,
+        "flight_time": [
+            0.15,
+            0.45
+        ],
+        "max_speed": 560
+    },
+    "cooldown": "throw_cooldown",
+    "sounds": {
+        "swing": "swing",
+        "hit": "hit",
+        "pickup": "pickup",
+        "use": "swing"
+    },
+    "script": "throwable"
+}

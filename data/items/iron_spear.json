@@ -1,0 +1,57 @@
+{
+    "id": "iron_spear",
+    "name": "items.iron_spear",
+    "description": "items.iron_spear.description",
+    "tags": [
+        "weapon",
+        "rare",
+        "usable",
+        "melee",
+        "ranged",
+        "throwable"
+    ],
+    "image": "item/iron_spear.png",
+    "category": "weapon",
+    "rarity": "rare",
+    "stack": 1,
+    "held_scale": 1.5,
+    "tool": "spear",
+    "mining_speed": 0.25,
+    "damage": 4,
+    "knockback": [
+        200,
+        130
+    ],
+    "attack_cooldown": 0.75,
+    "swing_time": 0.3,
+    "hit_stop": 0.06,
+    "hit_shake": {
+        "intensity": 1.8,
+        "duration": 0.08,
+        "decay": true
+    },
+    "attack": {
+        "reach": 4.8,
+        "cone": 18,
+        "slash": "particle/long_slash.png",
+        "slash_angle": 0,
+        "slash_life": 0.2
+    },
+    "throws": {
+        "entity": "thrown_spear",
+        "time_per_tile": 0.045,
+        "flight_time": [
+            0.2,
+            0.55
+        ],
+        "max_speed": 480
+    },
+    "cooldown": "spear_cooldown",
+    "sounds": {
+        "swing": "swing",
+        "hit": "hit",
+        "pickup": "pickup",
+        "use": "swing"
+    },
+    "script": "throwable"
+}

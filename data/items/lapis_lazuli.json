@@ -1,0 +1,14 @@
+{
+    "id": "lapis_lazuli",
+    "name": "items.lapis_lazuli",
+    "tags": ["ore", "rare", "sellable", "gem"],
+    "category": "ore",
+    "rarity": "rare",
+    "image": ["block/stone.png", "block/lapis_lazuli.png", "block/block_outline.png"],
+    "stack": 999,
+    "particle_color": [19, 68, 151],
+    "sounds": {"pickup": "pickup_gem"},
+    "script": null,
+    "value": 3,
+    "sell_lot": 16
+}

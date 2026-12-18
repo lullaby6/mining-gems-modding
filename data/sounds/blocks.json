@@ -1,0 +1,16 @@
+{
+    "mine_rock": {"files": ["blocks/mine_rock_1.ogg", "blocks/mine_rock_2.ogg", "blocks/mine_rock_3.ogg"], "volume": 0.55, "cave": "mine_rock_cave", "max_instances": 3},
+    "mine_rock_cave": {"files": ["blocks/mine_rock_cave_1.ogg", "blocks/mine_rock_cave_2.ogg", "blocks/mine_rock_cave_3.ogg"], "volume": 0.55, "max_instances": 3},
+    "mine_ore": {"files": ["blocks/mine_ore_1.ogg", "blocks/mine_ore_2.ogg", "blocks/mine_ore_3.ogg"], "volume": 0.6, "cave": "mine_ore_cave", "max_instances": 3},
+    "mine_ore_cave": {"files": ["blocks/mine_ore_cave_1.ogg", "blocks/mine_ore_cave_2.ogg", "blocks/mine_ore_cave_3.ogg"], "volume": 0.6, "max_instances": 3},
+    "break_dirt": {"files": ["blocks/break_dirt_1.ogg", "blocks/break_dirt_2.ogg", "blocks/break_dirt_3.ogg"], "volume": 0.5},
+    "break_pot": {"files": ["blocks/break_pot_1.ogg"], "volume": 0.6},
+    "break_plant": {"files": ["blocks/break_plant_1.ogg", "blocks/break_plant_2.ogg"], "volume": 0.4},
+    "break_cobweb": {"files": ["blocks/break_cobweb_1.ogg", "blocks/break_cobweb_2.ogg", "blocks/break_cobweb_3.ogg"], "volume": 0.4},
+    "rock_collapse": {"files": ["blocks/rock_collapse_1.ogg", "blocks/rock_collapse_2.ogg", "blocks/rock_collapse_3.ogg"], "volume": 0.5},
+    "gravel_fall": {"files": ["blocks/gravel_fall_1.ogg", "blocks/gravel_fall_2.ogg", "blocks/gravel_fall_3.ogg"], "volume": 0.4, "cooldown": 0.15, "max_instances": 2},
+    "chest_open": {"files": ["blocks/chest_open_1.ogg", "blocks/chest_open_2.ogg", "blocks/chest_open_3.ogg", "blocks/chest_open_4.ogg"], "volume": 0.55},
+    "chest_close": {"files": ["blocks/chest_close_1.ogg", "blocks/chest_close_2.ogg", "blocks/chest_close_3.ogg"], "volume": 0.5},
+    "place_wood": {"files": ["blocks/place_wood_1.ogg"], "volume": 0.5, "range": 20},
+    "break_wood": {"files": ["blocks/break_wood_1.ogg"], "volume": 0.5, "range": 20}
+}

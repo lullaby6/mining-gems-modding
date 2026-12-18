@@ -1,0 +1,15 @@
+{
+    "id": "strength",
+    "name": "effects.strength",
+    "tags": ["potion", "timed"],
+    "description": "effects.strength.description",
+    "color": [
+        128,
+        22,
+        42
+    ],
+    "duration": 90,
+    "modifiers": {
+        "damage": 1.5
+    }
+}

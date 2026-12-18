@@ -1,0 +1,1412 @@
+import math, random
+import pygame
+from engine import PlatformerBody
+from src import art, audio, config, content, fx, settings
+from src.entities.entity import entity_image
+from src.entities import melee
+from src.entities.living import Living
+from src.entities.grapple import Grapple
+from src.effects import ActiveEffects
+from src.inventory import Inventory
+
+C = config.CONTROLS
+MOVE_KEYS = ('left', 'right', 'jump', 'down')
+MOVEMENT = ('run_speed', 'ground_accel', 'air_accel', 'jump_margin', 'jump_cut', 'max_fall', 'fast_fall',
+            'coyote_time', 'jump_buffer', 'hold_to_jump', 'hold_jump_delay', 'jump_cooldown', 'wall_probe_inset', 'corner_radius',
+            'mass', 'friction')
+
+
+def held_image(item, scale):
+    image = art.item_image(item)
+    return image, scale * config.ITEMS['pixels'] / image.get_width()
+
+
+def draw_held(screen, image, entity, hand_offset, angle, ox, oy, hide=None):
+    """Queues the held item: Living.draw_hires draws it at window resolution after the zoom, so it rotates
+    without breaking its pixels. `screen`, `ox`, `oy` are kept for the callers but no longer used. `hide`: a world
+    rect where the item isn't drawn (the part of a stuck pickaxe that's inside the block)."""
+    entity.held_draw = (image, entity.center_x + hand_offset[0] * entity.facing,
+                        entity.center_y + hand_offset[1], -angle * entity.facing, entity.facing < 0, hide)
+
+
+WHEEL = config.load_data('ui/hud.json')['wheel']
+
+class Player(Living, PlatformerBody):
+    def __init__(self, definition, x, y, world=None):
+        d = definition
+        w, h = d.size
+        ox, oy = d.image_offset
+        super().__init__(x=x, y=y, z=d.get('z', 5), width=w, height=h, image=entity_image(d),
+                         image_offset_x=ox, image_offset_y=oy, tags=[d.id], jump_height=d.jump_height * config.TILE,
+                         controls={k: C[k] for k in MOVE_KEYS},
+                         **{k: d.data[k] for k in MOVEMENT if k in d.data})
+        self.definition = d
+        self.world = world
+        self.inventory = Inventory(tool=d.tool)
+        for item_id, count in d.get('start_items', {}).items():
+            self.inventory.add(item_id, count, new=False)
+        self.selected = 0
+        self.hearts = 0
+        self.map_return = None
+        self.mine_lock = False
+        self.wheel = None
+        self.cooldowns = {}
+        self.effects = ActiveEffects()
+        self.held_images = {}
+        self.held_fire, self.held_fire_t = None, 0.0
+        self.target = None
+        self.mining = None
+        self.mine_progress = 0.0
+        self.swing = 0.0
+        self.walk_timer = 0.0
+        self.fall_start = None
+        self.climbing = False
+        self.climb_ignore = 0.0
+        self.vine_top = 0.0
+        self.vine_jump = None
+        self.slowed = False
+        self.light = self.base_light = d.get('light')
+        self.setup_health(d)
+        self.base_max_health = d.health
+        self.charm_hp_pool = None
+        self.breath = d.breath['seconds']
+        self.holding_breath = False
+        self.drown_timer = 0.0
+        self.swim_timer = 0.0
+        self.bubble_timer = 0.0
+        self.attack_timer = 0.0
+        self.attack_anim = 0.0
+        self.attack_swing_time = 0.01
+        self.swing_angle = 0.0
+        self.enemy = None
+        self.base_run_speed = self.run_speed
+        self.sneaking = False
+        self.sprinting = False
+        self.stamina = d.sprint['stamina']
+        self.stamina_delay = 0.0
+        self.exhausted = False
+        self.tap_dir, self.tap_timer, self.tap_sprint = 0, 0.0, 0
+        self.sprint_dust_timer = 0.0
+        self.autojump_timer = 0.0
+        self.place_repeat = 0.0
+        self.autojump_push = 0.0
+        self.squash = [1.0, 1.0]
+        self.strike_time = 0.0
+        self.strike_offset = (0, 0)
+        self.death_time = None
+        self.hang = None
+        self.grip = d.hang['grip']
+        self.hang_cooldown = 0.0
+        self.grapple = None
+        self.boomerang = None
+        self.hook_grip = None
+        self.jumped_this_frame = False
+        self.base_air_accel = self.air_accel
+        self.dash_time = 0.0
+        self.dash_cd = 0.0
+        self.dash_dir = (0, 0)
+        self.dash_air = 0
+        self.dash_trail = 0.0
+        self.dash_tap_dir = 0
+        self.dash_tap_timer = 0.0
+        self.hive_pending = 0
+        self.hive_timer = 0.0
+        self.fury_timer = 0.0
+        self.sync_charms(heal=False)
+
+    def sync_charms(self, heal=True):
+        """Rebuilds cached O(1) charm multipliers/specs from equipped charm slots and updates max health cleanly."""
+        self._equipped_charms = []
+        self._charm_dash = None
+        self._charm_fury = None
+        self._charm_gathering = None
+        self._charm_hive = None
+        self._charm_thorns = None
+        self._charm_kb = [1.0, 1.0]
+        self._charm_attack_reach = 1.0
+        self._charm_mining_reach = 1.0
+        self._charm_attack_speed = 1.0
+        self._charm_mining_speed = 1.0
+        self._charm_invuln = 1.0
+        self._charm_stun = 1.0
+        self._charm_max_hp = 0
+        for s in self.inventory.charms:
+            if s is None:
+                continue
+            item = content.items.get(s['item'])
+            c = item.get('charm') if item is not None else None
+            if not c:
+                continue
+            self._equipped_charms.append(item)
+            if 'dash' in c:
+                self._charm_dash = c['dash']
+            if 'fury' in c:
+                self._charm_fury = c['fury']
+            if 'gathering' in c:
+                self._charm_gathering = c['gathering']
+            if 'hiveblood' in c:
+                self._charm_hive = c['hiveblood']
+            if 'thorns' in c:
+                self._charm_thorns = c['thorns']
+            if 'knockback_mult' in c:
+                self._charm_kb[0] *= c['knockback_mult'][0]
+                self._charm_kb[1] *= c['knockback_mult'][1]
+            self._charm_attack_reach *= c.get('attack_reach', 1.0)
+            self._charm_mining_reach *= c.get('mining_reach', 1.0)
+            self._charm_attack_speed *= c.get('attack_speed', 1.0)
+            self._charm_mining_speed *= c.get('mining_speed', 1.0)
+            self._charm_invuln *= c.get('invulnerability', 1.0)
+            self._charm_stun *= c.get('knockback_stun', 1.0)
+            self._charm_max_hp += c.get('max_health', 0)
+        old_max = self.max_health
+        new_max = self.base_max_health + self.hearts + self._charm_max_hp
+        if new_max != old_max:
+            self.max_health = new_max
+            if new_max > old_max and heal:
+                delta = new_max - old_max
+                avail = delta if self.charm_hp_pool is None else self.charm_hp_pool
+                add = min(delta, avail)
+                self.health = min(new_max, self.health + add)
+                self.charm_hp_pool = max(0, avail - add)
+            elif new_max < old_max:
+                overflow = max(0, self.health - new_max)
+                self.charm_hp_pool = overflow if self.charm_hp_pool is None else self.charm_hp_pool + overflow
+                self.health = min(self.health, new_max)
+        if self._charm_hive is None:
+            self.hive_pending, self.hive_timer = 0, 0.0
+        if self._charm_dash is None:
+            self.dash_time = 0.0
+            self.dash_tap_dir, self.dash_tap_timer = 0, 0.0
+
+    def fury_active(self):
+        return self._charm_fury is not None and not self.dead and self.health <= self._charm_fury['at_health']
+
+    def damage_factor(self):
+        k = self.effects.factor('damage')
+        if self.fury_active():
+            k *= self._charm_fury['damage_mult']
+        return k
+
+    def invulnerability_factor(self):
+        return self._charm_invuln
+
+    def knockback_stun_factor(self):
+        return self._charm_stun
+
+    def charm_overlay(self, item_id):
+        """HUD feedback for an equipped charm icon: (fraction 0..1, kind) or None."""
+        item = content.items.get(item_id)
+        return item.call_first('charm_overlay', self) if item is not None else None
+
+    def update_charms(self, dt):
+        self.dash_cd = max(0.0, self.dash_cd - dt)
+        self.dash_tap_timer = max(0.0, self.dash_tap_timer - dt)
+        if self._charm_dash is None:
+            self.dash_time = 0.0
+            self.dash_tap_dir, self.dash_tap_timer = 0, 0.0
+        for item in self._equipped_charms:
+            item.call('on_charm_update', self, dt)
+
+    def refresh_controls(self):
+        self.controls = {k: C[k] for k in MOVE_KEYS}
+
+    def using_mouse(self):
+        held_down = self.game.input.mouse(config.MINE_BUTTON)
+        if self.mine_lock:
+            if held_down:
+                return False
+            self.mine_lock = False
+        return self.holding_tool and self.game.has_input(self.scene) and held_down and not self.wheel_open()
+
+    @property
+    def held(self):
+        return self.inventory.hotbar_slot(self.selected)
+
+    @property
+    def tool(self):
+        """The held item if it's a tool (pickaxe): without one you can't mine or attack."""
+        held = self.held
+        item = content.items[held['item']] if held is not None else None
+        return item if item is not None and item.get('tool') else None
+
+    @property
+    def holding_tool(self):
+        return self.tool is not None
+
+    def draw_hires(self):
+        if self.grapple is not None:
+            self.grapple.draw()
+        super().draw_hires()
+
+    def held_image(self, item):
+        if item.id not in self.held_images:
+            self.held_images[item.id] = held_image(item, item.get('held_scale', 1))
+        return self.held_images[item.id]
+
+    def update_hotbar(self, dt):
+        inp = self.game.input
+        self.effects.update(dt)
+        for group in list(self.cooldowns):
+            self.cooldowns[group] -= dt
+            if self.cooldowns[group] <= 0:
+                del self.cooldowns[group]
+        self.update_light()
+        if not self.game.has_input(self.scene) or self.controls is None:
+            return
+        controls = config.CONTROLS
+        for k in range(len(self.inventory.hotbar)):
+            if any(inp.key_pressed(key) for key in controls.get(f'hotbar_{k + 1}', ())):
+                self.select(k)
+        if self.update_wheel(dt, inp, controls['cycle_item']):
+            return
+        self.place_repeat = max(0.0, self.place_repeat - dt)
+        if inp.mouse_pressed(config.MINE_BUTTON):
+            held = self.held
+            item = content.items[held['item']] if held is not None else None
+            if item is not None and item.hook('on_primary') is not None:
+                if self.cooldown_left(item.id) <= 0:
+                    item.call_first('on_primary', self)
+            elif not self.usable(held):
+                self.grab_tool()
+        if not config.ZOOM_ENABLED and inp.wheel_y:
+            self.scroll_hotbar(-inp.wheel_y)
+        if inp.mouse_pressed(config.USE_BUTTON):
+            self.use_held()
+        self.hold_place(inp)
+
+    def hold_place(self, inp):
+        # keep a button held while moving (climbing a ladder, walking a tunnel) and it keeps placing blocks
+        held = self.held
+        item = content.items[held['item']] if held is not None else None
+        if item is None or not item.get('places') or self.place_repeat > 0 or self.mine_lock:
+            return
+        if inp.mouse(config.MINE_BUTTON) or (inp.mouse(config.USE_BUTTON) and not item.get('throws')):
+            self.place(item)
+
+    def usable(self, stack):
+        item = content.items[stack['item']] if stack is not None else None
+        return item is not None and (item.script is not None or bool(item.get('tool')))
+
+    def wheel_slots(self):
+        return [k for k in range(len(self.inventory.hotbar)) if self.usable(self.inventory.hotbar_slot(k))]
+
+    def wheel_layout(self):
+        # screen positions of the wheel's slots around the player, clockwise from the top
+        slots = self.wheel_slots()
+        cx, cy = self.game.camera.world_to_screen(self.center_x, self.center_y)
+        step = 2 * math.pi / max(1, len(slots))
+        start = math.radians(WHEEL['start_angle'])
+        return (cx, cy), [(k, cx + math.cos(start + i * step) * WHEEL['radius'], cy + math.sin(start + i * step) * WHEEL['radius'])
+                          for i, k in enumerate(slots)]
+
+    def wheel_pick(self):
+        (cx, cy), layout = self.wheel_layout()
+        inp = self.game.input
+        if math.hypot(inp.mouse_x - cx, inp.mouse_y - cy) < WHEEL['dead_zone']:
+            return self.wheel['choice']
+        return min(layout, key=lambda s: math.hypot(inp.mouse_x - s[1], inp.mouse_y - s[2]))[0]
+
+    def update_wheel(self, dt, inp, keys):
+        # tap the key: next usable item. Hold it: a wheel of the usable items, pick with the mouse, release to take it
+        w = self.wheel
+        if w is None:
+            if any(inp.key_pressed(key) for key in keys):
+                self.wheel = dict(time=0.0, open=False, choice=self.selected)
+            return False
+        w['time'] += dt
+        if not w['open'] and w['time'] >= WHEEL['hold'] and len(self.wheel_slots()) > 1:
+            w['open'] = True
+            audio.play(WHEEL['open_sound'])
+        if w['open']:
+            choice = self.wheel_pick()
+            if choice != w['choice']:
+                w['choice'] = choice
+                audio.play(WHEEL['hover_sound'])
+        held = any(inp.key(key) for key in keys)
+        if held and not (w['open'] and inp.mouse_pressed(config.MINE_BUTTON)):
+            return w['open']
+        if w['open']:
+            if w['choice'] in self.wheel_slots():
+                self.select(w['choice'])
+            self.mine_lock = True
+        else:
+            self.cycle_item()
+        self.wheel = None
+        return True
+
+    def wheel_open(self):
+        return self.wheel is not None and self.wheel['open']
+
+    def cycle_item(self):
+        size = len(self.inventory.hotbar)
+        for step in range(1, size):
+            k = (self.selected + step) % size
+            if self.usable(self.inventory.hotbar_slot(k)):
+                self.select(k)
+                return
+
+    def tool_slot(self):
+        tools = [(content.items[s['item']].get('tool') != self.definition.mining_tool, k)
+                 for k, s in ((k, self.inventory.hotbar_slot(k)) for k in range(len(self.inventory.hotbar)))
+                 if s is not None and content.items[s['item']].get('tool')]
+        return min(tools)[1] if tools else None
+
+    def grab_tool(self):
+        tile = self.world.to_tile(*self.game.input.mouse_world)
+        if self.world.block_at(*tile) is None or not self.world.can_break(*tile):
+            return
+        k = self.tool_slot()
+        if k is not None:
+            self.select(k)
+
+    def auto_tool(self):
+        # the held stack ran out: back to the pickaxe. mine_lock waits for the mine button to be released, so
+        # placing the last ladder with it doesn't start breaking that same ladder
+        if self.held is not None or not settings.get('auto_tool'):
+            return
+        k = self.tool_slot()
+        if k is not None:
+            self.select(k)
+            self.mine_lock = True
+
+    def select(self, k):
+        stack = self.inventory.hotbar_slot(k)
+        item = content.items[stack['item']] if stack is not None else None
+        if item is not None and item.call_first('on_select', self, k):
+            return
+        if k != self.selected:
+            self.selected = k
+            audio.play('hotbar_select')
+
+    def opens_map(self, stack):
+        return stack is not None and bool(content.items[stack['item']].get('opens_map'))
+
+    def map_closed(self):
+        if self.map_return is not None:
+            if self.opens_map(self.inventory.hotbar_slot(self.selected)):
+                self.selected = self.map_return
+            self.map_return = None
+
+    def hand_slot(self):
+        # the slot that's saved: while the map is open, the one it goes back to
+        return self.selected if self.map_return is None else self.map_return
+
+    def scroll_hotbar(self, notches):
+        # the mouse wheel goes past the map instead of opening it
+        size, k = len(self.inventory.hotbar), self.selected
+        for _ in range(abs(notches)):
+            for _ in range(size):
+                k = (k + (1 if notches > 0 else -1)) % size
+                if not self.opens_map(self.inventory.hotbar_slot(k)):
+                    break
+        self.select(k)
+
+    def cooldown_left(self, item_id):
+        group = content.items[item_id].get('cooldown')
+        left = self.cooldowns.get(group, 0) if group else 0
+        return left / config.COOLDOWNS[group] if left > 0 else 0.0
+
+    def use_held(self):
+        if getattr(self.scene, 'talk_at_mouse', lambda: False)():
+            return
+        held = self.held
+        item = content.items[held['item']] if held is not None else None
+        if item is None or self.cooldown_left(item.id) > 0:
+            return
+        item.call_first('on_use', self)
+
+    def update_grapple(self, dt):
+        g = self.grapple
+        if self.on_ground:
+            self.hook_grip = None
+        if g is not None:
+            g.update(dt)
+            if g.done:
+                self.grapple = None
+                self.set_in_use(g.item.id, False)
+        self.jumped_this_frame = False
+
+    def grapple_save(self):
+        return self.grapple.to_save() if self.grapple is not None else None
+
+    def load_grapple(self, data, grip=None):
+        self.hook_grip = grip
+        item = content.items.get(data['item']) if data else None
+        if item is None or not item.get('grapple') or not self.world.is_solid(*data['tile']):
+            return
+        if not any(s is not None and s['item'] == item.id for s in self.inventory.slots):
+            return
+        self.grapple = Grapple.restore(self, item, data)
+        self.set_in_use(item.id, True)
+
+    def set_in_use(self, item_id, on):
+        # while the hook is out the hand that threw it stays empty; the flag isn't saved
+        for s in self.inventory.slots:
+            if s is not None and s['item'] == item_id:
+                s['in_use'] = on
+
+    def consume(self, item):
+        self.inventory.take(self.inventory.size + self.selected)
+        if item.get('cooldown'):
+            self.cooldowns[item.cooldown] = config.COOLDOWNS[item.cooldown]
+        self.auto_tool()
+
+    def can_place(self, block, tile):
+        world = self.world
+        tx, ty = tile
+        x, y, w, h = world.tile_rect(tx, ty)
+        nx, ny = min(max(self.center_x, x), x + w), min(max(self.center_y, y), y + h)
+        if math.hypot(nx - self.center_x, ny - self.center_y) > self.reach:
+            return False
+        if world.get(tx, ty) != world.EMPTY or self.scene.liquids.get(tx, ty)[1] > 0:
+            return False
+        if world.raycast(self.center_x, self.center_y, x + w / 2, y + h / 2) not in (None, tile):
+            return False
+        if block.get('place_on') == 'below':
+            return world.can_rest_on(block, tx, ty + 1)
+        near = ((tx - 1, ty), (tx + 1, ty), (tx, ty - 1), (tx, ty + 1))
+        return bool(world.get_wall(tx, ty)) or any(world.is_solid(*n) or world.block_at(*n) is block for n in near)
+
+    def can_place_at_mouse(self, item):
+        return bool(item.get('places')) and self.can_place(
+            content.blocks[item.places], self.world.to_tile(*self.game.input.mouse_world))
+
+    def place(self, item):
+        block = content.blocks[item.places]
+        tile = self.world.to_tile(*self.game.input.mouse_world)
+        if not self.can_place(block, tile):
+            return
+        if self.scene.is_net_client():
+            self.scene.net_send({'t': 'place_block', 'tx': tile[0], 'ty': tile[1], 'item': item.id})
+        else:
+            self.world.set(*tile, block.num)
+            block.call('on_placed', self.world, tile[0], tile[1], self)
+            self.scene.net_tile_changed(*tile)
+        self.place_repeat = config.ITEMS['place_repeat']
+        self.consume(item)
+        audio.play_for(item, 'use', *self.world.tile_center(*tile))
+
+    def boomerang_back(self, boomerang, item_id):
+        if boomerang is None or boomerang is self.boomerang:
+            self.boomerang = None
+        self.set_in_use(item_id, False)
+
+    def launched(self):
+        held = self.held
+        item = content.items[held['item']] if held is not None else None
+        spec = item.call_first('trajectory_spec', self) if item is not None else None
+        return spec or None
+
+    def launch_gravity(self, spec):
+        # what flies with its own `gravity` (the grappling hook) or the gravity of the entity it creates
+        if 'gravity' in spec:
+            return spec['gravity']
+        return config.GRAVITY * content.entities[spec['entity']].gravity_scale
+
+    def launch_velocity(self, spec, origin=None, target=None):
+        mx, my = target or self.game.input.mouse_world
+        ox, oy = origin or (self.center_x, self.center_y)
+        dx, dy = mx - ox, my - oy
+        flight = max(spec['flight_time'][0], min(spec['flight_time'][1],
+                                                 math.hypot(dx, dy) / config.TILE * spec['time_per_tile']))
+        gravity = self.launch_gravity(spec)
+        vx, vy = dx / flight, dy / flight - gravity * flight / 2
+        speed = math.hypot(vx, vy)
+        if speed > spec['max_speed']:
+            vx, vy = vx * spec['max_speed'] / speed, vy * spec['max_speed'] / speed
+        return vx, vy
+
+    def update_light(self):
+        base = self.base_light
+        if base:
+            pulse = config.LIGHTING['player_pulse']
+            self.light = dict(base, radius=base['radius'] * self.effects.factor('light_radius'),
+                              intensity=base.get('intensity', 1.0) * self.effects.factor('light_intensity'),
+                              flicker=pulse['amount'] if pulse['enabled'] else 0, flicker_speed=pulse['speed'])
+
+    def update(self):
+        dt = self.dt
+        if self.death_time is not None:
+            self.update_dying(dt)
+            return
+        self.update_hurt(dt)
+        self.update_liquid(dt)
+        self.update_swim(dt)
+        self.update_breath(dt)
+        self.update_climb(dt)
+        self.update_slow(dt)
+        self.update_fall(self.on_ground)
+        self.update_hang(dt)
+        self.update_charms(dt)
+        self.update_walk(dt)
+        self.update_squash(dt)
+        self.strike_time = max(0.0, self.strike_time - dt)
+        self.update_moves(dt)
+        self.face_aim()
+        self.update_hotbar(dt)
+        self.update_grapple(dt)
+        self.update_held_fire(dt)
+        if self.hang is not None:
+            self.target, self.mining, self.mine_progress = None, None, 0.0
+            return
+        if self.update_attack(dt):
+            self.target, self.mining, self.mine_progress = None, None, 0.0
+            return
+        self.update_target()
+        if not self.holding_tool:
+            self.target = None
+        if self.target is None or not self.world.can_break(*self.target):
+            if self.target is not None and self.world.locked(*self.target) and self.using_mouse():
+                self.game.emit('biome_locked', self.target)
+            self.swing_at()
+        self.update_mining(dt)
+
+    def update_moves(self, dt):
+        d, inp = self.definition, self.game.input
+        free = self.liquid is None and not self.climbing and self.controls is not None and self.hang is None and self.dash_time <= 0
+        self.sneaking = free and inp.key(C['sneak'])
+        factor = d.mining_move_factor if self.mining is not None and self.on_ground else 1
+        if self.sneaking:
+            factor *= d.sneak['speed']
+        tapped = self.update_double_tap(dt, inp)
+        factor *= self.update_stamina(dt, free and not self.sneaking and (inp.key(C['sprint']) or tapped))
+        self.run_speed = self.base_run_speed * factor * self.effects.factor('run_speed')
+        self.autojump_timer = max(0.0, self.autojump_timer - dt)
+        if self.sneaking and self.velocity[1] > -d.sneak['max_rise']:
+            # not only on_ground: stepping past a block's corner bumps the body up for a frame, and that frame
+            # used to let it slide off the edge. A real jump (fast upward) is left alone
+            self.hold_edge(dt)
+        else:
+            self.safe_x = None
+            if free and settings.get('autojump'):
+                self.auto_jump()
+
+    def update_double_tap(self, dt, inp):
+        # tapping left / right twice within sprint.double_tap seconds sprints that way while the key stays held
+        self.tap_timer = max(0.0, self.tap_timer - dt)
+        for direction, key in ((-1, C['left']), (1, C['right'])):
+            if inp.key_pressed(key):
+                if self.tap_dir == direction and self.tap_timer > 0:
+                    self.tap_sprint = direction
+                self.tap_dir, self.tap_timer = direction, self.definition.sprint['double_tap']
+        if self.tap_sprint and not inp.key(C['left'] if self.tap_sprint < 0 else C['right']):
+            self.tap_sprint = 0
+        return self.tap_sprint != 0
+
+    def update_stamina(self, dt, wants_sprint):
+        """Sprint while the key is held and there's stamina left; it drains while running and
+        refills after a short delay once you stop."""
+        s = self.definition.sprint
+        moving = abs(self.velocity[0]) > s['min_speed']
+        if self.exhausted and self.stamina >= s['stamina'] * s['exhausted_until']:
+            self.exhausted = False
+        self.sprinting = wants_sprint and moving and not self.exhausted
+        if self.sprinting:
+            self.stamina = max(0.0, self.stamina - s['drain'] * dt)
+            self.stamina_delay = s['delay']
+            if self.stamina <= 0:
+                self.exhausted, self.sprinting = True, False
+        else:
+            self.stamina_delay = max(0.0, self.stamina_delay - dt)
+            if self.stamina_delay <= 0:
+                self.stamina = min(s['stamina'], self.stamina + s['refill'] * dt)
+        return s['speed'] if self.sprinting else 1
+
+    @property
+    def max_stamina(self):
+        return self.definition.sprint['stamina']
+
+    def supported(self, x):
+        world, margin = self.world, self.definition.sneak['edge_margin']
+        foot = self.y + self.height + self.corner_radius + 1
+        tx0, ty = world.to_tile(x + margin, foot)
+        tx1, _ = world.to_tile(x + self.width - margin, foot)
+        return any(world.is_solid(tx, ty) for tx in range(tx0, tx1 + 1))
+
+    def hold_edge(self, dt):
+        vx, vy = self.velocity
+        if self.supported(self.x):
+            self.safe_x = self.x
+            if vx and not self.supported(self.x + vx * dt):
+                self.velocity = (0, vy)
+        elif getattr(self, 'safe_x', None) is not None and self.supported(self.safe_x):
+            # the physics still slid a fraction of a pixel past the limit: back to the last spot with ground
+            self.set_position(self.safe_x, self.y)
+            self.velocity = (0, vy)
+
+    def auto_jump(self):
+        c = self.controls
+        direction = self.game.input.axis(c['left'], c['right'])
+        x, y, w, h = self.outer_rect
+        a = self.definition.autojump
+        rise = config.TILE + a['lift']
+        if (not self.on_ground or self.autojump_timer > 0 or not direction or not self.touching_wall(direction)
+                or self.world.rect_hits_solid(x + direction * a['probe'], y - rise, w, h)):
+            self.autojump_push = 0.0
+            return
+        self.autojump_push += self.dt
+        if self.autojump_push < a['hold']:
+            return
+        self.autojump_push = 0.0
+        self.autojump_timer = a['cooldown']
+        self.velocity = (self.velocity[0], -math.sqrt(2 * self.gravity * rise))
+        self.on_jump()
+
+    def on_knockback(self, seconds):
+        self.dash_time = 0.0
+        if self.hang is not None:
+            self.release_hang()
+        self.stun(seconds)
+
+    def hang_tool(self):
+        tool = self.tool
+        return tool is not None and tool.get('tool') == self.definition.hang['tool']
+
+    def update_hang(self, dt):
+        # right click with the pickaxe in the air, next to a wall: it sticks in the block and you hang there until
+        # you jump off, let go (down) or your grip runs out. The grip only refills on the ground
+        h, inp = self.definition.hang, self.game.input
+        self.hang_cooldown = max(0.0, self.hang_cooldown - dt)
+        hang = self.hang
+        if hang is None:
+            self.image_offset_x = self.definition.image_offset[0]
+            if self.on_ground:
+                self.grip = h['grip']
+            elif (inp.mouse(config.USE_BUTTON) and self.hang_cooldown <= 0 and self.grip > 0 and not self.climbing
+                  and self.liquid is None and self.controls is not None and self.hang_tool()
+                  and self.game.has_input(self.scene) and not self.wheel_open()):
+                self.try_hang()
+            return
+        if (not self.hang_tool() or not self.world.is_solid(*hang['tile']) or self.liquid is not None
+                or self.controls is None or self.on_ground):
+            self.release_hang()
+            return
+        if inp.key_pressed(C['jump']):
+            self.release_hang(jump=True)
+            return
+        if inp.key_pressed(C['down']) or inp.key_pressed(C['sneak']):
+            self.release_hang()
+            return
+        self.grip -= dt
+        if self.grip <= 0:
+            self.release_hang(tired=True)
+            return
+        self.stunned = max(getattr(self, 'stunned', 0.0), dt * 2)
+        self.set_position(*hang['pos'])
+        self.velocity = (0.0, -self.gravity * dt / 2)
+        self.fall_start = None
+        self.face(hang['dir'])
+        tired = max(0.0, 1 - self.grip / (h['grip'] * h['tired_at']))
+        hang['tired'] = tired
+        self.image_offset_x = self.definition.image_offset[0] + (random.choice((-1, 0, 1)) * h['tremble'] if tired else 0)
+        if tired:
+            hang['dust'] -= dt
+            if hang['dust'] <= 0:
+                lo, hi = h['dust_interval']
+                hang['dust'] = lo + (hi - lo) * tired
+                self.hang_particles(h['chips']['particles'], 1 + round(tired * 2), downward=True)
+
+    def wall_rect(self, hang):
+        # the solid blocks of the wall around the stuck point (one above and below too): the pickaxe is hidden there
+        world, (tx, ty) = self.world, hang['tile']
+        top = ty - 1 if world.is_solid(tx, ty - 1) else ty
+        bottom = ty + 1 if world.is_solid(tx, ty + 1) else ty
+        x, y, w, h = world.tile_rect(tx, top)
+        return x, y, w, (bottom - top + 1) * h
+
+    def hang_particles(self, effect, count, downward=False):
+        emitter = getattr(self.scene, 'particles', None)
+        hang = self.hang
+        if emitter is None or not effect or hang is None:
+            return
+        block = self.world.block_at(*hang['tile'])
+        spread = self.definition.hang['chips']['angle']
+        base = 90 if downward else (180 if hang['dir'] > 0 else 0)
+        emitter.play(effect, *hang['point'], count=count, angle=(base - spread, base + spread),
+                     color=block.get('particle_color') if block is not None else None)
+
+    def hang_spot(self):
+        # the wall to stick in, wherever the mouse is: the side it points to first, then the other one; at hand
+        # height, or at the body's height if there's only wall lower down
+        h, t, world = self.definition.hang, config.TILE, self.world
+        first = 1 if self.game.input.mouse_world[0] >= self.center_x else -1
+        x, y, w, hh = self.outer_rect
+        for d in (first, -first):
+            edge = x + w if d > 0 else x
+            for hand_y in (self.center_y + h['hand_y'], self.center_y):
+                tile = world.to_tile(edge + d * h['reach'] * t, hand_y)
+                if world.is_solid(*tile) and not world.is_solid(*world.to_tile(edge - d, hand_y)):
+                    return d, edge, hand_y, tile
+        return None
+
+    def try_hang(self):
+        h, t, world = self.definition.hang, config.TILE, self.world
+        spot = self.hang_spot()
+        if spot is None:
+            return
+        d, edge, hand_y, tile = spot
+        x, y, w, hh = self.outer_rect
+        face = tile[0] * t if d > 0 else (tile[0] + 1) * t
+        dx = face - edge - d * 0.01
+        if dx and not world.rect_hits_solid(x + dx, y, w, hh):
+            self.set_position(self.x + dx, self.y)
+        fall = self.velocity[1]
+        self.hang = dict(tile=tile, dir=d, pos=(self.x, self.y), point=(face, hand_y), tired=0.0, dust=0.0)
+        self.velocity = (0.0, 0.0)
+        self.face(d)
+        self.squash = list(h['squash'])
+        audio.play_for(self.tool, 'stick', face, hand_y)
+        k = min(1.0, max(0.0, (fall - h['shake']['min_fall']) / (h['shake']['max_fall'] - h['shake']['min_fall'])))
+        self.hang_particles(h['chips']['particles'], round(h['chips']['count'] * (1 + k)))
+        if fall >= h['sparks']['min_fall']:
+            self.hang_particles(h['sparks']['particles'], round(h['sparks']['count'] * (0.5 + k)))
+        if fall >= h['shake']['min_fall']:
+            lo, hi = h['shake']['intensity']
+            fx.shake(self.game.camera, intensity=lo + (hi - lo) * k, duration=h['shake']['duration'], decay=True)
+            fx.hit_stop(self.game, h['hit_stop'][0] + (h['hit_stop'][1] - h['hit_stop'][0]) * k)
+
+    def release_hang(self, jump=False, tired=False):
+        h, hang = self.definition.hang, self.hang
+        if hang is None:
+            return
+        if tired:
+            self.hang_particles(h['pop']['particles'], None)
+            audio.play_for(self.tool, 'slip', *hang['point'])
+            self.squash = list(h['pop']['squash'])
+            self.grip = 0.0
+        self.hang = None
+        self.stunned = 0.0
+        self.hang_cooldown = h['cooldown']
+        self.image_offset_x = self.definition.image_offset[0]
+        if jump:
+            # a plain jump goes up along the wall; with the key away from the wall held, it kicks off to that side
+            c, inp = self.controls, self.game.input
+            away = inp.key(c['left'] if hang['dir'] > 0 else c['right'])
+            if away:
+                self.velocity = (-hang['dir'] * h['jump_push'], -self.jump_speed * h['jump_boost'])
+                self.face(-hang['dir'])
+                self.stun(h['jump_lock'])
+            else:
+                self.velocity = (0.0, -self.jump_speed * h['jump_up'])
+            self.on_jump()
+        else:
+            self.velocity = (0.0, 0.0)
+
+    def cancel_active_states(self):
+        # cleanly tears down every transient player state (used before teleporting, dying, or entering spectator)
+        if self.grapple is not None:
+            item_id = self.grapple.item.id
+            self.grapple.remove()
+            self.grapple = None
+            self.set_in_use(item_id, False)
+            self.air_accel = self.base_air_accel
+            self.image_offset_x = self.definition.image_offset[0]
+        self.hook_grip = None
+        self.jumped_this_frame = False
+        if self.boomerang is not None:
+            self.boomerang.destroy()
+            self.boomerang = None
+        for s in self.inventory.slots:
+            if s is not None and s.get('in_use') and content.items[s['item']].get('boomerang'):
+                s['in_use'] = False
+        if self.hang is not None:
+            self.release_hang(jump=False, tired=False)
+        self.grip = self.definition.hang['grip']
+        if self.climbing:
+            self.climbing = False
+            self.gravity_scale = self.definition.get('gravity_scale', 1.0)
+        self.vine_jump = None
+        self.climb_ignore = 0.0
+        self.target, self.mining, self.mine_progress = None, None, 0.0
+        self.place_repeat = 0.0
+        self.wheel = None
+        self.fall_start = None
+        self.dash_time = 0.0
+        self.dash_dir = (0, 0)
+        self.dash_tap_dir = 0
+        self.dash_tap_timer = 0.0
+        self.hive_pending = 0
+        self.hive_timer = 0.0
+        self.stunned = 0.0
+        self.slowed = False
+        self.holding_breath = False
+        self.drown_timer = 0.0
+        self.velocity = (0.0, 0.0)
+        scene = getattr(self, 'scene', None)
+        if scene is not None:
+            for o in list(scene.game_objects.values()):
+                if getattr(o, 'host', None) is self and hasattr(o, 'drop_off'):
+                    o.drop_off()
+        game = getattr(self, 'game', None)
+        if game is not None:
+            for ov in ('inventory', 'map', 'shop', 'dialogue'):
+                if game.is_overlay_open(ov):
+                    game.hide_overlay(ov)
+
+    def teleport(self, x, y, snap_camera=True):
+        self.cancel_active_states()
+        self.x, self.y = float(x), float(y)
+        self.velocity = (0.0, 0.0)
+        self.fall_start = None
+        if self.world is not None and hasattr(self.world, 'update'):
+            self.world.track(self)
+        if snap_camera and getattr(self, 'game', None) is not None and not self.dead:
+            self.game.camera.follow(self, delay=config.CAMERA_DELAY, snap=True)
+        emitter = getattr(self.scene, 'particles', None)
+        if emitter is not None:
+            fx_ = self.definition.teleport_fx
+            emitter.play(fx_['particles'], self.center_x, self.center_y, color=tuple(fx_['color']))
+
+    def revive(self, x, y):
+        self.death_time = None
+        self.dying = None
+        self.health = self.max_health
+        self.charm_hp_pool = 0 if self._charm_max_hp else None
+        self.hive_pending, self.hive_timer = 0, 0.0
+        self.invulnerable = 2.0
+        self.image_rotation = 0.0
+        self.tint = None
+        self.visible = True
+        self.light = self.base_light
+        self.breath = self.definition.breath['seconds']
+        self.refresh_controls()
+        self.teleport(x, y, snap_camera=True)
+
+    def net_state(self):
+        held = self.held
+        grp = None
+        if self.grapple is not None and not self.grapple.done:
+            g = self.grapple
+            grp = {'item': g.item.id, 'x': round(g.x, 1), 'y': round(g.y, 1),
+                   'st': g.state, 'h': round(g.heading, 1), 't': round(g.tired, 2)}
+        hang = None
+        if self.hang is not None:
+            hang = {'dir': self.hang['dir'], 'tile': list(self.hang['tile']), 't': round(self.hang['tired'], 2)}
+        sw = 0.0
+        if self.attack_anim > 0 and self.tool is not None:
+            sw = 55.0 * (self.attack_anim / max(0.01, self.attack_swing_time))
+        elif self.mining is not None:
+            sw = math.sin(self.swing * self.definition.tool_swing['speed']) * 30.0
+        return {
+            'x': round(self.x, 1), 'y': round(self.y, 1),
+            'vx': round(self.velocity[0], 1), 'vy': round(self.velocity[1], 1),
+            'f': self.facing, 'hp': self.health, 'mhp': self.max_health,
+            'dead': bool(self.dead),
+            'held': held['item'] if (held is not None and not held.get('in_use')) else None,
+            'aim': round(self.aim_angle(), 2), 'sw': round(sw, 1),
+            'grp': grp, 'hang': hang,
+            'mt': list(self.mining) if self.mining else None,
+            'mp': round(self.mine_progress, 2) if self.mining else 0.0,
+            'g': bool(self.on_ground), 'sq': [round(v, 3) for v in self.squash],
+            'ch': self.inventory.charms_to_save(),
+        }
+
+    def die(self):
+        self.cancel_active_states()
+        self.death_time = 0.0
+        self.controls = None
+        self.squash = [1.0, 1.0]
+        self.scene.player_died()
+
+    def update_dying(self, dt):
+        anim = self.definition.death_animation
+        self.death_time += dt
+        k = min(1.0, self.death_time / anim['duration'])
+        self.image_rotation = -self.facing * anim['tip'] * k
+        flash = anim['flash']
+        self.tint = (flash[0], flash[1], flash[2], round(flash[3] * (1 - k))) if k < 1 else None
+        self.image_scale_x = self.image_scale_y = 1
+        if self.is_grounded():
+            vx, vy = self.velocity
+            self.velocity = (vx * max(0.0, 1 - anim['friction'] * dt), vy)
+
+    def on_jump(self):
+        super().on_jump()
+        self.jumped_this_frame = True
+        self.squash = list(self.definition.squash['jump'])
+        self.game.emit('player_jumped')
+
+    def on_land(self, height):
+        s, dust = self.definition.squash, self.definition.land_dust
+        k = min(1.0, max(s['min_land'], height / s['land_height']))
+        self.squash = [1 + (s['land'][0] - 1) * k, 1 + (s['land'][1] - 1) * k]
+        if height >= dust['min_height']:
+            lo, hi = dust['scale']
+            amount = lo + (hi - lo) * min(1.0, height / dust['max_height'])
+            effect = self.definition.get('land_particles')
+            emitter = getattr(self.scene, 'particles', None)
+            if emitter is not None and effect:
+                x, y, w, h = self.outer_rect
+                emitter.play(effect, x + w / 2, y + h - 1, count=round(emitter.presets[effect]['count'] * amount))
+
+    def on_fall_damage(self, amount):
+        f = self.definition.fall_feedback
+        fx.shake(self.game.camera, **f['shake'])
+        fx.hit_stop(self.game, f['hit_stop'])
+        self.squash = list(f['squash'])
+
+    def update_squash(self, dt):
+        s = self.definition.squash
+        k = min(1.0, s['recover'] * dt)
+        self.squash = [v + (1 - v) * k for v in self.squash]
+        sx, sy = self.squash
+        self.image_scale_x, self.image_scale_y = sx, sy
+        self.image_offset_y += self.image_height * (1 - sy) / 2
+    def hovered_enemy(self):
+        mx, my = self.game.input.mouse_world
+        margin = self.definition.attack_aim_margin
+        for o in list(self.scene.game_objects.values()):
+            if 'enemy' not in o.tags or o.destroyed or getattr(o, 'dead', False):
+                continue
+            x, y, w, h = o.outer_rect
+            if not (x - margin <= mx <= x + w + margin and y - margin <= my <= y + h + margin):
+                continue
+            reach = max(self.reach, self.tool.attack['reach'] * config.TILE * self._charm_attack_reach)
+            if math.hypot(o.center_x - self.center_x, o.center_y - self.center_y) > reach + max(w, h) / 2:
+                continue
+            if self.world.raycast(self.center_x, self.center_y, o.center_x, o.center_y) is not None:
+                continue
+            return o
+        return None
+
+    def crit_chance(self):
+        crit = self.definition.crit
+        falling = not self.on_ground and self.liquid is None and self.velocity[1] >= crit['fall_speed']
+        return crit['chance'] * (crit['fall_multiplier'] if falling else 1)
+
+    def update_attack(self, dt):
+        self.attack_timer -= dt
+        self.attack_anim = max(0.0, self.attack_anim - dt)
+        self.enemy = self.hovered_enemy() if self.tool is not None else None
+        if self.enemy is None:
+            return False
+        self.swing_at()
+        return True
+
+    def swing_at(self):
+        if self.tool is None or not self.using_mouse() or self.attack_timer > 0:
+            return
+        tool = self.tool
+        self.attack_timer = tool.attack_cooldown / self._charm_attack_speed
+        self.attack_swing_time = tool.swing_time / self._charm_attack_speed
+        self.attack_anim = self.attack_swing_time
+        mx, my = self.game.input.mouse_world
+        self.face(1 if mx >= self.center_x else -1)
+        self.swing_angle = self.aim_angle()
+        enemies = [o for o in self.scene.game_objects.values() if 'enemy' in o.tags]
+        damage = round(tool.damage * self.damage_factor())
+        if self.scene.is_net_client():
+            attack = tool.attack
+            reach_mult = self._charm_attack_reach
+            reach = attack['reach'] * config.TILE * reach_mult
+            half = math.radians(attack['cone']) / 2
+            crit = random.random() < self.crit_chance()
+            kb = self.hit_knockback(tool) or tool.get('knockback') or [120, 100]
+            hits = []
+            for o in enemies:
+                if o.destroyed or getattr(o, 'dead', False) or not hasattr(o, 'net_id'):
+                    continue
+                if not melee.in_cone(self.center_x, self.center_y, self.swing_angle, reach, half, o.outer_rect):
+                    continue
+                if self.world.raycast(self.center_x, self.center_y, o.center_x, o.center_y) is None:
+                    dmg = round(damage * self.definition.crit['multiplier']) if crit else damage
+                    self.scene.net_send({'t': 'attack', 'eid': o.net_id, 'dmg': dmg, 'crit': crit,
+                                         'sx': round(self.center_x, 1), 'kb': kb})
+                    hits.append(o)
+                    if crit:
+                        self.scene.particles.play(self.definition.crit['particles'], o.center_x, o.center_y)
+            audio.play_for(tool, 'swing', self.center_x, self.center_y)
+            end = reach * attack.get('slash_at', 1.0)
+            self.scene.add(fx.Slash(self.center_x + math.cos(self.swing_angle) * end,
+                                    self.center_y + math.sin(self.swing_angle) * end,
+                                    self.swing_angle, attack, tool.get('held_scale', 1) * reach_mult))
+            if hits:
+                audio.play_for(tool, 'hit', hits[0].center_x, hits[0].center_y)
+                fx.hit_stop(self.game, tool.get('hit_stop'))
+                if tool.get('hit_shake'):
+                    fx.shake(self.game.camera, **tool.hit_shake)
+            return
+        if melee.swing(self, tool, self.swing_angle, enemies, self.crit_chance(), self.definition.crit, damage,
+                       self.hit_knockback(tool), reach_mult=self._charm_attack_reach):
+            fx.hit_stop(self.game, tool.get('hit_stop'))
+            if tool.get('hit_shake'):
+                fx.shake(self.game.camera, **tool.hit_shake)
+
+    def hit_knockback(self, tool):
+        """Sprinting and Heavy Blow push enemies harder (each multiplies the tool's [x, y] knockback)."""
+        base = tool.get('knockback')
+        if not base:
+            return None
+        mx, my = self._charm_kb
+        if self.sprinting:
+            sm = self.definition.sprint['hit_knockback']
+            mx, my = mx * sm[0], my * sm[1]
+        return None if (mx == 1.0 and my == 1.0) else [base[0] * mx, base[1] * my]
+
+    def aim_angle(self):
+        mx, my = self.game.input.mouse_world
+        return math.atan2(my - self.center_y, mx - self.center_x)
+
+    def update_swim(self, dt):
+        if self.liquid is None:
+            return
+        self.fall_start = None
+        if self.swimming():
+            inp = self.game.input
+            self.swim(dt, inp.key(C['jump']), inp.key(C['down']))
+
+    def update_bubbles(self, dt, liquid):
+        bubbles = liquid.get('bubbles') if liquid else None
+        self.bubble_timer -= dt
+        if not bubbles or self.bubble_timer > 0:
+            return
+        self.bubble_timer = random.uniform(*bubbles['interval'])
+        ox, oy = self.definition.bubble_offset
+        x, y = self.center_x + self.facing * ox, self.y + oy
+        top = self.world.liquids.surface_y(x, y)
+        if top is None or y <= top:
+            return
+        effect = content.particles[bubbles['particles']]
+        reach = (y - top) / effect.speed[1]
+        life = effect.life
+        self.scene.particles.play(effect.id, x, y, life=(min(life[0], reach), min(life[1], reach)))
+
+    def update_breath(self, dt):
+        b = self.definition.breath
+        liquid = self.head_liquid()
+        self.update_bubbles(dt, liquid)
+        if liquid is None or not liquid.get('drown'):
+            if self.holding_breath and self.breath < b['seconds'] * b['gasp_below']:
+                self.sound('gasp')
+            self.holding_breath = False
+            self.breath = min(b['seconds'], self.breath + b['refill'] * dt)
+            self.drown_timer = 0.0
+            return
+        self.holding_breath = True
+        self.breath = max(0.0, self.breath - dt)
+        self.drown_timer -= dt
+        if self.breath <= 0 and self.drown_timer <= 0:
+            self.drown_timer = b['interval']
+            self.damage(b['damage'], ignore_invulnerability=True)
+
+    def update_climb(self, dt):
+        self.climb_ignore = max(0.0, self.climb_ignore - dt)
+        climb = self.world.climb_at(*self.outer_rect) if self.climb_ignore <= 0 else None
+        self.climbing = climb is not None
+        inp = self.game.input
+        vx, vy = self.velocity
+        if climb is None:
+            self.vine_top = max(0.0, self.vine_top - dt)
+            top = self.vine_jump
+            if self.vine_top > 0 and top and inp.key(C['jump']) and self.controls is not None:
+                self.vine_top = 0.0
+                self.climb_ignore = top['ignore']
+                self.velocity = (vx, -self.jump_speed * top.get('boost', 1.0))
+                self.on_jump()
+            return
+        top = climb.get('top_jump')
+        self.vine_jump, self.vine_top = top, 0.0
+        if top:
+            x, y, w, h = self.outer_rect
+            if self.world.climb_at(x, y - top['probe'], w, top['probe']) is None:
+                self.vine_top = top['coyote']
+        if inp.key(C['jump']):
+            target = -climb['up_speed']
+        elif inp.key(C['down']):
+            target = climb['down_speed']
+        else:
+            target = min(vy, climb['slide_speed'])
+        self.velocity = (vx, target - self.gravity * dt / 2)
+        self.fall_start = None
+
+    def update_slow(self, dt):
+        self.slowed = False
+        for block in self.world.overlap_blocks(*self.outer_rect):
+            block.call('on_overlap', self, dt)
+
+    def on_damaged(self, amount):
+        feedback, cam = self.definition.hurt_feedback, self.game.camera
+        fx.shake(cam, **feedback['shake'])
+        flash = dict(feedback['flash'])
+        flash['color'] = tuple(flash['color'])
+        cam.flash(**flash)
+        for item in self._equipped_charms:
+            item.call('on_charm_damaged', self, amount)
+        if config.INVENTORY['close_on_damage'] and self.game.is_overlay_open('inventory'):
+            self.game.hide_overlay('inventory')
+        if config.MAP['close_on_damage'] and self.game.is_overlay_open('map'):
+            self.game.hide_overlay('map')
+
+    def update_walk(self, dt):
+        self.emit_steps(dt, self.update_bob(), self.run_speed)
+        self.emit_sprint_dust(dt)
+
+    def emit_sprint_dust(self, dt):
+        """Dust kicked backwards while sprinting on the ground."""
+        s = self.definition.sprint
+        emitter = getattr(self.scene, 'particles', None)
+        if not (self.sprinting and self.on_ground) or emitter is None or not s.get('particles'):
+            self.sprint_dust_timer = 0.0
+            return
+        self.sprint_dust_timer -= dt
+        if self.sprint_dust_timer > 0:
+            return
+        self.sprint_dust_timer = s['particle_interval']
+        lo, hi = emitter.presets[s['particles']]['angle']
+        angle = (lo, hi) if self.facing > 0 else (180 - hi, 180 - lo)
+        x, y, w, h = self.outer_rect
+        emitter.play(s['particles'], x + w / 2 - self.facing * w / 3, y + h - 1, angle=angle)
+
+    @property
+    def reach(self):
+        return self.definition.reach * config.TILE * self._charm_mining_reach
+
+    def update_target(self):
+        mx, my = self.game.input.mouse_world
+        x0, y0 = self.center_x, self.center_y
+        tile = self.world.to_tile(mx, my)
+        if self.world.is_selectable(*tile) and self.can_reach(tile):
+            self.target = tile
+            return
+        dist = math.hypot(mx - x0, my - y0)
+        if dist > self.reach:
+            mx, my = x0 + (mx - x0) * self.reach / dist, y0 + (my - y0) * self.reach / dist
+        self.target = self.world.raycast(x0, y0, mx, my, hit=self.aim_hit())
+
+    def aim_hit(self, tile=None):
+        """Raycast test for aiming: skips the non-solid blocks the player is standing in (grass, vines...),
+        unless that block is the one being aimed at."""
+        world = self.world
+        x, y, w, h = self.outer_rect
+        tx0, ty0 = world.to_tile(x, y)
+        tx1, ty1 = world.to_tile(x + w - 1, y + h - 1)
+        inside = {(tx, ty) for tx in range(tx0, tx1 + 1) for ty in range(ty0, ty1 + 1)
+                  if not world.is_solid(tx, ty) and (tx, ty) != tile}
+        return lambda tx, ty: (tx, ty) not in inside and world.is_selectable(tx, ty)
+
+    def can_reach(self, tile):
+        world, x0, y0 = self.world, self.center_x, self.center_y
+        x, y, w, h = world.tile_rect(*tile)
+        nx, ny = min(max(x0, x), x + w), min(max(y0, y), y + h)
+        if math.hypot(nx - x0, ny - y0) > self.reach:
+            return False
+        inset, hit = self.definition.target_inset, self.aim_hit(tile)
+        for fx in (inset, w / 2, w - inset):
+            for fy in (inset, h / 2, h - inset):
+                if world.raycast(x0, y0, x + fx, y + fy, hit=hit) == tile:
+                    return True
+        return False
+
+    def mine_rate(self, block):
+        tool = self.tool
+        base = tool.call_first('mining_speed', block, default=tool.mining_speed)
+        rate = block.call_first('mine_rate', tool, base, default=base / block.mine_time)
+        return rate * self.effects.factor('mining_speed') * self._charm_mining_speed
+
+    def update_mining(self, dt):
+        world, tile = self.world, self.target
+        block = world.block_at(*tile) if tile else None
+        if not (block and self.using_mouse() and world.can_break(*tile)):
+            self.mining, self.mine_progress = None, 0.0
+            return
+        if tile != self.mining:
+            self.mining, self.mine_progress = tile, 0.0
+        cx, _ = world.tile_center(*tile)
+        self.face(1 if cx >= self.center_x else -1)
+        self.mine_progress += dt * self.mine_rate(block)
+        strikes = self.strikes()
+        self.swing += dt
+        if self.mine_progress >= 1:
+            self.mining, self.mine_progress = None, 0.0
+            if self.scene.is_net_client():
+                self.scene.net_send({'t': 'mine_break', 'tx': tile[0], 'ty': tile[1]})
+            else:
+                world.break_block(*tile, player=self)
+                self.scene.net_tile_changed(*tile)
+            self.game.emit('player_mined', block)
+        elif self.strikes() != strikes:
+            audio.play_for(block, 'mine', *world.tile_center(*tile))
+            jitter = config.VISUALS['mine_jitter']
+            self.strike_time = jitter['duration']
+            p = jitter['pixels']
+            self.strike_offset = random.choice(((p, 0), (-p, 0), (0, p), (0, -p)))
+
+    def strikes(self):
+        """How many times the pickaxe has reached the end of its swing (see draw_tool)."""
+        return math.floor((self.swing * self.definition.tool_swing['speed'] - math.pi / 2) / math.pi)
+
+    def give(self, item_id, count=1):
+        added = self.inventory.add(item_id, count)
+        if added:
+            audio.play_for(content.items[item_id], 'pickup')
+            self.game.emit('item_picked', (item_id, added))
+        return added
+
+    def draw(self):
+        game, t = self.game, config.TILE
+        screen, ox, oy = game.screen, game._ox, game._oy
+        if self.target:
+            tx, ty = self.target
+            pos = (round(tx * t - ox), round(ty * t - oy))
+            if self.mining == self.target:
+                block = self.world.block_at(tx, ty)
+                if self.strike_time > 0 and block is not None:
+                    dx, dy = self.strike_offset
+                    pos = (pos[0] + dx, pos[1] + dy)
+                    screen.blit(self.world.tiles[block.num].variants(t)[0], pos)
+                stages = config.VISUALS['cracks']['stages']
+                stage = min(stages, int(self.mine_progress * (stages + 1)))
+                if stage > 0:
+                    screen.blit(art.cracks(stage), pos)
+            screen.blit(art.block_selected(), pos)
+        if self.death_time is None:
+            self.draw_preview(screen, ox, oy)
+            self.draw_tool(screen, ox, oy)
+
+    def trajectory(self):
+        launch = self.launched()
+        if launch is None or self.dead or self.wheel_open() or not self.game.has_input(self.scene):
+            return []
+        spec = config.VISUALS['throw_preview']
+        # whole world pixels for the start and the mouse, so sub-pixel jitter of the body or the camera doesn't
+        # shift the dashes every frame while nothing moves
+        mx, my = self.game.input.mouse_world
+        x, y = round(self.center_x), round(self.center_y)
+        vx, vy = self.launch_velocity(launch, (x, y), (math.floor(mx), math.floor(my)))
+        d = content.entities[launch['entity']] if 'entity' in launch else None
+        gravity, max_fall = self.launch_gravity(launch), d.get('max_fall', math.inf) if d else math.inf
+        # the same step its flight uses, so the line and the flight match: the physics' fixed step, or one frame for
+        # what moves on its own (`"own_flight": true`: thrown torch, arrow; the grappling hook, with no entity)
+        own = d is None or d.get('own_flight')
+        # the nominal frame, not this frame's dt: it changes a little every frame and the line flickered
+        step = (1 / self.game.fps if self.game.fps else spec['step']) if own else getattr(self.scene, 'physics_step', spec['step'])
+        points = [(x, y)]
+        for _ in range(int(spec['max_time'] / step)):
+            vy = min(max_fall, vy + gravity * step)
+            x, y = x + vx * step, y + vy * step
+            if self.world.is_solid(*self.world.to_tile(x, y)):
+                break
+            points.append((x, y))
+        return points
+
+    def draw_preview(self, screen, ox, oy):
+        held = self.held
+        item = content.items[held['item']] if held is not None else None
+        if item is None or not item.get('places') or self.wheel_open() or not self.game.has_input(self.scene):
+            return
+        block = content.blocks[item.places]
+        tile = self.world.to_tile(*self.game.input.mouse_world)
+        if not self.can_place(block, tile):
+            return
+        t = config.TILE
+        image = self.world.tiles[block.num].variants(t)[0].copy()
+        image.set_alpha(config.VISUALS['place_preview_alpha'])
+        screen.blit(image, (round(tile[0] * t - ox), round(tile[1] * t - oy)))
+
+    def held_point(self, at):
+        # a point of the held item's image (image pixels from its center), where draw_held left it this frame
+        (surface, scale), x, y, angle, flip, *_ = self.held_draw
+        dx, dy = art.spun(angle, -at[0] if flip else at[0], at[1])
+        return x + dx * scale, y + dy * scale
+
+    def can_toss(self, item_id):
+        # the last mining tool stays: without it you can't dig out of anywhere. `item_id` is already out of the slots
+        tool = self.definition.mining_tool
+        if content.items[item_id].get('keep'):
+            return False
+        if content.items[item_id].get('tool') != tool:
+            return True
+        return any(s is not None and content.items[s['item']].get('tool') == tool for s in self.inventory.slots)
+
+    def toss(self, item_id, count):
+        # thrown out of the inventory: in front of the player, a little up; it can't be picked up again right away
+        spec = self.definition.toss
+        ox, oy = spec['offset']
+        (vx, vy), (sx, sy) = spec['speed'], spec['spread']
+        if self.scene.is_net_client():
+            self.scene.net_send({'t': 'toss_item', 'item': item_id, 'count': count,
+                                 'x': round(self.center_x + ox * self.facing, 1), 'y': round(self.center_y + oy, 1),
+                                 'vx': round(self.facing * vx, 1), 'vy': round(vy, 1)})
+            return
+        for _ in range(count):
+            drop = self.scene.add_drop(item_id, self.center_x + ox * self.facing, self.center_y + oy,
+                                       launch=False, pickup_delay=spec['pickup_delay'])
+            if drop is not None:
+                drop.velocity = (self.facing * (vx + random.uniform(-sx, sx)), vy + random.uniform(-sy, sy))
+
+    def face_aim(self):
+        # holding something you aim (the bow) or throw (dynamite, torch, the grappling hook), the player looks at
+        # the mouse, not where it walks
+        held = self.held
+        if held is None or self.hang is not None or self.tool is not None or self.wheel_open() \
+                or not self.game.has_input(self.scene):
+            return
+        item = content.items[held['item']]
+        if item.get('held_aim') is not None or item.get('throws') or item.get('grapple') or item.get('boomerang'):
+            self.face(1 if self.game.input.mouse_world[0] >= self.center_x else -1)
+
+    def draw_aimed(self, item):
+        # a bow points at the mouse: `held_aim` is the direction its image points to (degrees, 0 = right,
+        # 90 = down), so it's turned by the difference; it's held on the side the mouse is on
+        aim = math.degrees(self.aim_angle())
+        hx, hy = self.definition.held_item['aim_offset']
+        side = 1 if abs(aim) <= 90 else -1
+        angle, flip = art.aim_rotation(item, aim, side)
+        self.held_draw = (self.held_image(item), self.center_x + hx * side, self.center_y + hy, angle, flip, None)
+
+    def update_held_fire(self, dt):
+        # a lit item in the hand (torch, dynamite fuse) keeps throwing a few particles; not under water
+        fire, self.held_fire = self.held_fire, None
+        self.held_fire_t -= dt
+        if fire is None or self.liquid is not None or self.held_fire_t > 0:
+            return
+        spec, at = fire
+        self.held_fire_t = spec['interval']
+        self.scene.particles.play(spec['particles'], *at)
+
+    def draw_tool(self, screen, ox, oy):
+        d = self.definition
+        tool = self.tool
+        self.held_fire = None
+        if tool is None:
+            held = self.held
+            if held is not None:
+                item = content.items[held['item']]
+                if held.get('in_use'):
+                    pass  # the grappling hook is out: the rope leaves from an empty hand
+                elif item.get('held_aim') is not None:
+                    self.draw_aimed(item)
+                else:
+                    draw_held(screen, self.held_image(item), self, d.held_item['hand_offset'], d.held_item['angle'],
+                              ox, oy)
+                if item.get('held_flame'):
+                    self.held_fire = item.held_flame, self.held_point(item.held_flame['at'])
+            return
+        hang = self.hang
+        if hang is not None:
+            # stuck in the wall, the head hidden inside the block; tired, it slips out and shakes
+            h, k = d.hang, hang['tired']
+            offset = (h['hand_offset'][0] - h['slip'] * k, h['hand_offset'][1])
+            angle = h['angle'] + h['slip_angle'] * k + (random.uniform(-1, 1) * h['tremble_angle'] * k)
+            draw_held(screen, self.held_image(tool), self, offset, angle, ox, oy, hide=self.wall_rect(hang))
+            return
+        angle = d.tool_idle_angle
+        swing = d.tool_swing
+        if self.attack_anim > 0:
+            progress = 1 - self.attack_anim / max(0.01, self.attack_swing_time)
+            angle = swing['from'] + swing['range'] * math.sin(progress * math.pi)
+        elif self.mining:
+            angle = swing['from'] + swing['range'] * abs(math.sin(self.swing * swing['speed']))
+        angle += tool.get('held_angle', 0)    # an image drawn in another pose (the axe) turned to match the pickaxe
+        draw_held(screen, self.held_image(tool), self, d.tool_hand_offset, angle, ox, oy)
+
+    def debug_draw(self, screen, ox, oy):
+        active = self.attack_anim > 0
+        if self.tool is not None:
+            melee.draw_cone(screen, self.center_x, self.center_y, self.swing_angle if active else self.aim_angle(),
+                            self.tool, ox, oy, active, reach_mult=self._charm_attack_reach)
+        center = (round(self.center_x - ox), round(self.center_y - oy))
+        pygame.draw.circle(screen, config.VISUALS['debug_reach_color'], center, round(self.reach), 1)
+        if self.target:
+            tx, ty = self.world.tile_center(*self.target)
+            pygame.draw.line(screen, config.VISUALS['debug_reach_color'], center, (round(tx - ox), round(ty - oy)))

@@ -1,0 +1,16 @@
+{
+    "id": "charm_thorns",
+    "tags": ["charm", "combat"],
+    "count": 26,
+    "shape": "square",
+    "size": [1.2, 2.5],
+    "colors": [[72, 148, 62], [116, 188, 78], [238, 212, 82], [44, 96, 42]],
+    "speed": [90, 210],
+    "angle": [0, 360],
+    "gravity": 120,
+    "drag": 3.5,
+    "life": [0.22, 0.45],
+    "shrink": true,
+    "fade": true,
+    "spread": 3
+}

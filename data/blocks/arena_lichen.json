@@ -1,0 +1,24 @@
+{
+    "id": "arena_lichen",
+    "name": "blocks.glow_lichen",
+    "tags": ["plant", "arena", "light"],
+    "image": "block/glow_lichen.png",
+    "image_alpha": 0.5,
+    "solid": false,
+    "breakable": true,
+    "breaks_in_liquid": true,
+    "mine_time": 0.1,
+    "particle_color": [
+        120,
+        160,
+        110
+    ],
+    "break_particles": "debris",
+    "mine_particles": "mining_chips",
+    "mine_particle_interval": 0.07,
+    "light": {"radius": 72, "color": [255, 255, 255], "intensity": 0.42, "falloff": 1.5},
+    "sounds": {
+        "break": "break_plant"
+    },
+    "script": null
+}

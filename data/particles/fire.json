@@ -1,0 +1,16 @@
+{
+    "id": "fire",
+    "tags": ["fire"],
+    "count": 1,
+    "shape": "square",
+    "size": [0.5, 1],
+    "colors": [[255, 236, 140], [255, 176, 60], [240, 104, 32]],
+    "speed": [8, 20],
+    "angle": [250, 290],
+    "gravity": -40,
+    "drag": 1.5,
+    "life": [0.2, 0.45],
+    "shrink": true,
+    "fade": true,
+    "spread": 1
+}

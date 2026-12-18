@@ -1,0 +1,14 @@
+{
+    "id": "sapphire",
+    "name": "items.sapphire",
+    "tags": ["ore", "rare", "sellable", "gem"],
+    "category": "ore",
+    "rarity": "rare",
+    "image": ["block/stone.png", "block/sapphire.png", "block/block_outline.png"],
+    "stack": 999,
+    "particle_color": [43, 84, 222],
+    "sounds": {"pickup": "pickup_gem"},
+    "script": null,
+    "value": 1,
+    "sell_lot": 4
+}

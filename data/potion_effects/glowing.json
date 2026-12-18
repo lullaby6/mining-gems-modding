@@ -1,0 +1,16 @@
+{
+    "id": "glowing",
+    "name": "effects.glowing",
+    "tags": ["potion", "timed"],
+    "description": "effects.glowing.description",
+    "color": [
+        255,
+        246,
+        196
+    ],
+    "duration": 90,
+    "modifiers": {
+        "light_radius": 1.75,
+        "light_intensity": 1.4
+    }
+}
