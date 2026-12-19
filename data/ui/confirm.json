@@ -6,7 +6,8 @@
     "accept_icons": {
         "new_world": "world",
         "delete_save": "trash",
-        "edit_world_mods": "mods"
+        "edit_world_mods": "mods",
+        "delete_screenshot": "trash"
     },
     "panel": {
         "padding_x": 40,

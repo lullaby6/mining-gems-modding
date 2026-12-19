@@ -106,7 +106,8 @@ class Boomerang(Sprite):
             ox, oy, ow, oh = o.outer_rect
             if x < ox + ow and ox < x + w and y < oy + oh and oy < y + h:
                 self.hit.add(id(o))
-                if o.damage(d.damage, self.center_x - math.copysign(1, self.dir[0] or 1), d.knockback):
+                if o.damage(d.damage, self.center_x - math.copysign(1, self.dir[0] or 1), d.knockback,
+                            attacker=self.owner):
                     o.emit_hit(d.get('hit_particles'))
 
     def finish(self):

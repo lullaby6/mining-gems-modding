@@ -24,7 +24,7 @@ def on_charm_damaged(item, player, amount):
                 player.scene.net_send({'t': 'attack', 'eid': o.net_id, 'dmg': dmg, 'crit': False,
                                        'sx': round(cx, 1), 'kb': kb})
                 hit = True
-        elif o.damage(dmg, cx, kb):
+        elif o.damage(dmg, cx, kb, attacker=player):
             hit = True
     if hit:
         if th.get('sound'):

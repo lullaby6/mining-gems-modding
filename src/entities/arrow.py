@@ -135,7 +135,8 @@ class Arrow(Sprite):
             ox, oy, ow, oh = o.outer_rect
             if x < ox + ow and ox < x + w and y < oy + oh and oy < y + h:
                 d = self.definition
-                hurt = o.damage(self.hit_damage, self.center_x - math.copysign(1, self.vx or 1), d.knockback)
+                hurt = o.damage(self.hit_damage, self.center_x - math.copysign(1, self.vx or 1), d.knockback,
+                                attacker=self.owner)
                 if hurt:
                     o.emit_hit(d.get('hit_particles'))
                     d.call('on_hit', self, o, self.hit_damage, False)

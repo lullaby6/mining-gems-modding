@@ -32,7 +32,7 @@ def swing(attacker, item, angle, targets, crit_chance=0.0, crit=None, damage=Non
             continue
         if world.raycast(x, y, o.center_x, o.center_y) is not None:
             continue
-        if o.damage(amount, x, knockback or item.knockback, crit=is_crit):
+        if o.damage(amount, x, knockback or item.knockback, crit=is_crit, attacker=attacker):
             hits.append(o)
             if is_crit and crit:
                 attacker.scene.particles.play(crit['particles'], o.center_x, o.center_y)

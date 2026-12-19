@@ -1,0 +1,142 @@
+{
+    "z": 185,
+    "viewer_z": 190,
+    "overlay_color": [12, 7, 4, 165],
+    "close_sound": "ui_back",
+    "select_sound": "ui_hover",
+    "extensions": [".png", ".jpg", ".jpeg", ".bmp"],
+    "name_pattern": "^(\\d{4})-(\\d{2})-(\\d{2})_(\\d{2})-(\\d{2})-(\\d{2})",
+    "time_format": "%H:%M:%S",
+    "double_click": 0.35,
+    "thumbs_per_frame": 2,
+    "sorts": ["newest", "oldest"],
+    "filters": [
+        {"id": "all"},
+        {"id": "today", "days": 1},
+        {"id": "week", "days": 7},
+        {"id": "month", "days": 30},
+        {"id": "year", "days": 365}
+    ],
+    "panel": {
+        "width": 1040,
+        "height": 640,
+        "padding_x": 28,
+        "padding_y": 20
+    },
+    "title": {
+        "font_size": 32,
+        "color": [255, 206, 92],
+        "shadow_color": [38, 20, 8],
+        "shadow_offset": [0, 4],
+        "icon": "gallery",
+        "icon_size": 24,
+        "icon_gap": 12,
+        "margin_bottom": 4
+    },
+    "subtitle": {
+        "font_size": 13,
+        "color": [186, 156, 126],
+        "margin_bottom": 12
+    },
+    "toolbar": {
+        "height": 34,
+        "gap": 10,
+        "sort_width": 220,
+        "filter_width": 240,
+        "folder_width": 132,
+        "icon_size": 15,
+        "icon_color": [255, 214, 120],
+        "margin_bottom": 12
+    },
+    "body": {
+        "height": 418,
+        "gap": 16,
+        "grid_width": 600,
+        "margin_bottom": 14,
+        "box_style": {
+            "color": [34, 22, 14, 215],
+            "border_color": [96, 66, 42],
+            "border_width": 2,
+            "border_radius": 5,
+            "highlight_color": null,
+            "shadow_color": null,
+            "shadow_offset": [0, 0],
+            "noise": false
+        }
+    },
+    "grid": {
+        "columns": 3,
+        "padding": 10,
+        "gap": 10,
+        "label_gap": 4,
+        "label_size": 11,
+        "label_color": [216, 190, 160],
+        "selected_label_color": [255, 228, 156],
+        "placeholder_color": [52, 35, 22],
+        "frame_color": [96, 66, 42],
+        "hover_color": [176, 130, 80],
+        "selected_color": [255, 198, 96],
+        "frame_width": 2,
+        "selected_width": 3,
+        "empty_size": 14,
+        "empty_color": [162, 134, 108],
+        "shadow_color": [20, 12, 6]
+    },
+    "details": {
+        "padding": 16,
+        "preview_bg": [18, 11, 7],
+        "preview_border": [96, 66, 42],
+        "name_size": 15,
+        "name_color": [255, 214, 120],
+        "meta_size": 12,
+        "meta_color": [204, 176, 146],
+        "line_gap": 4,
+        "section_gap": 12,
+        "button_gap": 10,
+        "button_icon_size": 15,
+        "button_icon_color": [255, 214, 120],
+        "danger_icon_color": [255, 190, 170],
+        "empty_color": [162, 134, 108],
+        "shadow_color": [20, 12, 6]
+    },
+    "scrollbar": {
+        "width": 8,
+        "gap": 8,
+        "radius": 4,
+        "track_color": [24, 15, 9, 180],
+        "thumb_color": [146, 100, 56],
+        "thumb_hover_color": [196, 140, 76],
+        "thumb_drag_color": [255, 206, 92],
+        "min_thumb": 26
+    },
+    "footer": {
+        "font_size": 12,
+        "hint_color": [176, 144, 114],
+        "ok_color": [146, 226, 162],
+        "error_color": [255, 136, 120],
+        "status_duration": 3.0
+    },
+    "back": {
+        "min_width": 152,
+        "icon_size": 15,
+        "icon_color": [255, 214, 120]
+    },
+    "viewer": {
+        "overlay_color": [6, 4, 2, 235],
+        "margin_x": 90,
+        "margin_top": 56,
+        "margin_bottom": 64,
+        "border_color": [96, 66, 42],
+        "title_size": 15,
+        "title_color": [255, 214, 120],
+        "info_size": 12,
+        "info_color": [204, 176, 146],
+        "hint_size": 12,
+        "hint_color": [186, 156, 126],
+        "arrow_size": 36,
+        "arrow_color": [255, 214, 120],
+        "arrow_dim_color": [110, 84, 60],
+        "arrow_zone": 80,
+        "shadow_color": [12, 6, 2]
+    }
+}

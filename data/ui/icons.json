@@ -41,5 +41,13 @@
     "plug": {"icon": "plug"},
     "eye": {"icon": "eye"},
     "gem": {"icon": "diamond-gem"},
-    "mods": {"icon": "package"}
+    "mods": {"icon": "package"},
+    "gallery": {"icon": "images"},
+    "copy": {"icon": "copy"},
+    "share": {"icon": "share"},
+    "folder": {"icon": "folder"},
+    "zoom": {"icon": "zoom-in"},
+    "prev": {"icon": "chevron-left"},
+    "next": {"icon": "chevron-right"},
+    "close": {"icon": "close"}
 }

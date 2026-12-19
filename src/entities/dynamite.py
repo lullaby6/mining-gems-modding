@@ -35,7 +35,7 @@ class Dynamite(Sprite):
         super().__init__(x=x, y=y, z=d.get('z', 6), width=w, height=h, image=art.image(d.image), tags=list(dict.fromkeys(['dynamite', *d.tags])),
                          physics=dict(body='dynamic', shape='box', friction=d.friction, fixed_rotation=True,
                                       gravity_scale=d.gravity_scale))
-        self.definition, self.world = d, world
+        self.definition, self.world, self.owner = d, world, owner
         self.velocity = self.last_velocity = velocity
         self.fuse = d.fuse
         self.spark = 0.0
@@ -177,7 +177,7 @@ class Dynamite(Sprite):
                 continue
             reach = max(o.width, o.height) / 2
             if isinstance(o, Living) and not o.dead and math.hypot(o.center_x - cx, o.center_y - cy) <= r * t + reach:
-                o.damage(d.damage, cx, tuple(d.knockback), ignore_invulnerability=True)
+                o.damage(d.damage, cx, tuple(d.knockback), ignore_invulnerability=True, attacker=self.owner)
             if isinstance(o, (Living, ItemDrop, Dynamite)) and not getattr(o, 'dead', False):
                 self.push(o, cx, cy)
         scene.particles.play(d.particles, cx, cy)

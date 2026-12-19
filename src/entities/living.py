@@ -18,6 +18,7 @@ class Living:
     _prev_vy = 0.0
     flash_time = 0.0
     held_draw = None
+    last_attacker = None
 
     def draw_hires(self):
         """Draws the item queued by draw_held() at window resolution, darkened by the light where it is."""
@@ -49,6 +50,7 @@ class Living:
         self.hurt_time = 0.0
         self.dying = None
         self.statuses = {}
+        self.last_attacker = None
 
     def add_status(self, key, duration, speed_mult=1.0, interval=0.0, on_tick=None, on_end=None, **extra):
         if self.dead or self.destroyed or self.dying is not None:
@@ -101,15 +103,19 @@ class Living:
     def dead(self):
         return self.health <= 0
 
-    def damage(self, amount, source_x=None, knockback=None, ignore_invulnerability=False, crit=False):
+    def damage(self, amount, source_x=None, knockback=None, ignore_invulnerability=False, crit=False, attacker=None):
         if self.dead or self.destroyed or (self.invulnerable > 0 and not ignore_invulnerability):
             return False
         if hooks.has('before_damage'):
             ctx = hooks.modify('before_damage', {'amount': amount, 'source_x': source_x,
-                                                 'knockback': knockback, 'crit': crit, 'cancel': False}, self)
+                                                 'knockback': knockback, 'crit': crit,
+                                                 'attacker': attacker, 'cancel': False}, self)
             if ctx.get('cancel') or ctx['amount'] <= 0:
                 return False
             amount, source_x, knockback, crit = ctx['amount'], ctx['source_x'], ctx['knockback'], ctx['crit']
+            attacker = ctx.get('attacker', attacker)
+        if attacker is not None:
+            self.last_attacker = attacker
         d = self.definition
         amount = min(amount, self.health)
         self.health -= amount
@@ -345,6 +351,9 @@ class Living:
         if scene is None or not hasattr(scene, 'add_drop') or getattr(scene, 'is_net_client', lambda: False)():
             return
         hooks.emit('entity_killed', self, scene)
+        killer = self.last_attacker
+        if killer is not None and 'player' in getattr(killer, 'tags', ()):
+            hooks.emit('player_kill', killer, self, scene)
         d = self.definition
         table_id = d.get('loot')
         if table_id and table_id in content.loot:

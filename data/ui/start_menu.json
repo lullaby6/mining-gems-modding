@@ -54,6 +54,11 @@
             "min_width": 318,
             "icon_size": 19,
             "icon_spacing": 16
+        },
+        "dense": {
+            "from": 7,
+            "y": 0.365,
+            "spacing": 52
         }
     },
     "footer": {
