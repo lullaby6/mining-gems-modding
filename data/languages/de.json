@@ -198,6 +198,7 @@
     "hud.toast_count": "+{count}",
     "hud.seed": "{seed}",
     "hud.inventory_full": "Inventar voll",
+    "hud.drop_picker_hint": "Rad: wählen   Enter: nehmen",
     "menu.title": "MINING\nGEMS",
     "menu.continue": "Fortsetzen",
     "menu.saves": "Spielstände",
@@ -548,5 +549,10 @@
     "notices.lan_revive_by.hint": "1 LP wurde geopfert, um ihn zurückzuholen.",
     "notices.revive_low_hp.title": "Zu wenig LP zum Wiederbeleben",
     "notices.revive_low_hp.text": "Du brauchst mehr als 1 LP, um ein Teammitglied wiederzubeleben.",
-    "notices.revive_low_hp.hint": "Heile dich zuerst, bevor du es versuchst."
+    "notices.revive_low_hp.hint": "Heile dich zuerst, bevor du es versuchst.",
+    "controls.chat": "Chat (Mehrspieler)",
+    "chat.placeholder": "Nachricht eingeben...",
+    "chat.hint": "Enter: senden   Esc: schließen",
+    "chat.joined": "{name} ist dem Spiel beigetreten.",
+    "chat.left": "{name} hat das Spiel verlassen."
 }

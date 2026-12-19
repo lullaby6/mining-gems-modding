@@ -214,7 +214,7 @@ def on_load(mod):
 All registered listeners are cleared automatically when switching worlds or returning to the menu.
 
 Available global hooks:
-- **World & scene**: `world_generated(world, seed)`, `game_start(scene)`, `game_update(scene, dt)`, `entity_spawned(scene, entity)`
+- **World & scene**: `world_generated(world, seed)`, `game_start(scene)`, `game_update(scene, dt)`, `entity_spawned(scene, entity)`, `lan_chat(scene, pid, name, text)`
 - **Blocks**: `block_mined(scene, block, tx, ty, player)`, `block_placed(scene, block, tx, ty, player)`
 - **Combat & entities**: `before_damage(ctx, victim)` *(modify)*, `after_damage(victim, amount, source_x, crit)`, `entity_killed(victim, scene)`, `melee_hit(attacker, item, target, amount, crit)`, `projectile_hit(proj, target, amount, crit)`
 - **Player**: `player_update(player, dt)`, `player_jump(player)`, `player_land(player, height)`, `player_hurt(player, amount)`, `player_death(player)`, `player_revived(player, reviver)`, `player_pickup(player, item_id, count)`, `player_stat(value, player, stat)` *(modify: `'damage'`, `'mining_speed'`, `'crit_chance'`, `'invulnerability'`, `'knockback_stun'`)*

@@ -198,6 +198,7 @@
     "hud.toast_count": "+{count}",
     "hud.seed": "{seed}",
     "hud.inventory_full": "Inventaire plein",
+    "hud.drop_picker_hint": "Molette : choisir   Entrée : prendre",
     "menu.title": "MINING\nGEMS",
     "menu.continue": "Continuer",
     "menu.saves": "Parties",
@@ -548,5 +549,10 @@
     "notices.lan_revive_by.hint": "1 PV a été sacrifié pour le relever.",
     "notices.revive_low_hp.title": "PV insuffisants",
     "notices.revive_low_hp.text": "Il vous faut plus d'1 PV pour réanimer un allié.",
-    "notices.revive_low_hp.hint": "Soignez-vous avant de le réanimer."
+    "notices.revive_low_hp.hint": "Soignez-vous avant de le réanimer.",
+    "controls.chat": "Chat (multijoueur)",
+    "chat.placeholder": "Écrivez un message...",
+    "chat.hint": "Entrée : envoyer   Échap : fermer",
+    "chat.joined": "{name} a rejoint la partie.",
+    "chat.left": "{name} a quitté la partie."
 }

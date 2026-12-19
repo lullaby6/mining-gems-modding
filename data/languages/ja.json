@@ -198,6 +198,7 @@
     "hud.toast_count": "+{count}",
     "hud.seed": "{seed}",
     "hud.inventory_full": "インベントリがいっぱいです",
+    "hud.drop_picker_hint": "ホイール: 選択   Enter: 拾う",
     "menu.title": "MINING\nGEMS",
     "menu.continue": "つづきから",
     "menu.saves": "セーブデータ",
@@ -548,5 +549,10 @@
     "notices.lan_revive_by.hint": "HPを1消費して立ち上がらせました。",
     "notices.revive_low_hp.title": "HP不足で蘇生不可",
     "notices.revive_low_hp.text": "仲間を蘇生するにはHPが2以上必要です。",
-    "notices.revive_low_hp.hint": "先に回復してから蘇生してください。"
+    "notices.revive_low_hp.hint": "先に回復してから蘇生してください。",
+    "controls.chat": "チャット (マルチプレイ)",
+    "chat.placeholder": "メッセージを入力...",
+    "chat.hint": "Enter: 送信   Esc: 閉じる",
+    "chat.joined": "{name} が参加しました。",
+    "chat.left": "{name} が退出しました。"
 }

@@ -198,6 +198,7 @@
     "hud.toast_count": "+{count}",
     "hud.seed": "{seed}",
     "hud.inventory_full": "Inventário cheio",
+    "hud.drop_picker_hint": "Roda: escolher   Enter: pegar",
     "menu.title": "MINING\nGEMS",
     "menu.continue": "Continuar",
     "menu.saves": "Partidas",
@@ -548,5 +549,10 @@
     "notices.lan_revive_by.hint": "1 de vida foi sacrificado para trazê-lo de volta.",
     "notices.revive_low_hp.title": "Vida baixa para reviver",
     "notices.revive_low_hp.text": "Você precisa de mais de 1 de vida para reviver um aliado.",
-    "notices.revive_low_hp.hint": "Cure-se antes de tentar revivê-lo."
+    "notices.revive_low_hp.hint": "Cure-se antes de tentar revivê-lo.",
+    "controls.chat": "Chat (multijogador)",
+    "chat.placeholder": "Digite uma mensagem...",
+    "chat.hint": "Enter: enviar   Esc: fechar",
+    "chat.joined": "{name} entrou na partida.",
+    "chat.left": "{name} saiu da partida."
 }

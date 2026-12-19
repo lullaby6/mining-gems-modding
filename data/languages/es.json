@@ -198,6 +198,7 @@
     "hud.toast_count": "+{count}",
     "hud.seed": "{seed}",
     "hud.inventory_full": "Inventario lleno",
+    "hud.drop_picker_hint": "Rueda: elegir   Enter: agarrar",
     "menu.title": "MINING\nGEMS",
     "menu.continue": "Continuar",
     "menu.saves": "Partidas",
@@ -548,5 +549,10 @@
     "notices.lan_revive_by.hint": "Se sacrificó 1 vida para levantarlo.",
     "notices.revive_low_hp.title": "Poca vida para revivir",
     "notices.revive_low_hp.text": "Necesitás más de 1 vida para revivir a un compañero.",
-    "notices.revive_low_hp.hint": "Curate primero antes de intentar levantarlo."
+    "notices.revive_low_hp.hint": "Curate primero antes de intentar levantarlo.",
+    "controls.chat": "Chat (multijugador)",
+    "chat.placeholder": "Escribí un mensaje...",
+    "chat.hint": "Enter: enviar   Esc: cerrar",
+    "chat.joined": "{name} se unió a la partida.",
+    "chat.left": "{name} salió de la partida."
 }

@@ -198,6 +198,7 @@
     "hud.toast_count": "+{count}",
     "hud.seed": "{seed}",
     "hud.inventory_full": "背包已满",
+    "hud.drop_picker_hint": "滚轮: 选择   回车: 拾取",
     "menu.title": "MINING\nGEMS",
     "menu.continue": "继续游戏",
     "menu.saves": "存档",
@@ -548,5 +549,10 @@
     "notices.lan_revive_by.hint": "消耗了 1 点生命将其救起。",
     "notices.revive_low_hp.title": "生命值不足",
     "notices.revive_low_hp.text": "你需要超过 1 点生命才能复活队友。",
-    "notices.revive_low_hp.hint": "请先恢复生命再尝试救援。"
+    "notices.revive_low_hp.hint": "请先恢复生命再尝试救援。",
+    "controls.chat": "聊天（多人）",
+    "chat.placeholder": "输入消息...",
+    "chat.hint": "Enter：发送   Esc：关闭",
+    "chat.joined": "{name} 加入了游戏。",
+    "chat.left": "{name} 离开了游戏。"
 }

@@ -142,6 +142,8 @@ class RemotePlayer(Sprite):
         self.reviving_info = None
         self.revive_progress = 0.0
         self.revive_source = None
+        self.chat_text = None
+        self.chat_time = 0.0
         self.held_id = None
         self.aim_angle = 0.0
         self.swing = 0.0

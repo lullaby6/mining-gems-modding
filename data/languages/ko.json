@@ -198,6 +198,7 @@
     "hud.toast_count": "+{count}",
     "hud.seed": "{seed}",
     "hud.inventory_full": "인벤토리 가득 참",
+    "hud.drop_picker_hint": "휠: 선택   Enter: 줍기",
     "menu.title": "MINING\nGEMS",
     "menu.continue": "계속하기",
     "menu.saves": "저장 슬롯",
@@ -548,5 +549,10 @@
     "notices.lan_revive_by.hint": "체력 1을 희생하여 일으켜 세웠습니다.",
     "notices.revive_low_hp.title": "부활할 체력 부족",
     "notices.revive_low_hp.text": "동료를 부활시키려면 체력이 2 이상 필요합니다.",
-    "notices.revive_low_hp.hint": "먼저 회복한 뒤 다시 시도하세요."
+    "notices.revive_low_hp.hint": "먼저 회복한 뒤 다시 시도하세요.",
+    "controls.chat": "채팅 (멀티플레이)",
+    "chat.placeholder": "메시지를 입력하세요...",
+    "chat.hint": "Enter: 보내기   Esc: 닫기",
+    "chat.joined": "{name}님이 참가했습니다.",
+    "chat.left": "{name}님이 나갔습니다."
 }

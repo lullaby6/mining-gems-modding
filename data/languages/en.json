@@ -198,6 +198,7 @@
     "hud.toast_count": "+{count}",
     "hud.seed": "{seed}",
     "hud.inventory_full": "Inventory full",
+    "hud.drop_picker_hint": "Scroll: select   Enter: pick up",
     "menu.title": "MINING\nGEMS",
     "menu.continue": "Continue",
     "menu.saves": "Saves",
@@ -548,5 +549,10 @@
     "notices.lan_revive_by.hint": "1 HP was sacrificed to bring them back.",
     "notices.revive_low_hp.title": "Too low HP to revive",
     "notices.revive_low_hp.text": "You need more than 1 HP to revive a teammate.",
-    "notices.revive_low_hp.hint": "Heal up before trying to revive them."
+    "notices.revive_low_hp.hint": "Heal up before trying to revive them.",
+    "controls.chat": "Chat (multiplayer)",
+    "chat.placeholder": "Type a message...",
+    "chat.hint": "Enter: send   Esc: close",
+    "chat.joined": "{name} joined the game.",
+    "chat.left": "{name} left the game."
 }

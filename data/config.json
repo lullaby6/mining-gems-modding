@@ -50,7 +50,7 @@
         },
         "particle_levels": {"off": 0, "low": 0.35, "medium": 0.7, "high": 1.0},
         "key_scopes": {"inventory_toss": "inventory", "inventory": "all", "pause": "all", "hotbar_1": "all", "hotbar_2": "all", "hotbar_3": "all", "hotbar_4": "all", "hotbar_5": "all", "hotbar_6": "all", "hotbar_7": "all", "hotbar_8": "all", "hotbar_9": "all"},
-        "rebindable": ["left", "right", "jump", "down", "sneak", "sprint", "dash", "inventory", "interact", "cycle_item", "inventory_toss", "pause", "skip_tutorial", "screenshot", "fullscreen", "debug", "hotbar_1", "hotbar_2", "hotbar_3", "hotbar_4", "hotbar_5", "hotbar_6", "hotbar_7", "hotbar_8", "hotbar_9"]
+        "rebindable": ["left", "right", "jump", "down", "sneak", "sprint", "dash", "inventory", "interact", "chat", "cycle_item", "inventory_toss", "pause", "skip_tutorial", "screenshot", "fullscreen", "debug", "hotbar_1", "hotbar_2", "hotbar_3", "hotbar_4", "hotbar_5", "hotbar_6", "hotbar_7", "hotbar_8", "hotbar_9"]
     },
     "inventory": {
         "size": 36,
@@ -159,6 +159,7 @@
         "pickup_particles": "item_pickup",
         "magnet": {"range": 1.2, "speed": 190, "accel": 1600},
         "merge": {"threshold": 5, "radius": 18, "interval": 0.2, "copies": 3, "step_x": -2, "step_y": -1, "shades": [0.68, 0.84, 1.0]},
+        "picker": {"min_drops": 4, "min_unique_items": 4, "hover_radius": 14, "keep_radius": 22, "link_radius": 18, "max_radius": 32, "scroll_sound": "hotbar_select"},
         "full_warning": 3.0,
         "bob": {"pixels": 1, "speed": 4},
         "lifetime": 300,
@@ -390,6 +391,19 @@
             "blocked_sound": "ui_failure",
             "shake": {"intensity": 3.5, "duration": 0.22, "decay": true},
             "flash": {"color": [255, 168, 196], "duration": 0.35, "intensity": 0.42, "ease": "ease_out"}
+        },
+        "chat": {
+            "max_length": 140,
+            "max_history": 40,
+            "visible_lines": 6,
+            "open_lines": 10,
+            "message_ttl": 9.0,
+            "fade_time": 1.2,
+            "bubble_duration": 5.5,
+            "bubble_fade": 0.5,
+            "rate_limit": 0.35,
+            "sound": "ui_click",
+            "sound_gain": 0.45
         }
     },
     "controls": {
@@ -403,6 +417,7 @@
         "pause": ["p", "escape"],
         "inventory": ["e"],
         "interact": ["f"],
+        "chat": ["t"],
         "cycle_item": ["q"], "inventory_toss": ["q"],
         "skip_tutorial": ["tab"],
         "cancel": ["escape"],

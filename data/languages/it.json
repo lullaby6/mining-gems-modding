@@ -198,6 +198,7 @@
     "hud.toast_count": "+{count}",
     "hud.seed": "{seed}",
     "hud.inventory_full": "Inventario pieno",
+    "hud.drop_picker_hint": "Rotella: scegli   Invio: prendi",
     "menu.title": "MINING\nGEMS",
     "menu.continue": "Continua",
     "menu.saves": "Partite",
@@ -548,5 +549,10 @@
     "notices.lan_revive_by.hint": "È stato sacrificato 1 PV per riportarlo in piedi.",
     "notices.revive_low_hp.title": "Troppi pochi PV per rianimare",
     "notices.revive_low_hp.text": "Ti serve più di 1 PV per rianimare un compagno.",
-    "notices.revive_low_hp.hint": "Curati prima di provare a rianimarlo."
+    "notices.revive_low_hp.hint": "Curati prima di provare a rianimarlo.",
+    "controls.chat": "Chat (multigiocatore)",
+    "chat.placeholder": "Scrivi un messaggio...",
+    "chat.hint": "Invio: invia   Esc: chiudi",
+    "chat.joined": "{name} è entrato nella partita.",
+    "chat.left": "{name} ha lasciato la partita."
 }

@@ -198,6 +198,7 @@
     "hud.toast_count": "+{count}",
     "hud.seed": "{seed}",
     "hud.inventory_full": "Pełny ekwipunek",
+    "hud.drop_picker_hint": "Rolka: wybierz   Enter: podnieś",
     "menu.title": "MINING\nGEMS",
     "menu.continue": "Kontynuuj",
     "menu.saves": "Zapisy",
@@ -548,5 +549,10 @@
     "notices.lan_revive_by.hint": "Poświęcono 1 PŻ, aby go podnieść.",
     "notices.revive_low_hp.title": "Za mało PŻ do wskrzeszenia",
     "notices.revive_low_hp.text": "Potrzebujesz ponad 1 PŻ, aby wskrzesić sojusznika.",
-    "notices.revive_low_hp.hint": "Najpierw się ulecz, zanim spróbujesz."
+    "notices.revive_low_hp.hint": "Najpierw się ulecz, zanim spróbujesz.",
+    "controls.chat": "Czat (wieloosobowy)",
+    "chat.placeholder": "Wpisz wiadomość...",
+    "chat.hint": "Enter: wyślij   Esc: zamknij",
+    "chat.joined": "{name} dołączył do gry.",
+    "chat.left": "{name} opuścił grę."
 }

@@ -118,6 +118,8 @@ class Player(Living, PlatformerBody):
         self.being_revived = 0.0
         self.revive_source = None
         self._revive_cd = 0.0
+        self.chat_text = None
+        self.chat_time = 0.0
         self.sync_charms(heal=False)
 
     def sync_charms(self, heal=True):
@@ -220,6 +222,9 @@ class Player(Living, PlatformerBody):
             item.call('on_charm_update', self, dt)
 
     def refresh_controls(self):
+        if getattr(self, 'game', None) is not None and self.game.is_overlay_open('chat'):
+            self.controls = None
+            return
         self.controls = {k: C[k] for k in MOVE_KEYS}
 
     def using_mouse(self):
@@ -282,7 +287,8 @@ class Player(Living, PlatformerBody):
                     item.call_first('on_primary', self)
             elif not self.usable(held):
                 self.grab_tool()
-        if not config.ZOOM_ENABLED and inp.wheel_y:
+        picker = getattr(self.scene, 'drop_picker', None)
+        if not config.ZOOM_ENABLED and inp.wheel_y and not (picker is not None and picker.active):
             self.scroll_hotbar(-inp.wheel_y)
         if inp.mouse_pressed(config.USE_BUTTON):
             self.use_held()

@@ -198,6 +198,7 @@
     "hud.toast_count": "+{count}",
     "hud.seed": "{seed}",
     "hud.inventory_full": "Инвентарь полон",
+    "hud.drop_picker_hint": "Колесо: выбор   Enter: взять",
     "menu.title": "MINING\nGEMS",
     "menu.continue": "Продолжить",
     "menu.saves": "Сохранения",
@@ -548,5 +549,10 @@
     "notices.lan_revive_by.hint": "Было пожертвовано 1 ОЗ.",
     "notices.revive_low_hp.title": "Слишком мало ОЗ",
     "notices.revive_low_hp.text": "Нужно больше 1 ОЗ, чтобы оживить союзника.",
-    "notices.revive_low_hp.hint": "Сначала восстановите здоровье."
+    "notices.revive_low_hp.hint": "Сначала восстановите здоровье.",
+    "controls.chat": "Чат (мультиплеер)",
+    "chat.placeholder": "Введите сообщение...",
+    "chat.hint": "Enter: отправить   Esc: закрыть",
+    "chat.joined": "{name} присоединился к игре.",
+    "chat.left": "{name} покинул игру."
 }

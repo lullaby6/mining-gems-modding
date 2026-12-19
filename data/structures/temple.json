@@ -51,6 +51,7 @@
         "player_scale": {"1": 1.0, "2": 1.35, "3": 1.65, "4": 2.0},
         "chest_locked": "temple_chest_locked",
         "chest_opened": "chest_opened",
+        "wave_loot": "temple_wave",
         "reward_loot": "temple_reward",
         "wall_enemies": ["wall_spider"],
         "pools": [
