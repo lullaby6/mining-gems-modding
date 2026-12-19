@@ -1,7 +1,7 @@
 import math, random
 import pygame
 from engine import Sprite
-from src import art, config, content
+from src import art, config, content, pixel_fx
 from src.entities.entity import entity_image
 from src.ui import fonts
 from src.ui.widgets import pixel_bar
@@ -54,63 +54,60 @@ def apply_corpse_visuals(entity, dt, revive_progress=0.0):
                         intensity=base_l['intensity'] * (1.0 + 1.1 * prog))
 
 
+_PLUS = ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1))
+
+
 def draw_revive_fx(game, src_pos, dst_pos, progress):
-    """Draws the animated life-transfer tether beam and circular progress ring over a corpse being revived."""
+    """Life-transfer beam and progress ring over a corpse being revived, drawn in art pixels (pixel_fx)."""
     prog = max(0.0, min(1.0, float(progress)))
     if prog <= 0:
         return
-    screen = game.screen
     t_now = game.time
-    x0, y0 = game.to_display(src_pos[0], src_pos[1], snap=False)
-    x1, y1 = game.to_display(dst_pos[0], dst_pos[1], snap=False)
+    x0, y0 = src_pos
+    x1, y1 = dst_pos
     dx, dy = x1 - x0, y1 - y0
     dist = math.hypot(dx, dy)
-    if dist > 4:
+    if dist > 2:
         nx, ny = -dy / dist, dx / dist
-        steps = max(8, min(28, int(dist // 10)))
+        steps = max(6, min(24, int(dist // 3)))
         amp = REV['beam_wave_amp'] * (0.6 + 0.4 * prog)
-        freq = REV['beam_wave_freq']
-        speed = REV['beam_wave_speed']
+        freq, speed = REV['beam_wave_freq'], REV['beam_wave_speed']
         pts = []
         for i in range(steps + 1):
             u = i / steps
-            env = math.sin(u * math.pi)
-            wave = math.sin(u * math.tau * freq - t_now * speed) * amp * env
-            pts.append((round(x0 + dx * u + nx * wave), round(y0 + dy * u + ny * wave)))
-        pygame.draw.lines(screen, tuple(REV['beam_color']), False, pts, REV['beam_width'])
-        pygame.draw.lines(screen, tuple(REV['beam_core']), False, pts, REV['beam_core_width'])
-        # Traveling life orbs flowing from reviver to corpse
-        for k in range(3):
-            u = (t_now * 1.15 + k / 3.0) % 1.0
-            env = math.sin(u * math.pi)
-            wave = math.sin(u * math.tau * freq - t_now * speed) * amp * env
-            ox, oy = round(x0 + dx * u + nx * wave), round(y0 + dy * u + ny * wave)
-            pygame.draw.circle(screen, tuple(REV['beam_color']), (ox, oy), 4)
-            pygame.draw.circle(screen, tuple(REV['beam_core']), (ox, oy), 2)
-    # Circular progress ring + pulsing heart centered over the corpse
-    cx, cy = round(x1), round(y1 - 8)
-    rad = REV['ring_radius']
-    w = REV['ring_width']
-    pad = rad + w + 6
-    layer = pygame.Surface((pad * 2, pad * 2), pygame.SRCALPHA)
-    pygame.draw.circle(layer, tuple(REV['ring_bg']), (pad, pad), rad + 2)
-    pygame.draw.circle(layer, (*REV['ring_color'], 75), (pad, pad), rad, w)
-    screen.blit(layer, (cx - pad, cy - pad))
-    rect = pygame.Rect(cx - rad, cy - rad, rad * 2, rad * 2)
-    # Clockwise arc from 12 o'clock (pygame angles go CCW from +X: pi/2 is 12 o'clock)
-    end_a = math.pi / 2
-    start_a = end_a - math.tau * prog
-    if prog >= 0.995:
-        pygame.draw.circle(screen, tuple(REV['ring_color']), (cx, cy), rad, w)
-    else:
-        pygame.draw.arc(screen, tuple(REV['ring_color']), rect, start_a, end_a, w)
-        tip_x = round(cx + math.cos(start_a) * (rad - w / 2))
-        tip_y = round(cy - math.sin(start_a) * (rad - w / 2))
-        pygame.draw.circle(screen, tuple(REV['ring_glow']), (tip_x, tip_y), max(2, w // 2 + 1))
-    pulse = 1.0 + 0.14 * math.sin(t_now * 10.0)
-    heart_size = max(10, round(14 * pulse))
-    heart = _revive_icon('heart', heart_size, REV['ring_glow'] if prog > 0.85 else REV['ring_color'])
-    screen.blit(heart, (round(cx - heart.get_width() / 2), round(cy - heart.get_height() / 2)))
+            wave = math.sin(u * math.tau * freq - t_now * speed) * amp * math.sin(u * math.pi)
+            pts.append((x0 + dx * u + nx * wave, y0 + dy * u + ny * wave))
+        g = REV['beam_glow'] + 2
+        left, top = math.floor(min(p[0] for p in pts)) - g, math.floor(min(p[1] for p in pts)) - g
+        right, bottom = math.ceil(max(p[0] for p in pts)) + g, math.ceil(max(p[1] for p in pts)) + g
+        surf = pixel_fx.canvas(right - left + 1, bottom - top + 1)
+        path = pixel_fx.polyline([(round(px - left), round(py - top)) for px, py in pts])
+        outer, core = tuple(REV['beam_color']), tuple(REV['beam_core'])
+        glow = _PLUS if REV['beam_glow'] else ((0, 0),)
+        for x, y in path:
+            for ax, ay in glow:
+                surf.set_at((x + ax, y + ay), outer)
+        # dashes of the light colour flow along the beam, from the reviver to the corpse
+        dash, shift = max(1, REV['beam_dash']), int(t_now * REV['beam_dash_speed'])
+        for i, (x, y) in enumerate(path):
+            if ((i - shift) // dash) % 2 == 0:
+                surf.set_at((x, y), core)
+        n = REV['beam_orbs']
+        for k in range(n):
+            x, y = path[int(((t_now * 1.15 + k / n) % 1.0) * (len(path) - 1))]
+            for ax, ay in ((1, 1), (-1, 1), (1, -1), (-1, -1), (2, 0), (-2, 0), (0, 2), (0, -2)):
+                surf.set_at((x + ax, y + ay), outer)
+            for ax, ay in _PLUS:
+                surf.set_at((x + ax, y + ay), core)
+        pixel_fx.blit(game, surf, left, top)
+    # progress ring (clockwise from 12 o'clock) with a blinking heart, over the corpse
+    cx, cy = x1, y1 - REV['ring_above']
+    ring = pixel_fx.ring(REV['ring_radius'], REV['ring_width'], REV['ring_color'], prog, track=REV['ring_track'],
+                         fill=REV['ring_bg'], tip=REV['ring_glow'], outline=REV['ring_outline'])
+    pixel_fx.blit_centered(game, ring, cx, cy)
+    lit = prog > 0.85 or math.sin(t_now * REV['heart_blink']) > 0.55
+    heart = pixel_fx.pattern(REV['heart'], REV['ring_glow'] if lit else REV['ring_color'], REV['heart_outline'])
+    pixel_fx.blit_centered(game, heart, cx, cy + (0 if lit else 1))
 
 
 class RemotePlayer(Sprite):

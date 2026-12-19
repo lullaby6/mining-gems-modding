@@ -88,6 +88,10 @@
             "color": [242, 74, 96],
             "core_color": [255, 224, 150],
             "pulse_speed": 10.0,
+            "beam_fade": 3,
+            "beam_scroll": 12.0,
+            "sparks": 4,
+            "spark_speed": 4.5,
             "particle_interval": 0.14
         }
     }

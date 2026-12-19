@@ -6,7 +6,7 @@ Mods live in the `mods/` folder next to the game executable (or in the project r
 
 Reference repository: https://github.com/lullaby6/mining-gems-modding — browse all vanilla `data/` configs, `src/` scripts, example mods, language files, and asset/sound paths to see how base game features work.
 
-> Note: LAN multiplayer does not support mods yet. Hosting or joining a LAN game always runs with mods disabled.
+> Note: in LAN multiplayer everyone plays with the host world's gameplay mods. A player who lacks a mod (or has a different version) is asked to download it when joining; downloads go to `lan_mods/` and can be installed or deleted from the Mods browser. Language packs are not synced. Mods may contain Python scripts, so players only download them from hosts they trust.
 
 ## Folder or `.zip` layout
 
@@ -63,7 +63,7 @@ Players can drop a `.zip` file straight into `mods/` without extracting it — J
     "name": "Bloody Dagger",
     "author": "YourName",
     "version": "1.0.0",
-    "game_version": "0.0.10",
+    "game_version": "0.0.12",
     "description": "Adds a crimson dagger that can make enemies bleed."
 }
 ```
