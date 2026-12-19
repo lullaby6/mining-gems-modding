@@ -2,13 +2,21 @@
     "id": "charm_gathering",
     "name": "items.charm_gathering",
     "description": "items.charm_gathering.description",
-    "tags": ["charm", "rare", "utility"],
+    "tags": [
+        "charm",
+        "rare",
+        "utility"
+    ],
     "category": "charm",
     "rarity": "rare",
     "image": "item/charms/gathering.png",
     "stack": 1,
     "held_scale": 1.15,
-    "particle_color": [172, 128, 92],
+    "particle_color": [
+        172,
+        128,
+        92
+    ],
     "charm": {
         "gathering": {
             "range": 8,
@@ -17,6 +25,19 @@
             "through_walls": true
         }
     },
-    "sounds": {"pickup": "pickup_gem"},
-    "script": "charm"
+    "sounds": {
+        "pickup": "pickup_gem"
+    },
+    "script": "charm",
+    "desc_vars": {
+        "range": "charm.gathering.range"
+    },
+    "tooltip_stats": [
+        [
+            "held.charm_magnet",
+            {
+                "range": "charm.gathering.range"
+            }
+        ]
+    ]
 }

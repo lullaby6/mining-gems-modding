@@ -1,0 +1,9 @@
+{
+    "items": {
+        "charm_greed": "Amuleto de codicia",
+        "charm_greed.description": "Los enemigos derrotados tienen un {percent}% de probabilidad de soltar una moneda extra."
+    },
+    "held": {
+        "charm_greed": "Prob. de moneda: {percent}%"
+    }
+}

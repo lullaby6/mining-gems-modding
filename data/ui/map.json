@@ -34,6 +34,7 @@
         "liquid_alpha": 0.75
     },
     "player_marker": {"icon": "marker", "size": 18, "color": [255, 214, 60], "outline": [50, 26, 0], "blink": 1.5},
+    "corpse_marker": {"icon": "skull", "size": 16, "color": [255, 106, 116], "outline": [42, 12, 16], "blink": 2.2},
     "seller_marker": {"icon": "store", "size": 14, "color": [140, 225, 150], "outline": [16, 50, 24]},
     "info": {"font_size": 12, "color": [255, 238, 212], "shadow_color": [20, 12, 6], "offset": [16, 14]},
     "open_sound": "inventory_open",

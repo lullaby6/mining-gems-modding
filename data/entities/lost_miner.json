@@ -79,6 +79,7 @@
         "talk_range": 3.5,
         "follow_distance": 3.0,
         "attack_range": 8.0,
+        "self_defend_range": 4.5,
         "melee_range": 1.7,
         "melee_damage": 2,
         "melee_cooldown": 0.65,

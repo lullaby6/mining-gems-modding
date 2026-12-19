@@ -1,5 +1,5 @@
 import math, random
-from src import config
+from src import config, hooks
 from src.entities.miner import Miner
 from src.inventory import limit
 
@@ -72,6 +72,8 @@ class Seller(Miner):
         self.trade = definition.trade
         self.stock, self.intro, self.arrived = stock, intro, arrived
         self.offers = offers if offers is not None else roll_stock(self.trade['stock'][stock], random.Random(seed))
+        if offers is None:
+            self.offers = hooks.modify('shop_stock', self.offers, self)
         for offer in self.offers:
             if 'left' not in offer:  # saves from before the stock limits
                 offer['left'] = stock_left(offer, random.Random(seed))

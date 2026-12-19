@@ -2,16 +2,37 @@
     "id": "charm_fragile_heart",
     "name": "items.charm_fragile_heart",
     "description": "items.charm_fragile_heart.description",
-    "tags": ["charm", "epic", "health"],
+    "tags": [
+        "charm",
+        "epic",
+        "health"
+    ],
     "category": "charm",
     "rarity": "epic",
     "image": "item/charms/fragile_heart.png",
     "stack": 1,
     "held_scale": 1.15,
-    "particle_color": [210, 56, 68],
+    "particle_color": [
+        210,
+        56,
+        68
+    ],
     "charm": {
         "max_health": 2
     },
-    "sounds": {"pickup": "pickup_gem"},
-    "script": "charm"
+    "sounds": {
+        "pickup": "pickup_gem"
+    },
+    "script": "charm",
+    "desc_vars": {
+        "amount": "charm.max_health"
+    },
+    "tooltip_stats": [
+        [
+            "held.max_health",
+            {
+                "amount": "charm.max_health"
+            }
+        ]
+    ]
 }

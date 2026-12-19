@@ -2,17 +2,57 @@
     "id": "charm_longnail",
     "name": "items.charm_longnail",
     "description": "items.charm_longnail.description",
-    "tags": ["charm", "rare", "combat"],
+    "tags": [
+        "charm",
+        "rare",
+        "combat"
+    ],
     "category": "charm",
     "rarity": "rare",
     "image": "item/charms/longnail.png",
     "stack": 1,
     "held_scale": 1.15,
-    "particle_color": [182, 198, 214],
+    "particle_color": [
+        182,
+        198,
+        214
+    ],
     "charm": {
         "attack_reach": 1.35,
         "mining_reach": 1.25
     },
-    "sounds": {"pickup": "pickup_gem"},
-    "script": "charm"
+    "sounds": {
+        "pickup": "pickup_gem"
+    },
+    "script": "charm",
+    "desc_vars": {
+        "attack_percent": [
+            "pct",
+            "charm.attack_reach"
+        ],
+        "mining_percent": [
+            "pct",
+            "charm.mining_reach"
+        ]
+    },
+    "tooltip_stats": [
+        [
+            "held.charm_reach",
+            {
+                "percent": [
+                    "pct",
+                    "charm.attack_reach"
+                ]
+            }
+        ],
+        [
+            "held.charm_mining_reach",
+            {
+                "percent": [
+                    "pct",
+                    "charm.mining_reach"
+                ]
+            }
+        ]
+    ]
 }

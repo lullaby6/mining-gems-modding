@@ -1,16 +1,18 @@
 # Modding Mining Gems
 
-Mods live in the `mods/` folder next to the game executable (or in the project root when running from source). Each mod is its own folder with a `mod.json` file at the top.
+Mods live in the `mods/` folder next to the game executable (or in the project root when running from source). Each mod can be either:
+- a **folder** containing a `mod.json` file (e.g. `mods/bloody_dagger/mod.json`), or
+- a **`.zip` archive** containing `mod.json` (e.g. `mods/bloody_dagger.zip`).
 
 Reference repository: https://github.com/lullaby6/mining-gems-modding — browse all vanilla `data/` configs, `src/` scripts, example mods, language files, and asset/sound paths to see how base game features work.
 
 > Note: LAN multiplayer does not support mods yet. Hosting or joining a LAN game always runs with mods disabled.
 
-## Folder layout
+## Folder or `.zip` layout
 
 ```text
 mods/
-  my_mod/
+  my_mod/                     # unzipped folder
     mod.json
     data/
       items/
@@ -28,6 +30,7 @@ mods/
         entities/
           seller.json
     src/
+      mod.py
       items/
       blocks/
       entities/
@@ -35,9 +38,23 @@ mods/
     assets/
       images/
       sounds/
+  bloody_dagger.zip           # or packaged directly as a .zip
+    mod.json
+    data/...
+    src/...
+    assets/...
 ```
 
 Only `mod.json` is required. Create the rest of the folders as you need them.
+
+### Packaging as a `.zip`
+
+Players can drop a `.zip` file straight into `mods/` without extracting it — JSON definitions, patches, languages, Python scripts, PNG images, and sounds/music are all read directly from the archive:
+
+- **Direct root**: `bloody_dagger.zip` containing `mod.json`, `data/`, `src/`, `assets/` at the top level.
+- **Single wrapper folder**: `bloody_dagger.zip` containing `bloody_dagger/mod.json`, `bloody_dagger/data/`, etc. (what Windows/macOS produce when you right-click a mod folder and compress it).
+- **Mod ID & save compatibility**: a `.zip` mod's ID is its filename without `.zip` (so `mods/bloody_dagger.zip` has ID `bloody_dagger`, matching `mods/bloody_dagger/`). Switching between a folder and a `.zip` with the same name keeps existing saves compatible.
+- **Priority**: if both a folder (`mods/bloody_dagger/`) and a `.zip` (`mods/bloody_dagger.zip`) exist at the same time, the unzipped folder takes precedence.
 
 ## mod.json
 
@@ -158,13 +175,14 @@ Script paths are relative to `src/<kind>/`. The loader checks your mod's `src/` 
 
 If you want to see how any vanilla item, block, liquid, structure, or enemy works, check the base scripts under `src/items/`, `src/blocks/`, `src/liquids/`, `src/entities/`, and `src/world/` in the [modding reference repo](https://github.com/lullaby6/mining-gems-modding).
 
-### Useful hooks
+### Definition hooks (attached via `"script"` in JSON)
 
 - **Items**:
   - `on_image(item, surface)` -> return a modified `pygame.Surface` (e.g. using `art.tint_surface(surface, (220, 34, 34), 0.8)`).
   - `on_hit(item, attacker, target, damage, crit)` -> runs when a melee hit lands.
   - `on_use(item, player)` / `on_primary(item, player)` / `on_select(item, player, slot)` / `trajectory_spec(item, player)`.
-  - `on_charm_update(item, player, dt)` / `on_charm_damaged(item, player, amount)` / `charm_overlay(item, player)` -> charm hooks.
+  - `on_charm_update(item, player, dt)` / `on_charm_damaged(item, player, amount)` / `charm_overlay(item, player)`.
+  - `desc_values(item)` / `tooltip_stats(item)` -> dynamic tooltip placeholders or extra stat lines (or use declarative `"desc_vars"` and `"tooltip_stats"` directly in item JSON).
 - **Entities & projectiles**:
   - `on_image(entity_def, surface)` -> modify the entity sprite in code.
   - `on_hit(entity_def, projectile, target, damage, crit)` -> runs when an `Arrow` projectile hits a target.
@@ -172,6 +190,52 @@ If you want to see how any vanilla item, block, liquid, structure, or enemy work
   - `on_tick`, `on_mined`, `on_placed`, `on_overlap`, `on_ceiling_hit`, `on_land_hit`, `on_land_damage`, `mine_rate`.
 - **Liquids**:
   - `on_entity_touch(liquid, entity, dt)`, `on_item_touch(liquid, drop)`, `on_wet_block(liquid, world, tx, ty, block)`, `on_contact(liquid, liquids, tx, ty, ox, oy, other)`.
+
+### Global event hooks (`src/mod.py` + `src.hooks`)
+
+If your mod needs to react to anything in the game — kills, damage, stats, loot rolls, shop trades, world generation, bosses, or custom UI tooltips — add `mods/<your_mod>/src/mod.py` with `on_load(mod)` (and optional `on_unload(mod)`) and subscribe to generic hooks via `src.hooks`:
+
+```python
+from src import hooks
+
+def _on_kill(victim, scene):
+    if 'enemy' in victim.tags and scene.player.has_charm('charm_greed'):
+        scene.add_drop('coin', victim.center_x, victim.center_y)
+
+def _on_before_damage(ctx, victim):
+    # ctx = {'amount', 'source_x', 'knockback', 'crit', 'cancel'}
+    return ctx
+
+def on_load(mod):
+    hooks.on('entity_killed', _on_kill)
+    hooks.on('before_damage', _on_before_damage, priority=10)
+```
+
+All registered listeners are cleared automatically when switching worlds or returning to the menu.
+
+Available global hooks:
+- **World & scene**: `world_generated(world, seed)`, `game_start(scene)`, `game_update(scene, dt)`, `entity_spawned(scene, entity)`
+- **Blocks**: `block_mined(scene, block, tx, ty, player)`, `block_placed(scene, block, tx, ty, player)`
+- **Combat & entities**: `before_damage(ctx, victim)` *(modify)*, `after_damage(victim, amount, source_x, crit)`, `entity_killed(victim, scene)`, `melee_hit(attacker, item, target, amount, crit)`, `projectile_hit(proj, target, amount, crit)`
+- **Player**: `player_update(player, dt)`, `player_jump(player)`, `player_land(player, height)`, `player_hurt(player, amount)`, `player_death(player)`, `player_revived(player, reviver)`, `player_pickup(player, item_id, count)`, `player_stat(value, player, stat)` *(modify: `'damage'`, `'mining_speed'`, `'crit_chance'`, `'invulnerability'`, `'knockback_stun'`)*
+- **Loot & economy**: `loot_rolled(items, table, depth)` *(modify)*, `shop_stock(offers, seller)` *(modify)*, `shop_buy(player, seller, offer)`, `shop_sell(player, seller, item_id, count, earned)`
+- **Bosses & temples**: `boss_start(scene, boss, biome)`, `boss_defeated(scene, boss, biome)`, `temple_start(scene, raid)`, `temple_cleared(scene, raid)`
+- **Tooltips**: `item_desc_values(vals, item)` *(modify)*, `item_tooltip(lines, item)` *(modify)*
+
+### Declarative tooltips in item JSON
+
+Items and charms do not need Python just to show numbers in their description or stat lines. Add `"desc_vars"` and `"tooltip_stats"` directly to the item JSON:
+
+```json
+"desc_vars": {
+    "percent": ["chance_pct", "charm.greed.chance"]
+},
+"tooltip_stats": [
+    ["held.charm_greed", {"percent": ["chance_pct", "charm.greed.chance"]}]
+]
+```
+
+Supported value specs: a dot-path string (e.g. `"charm.max_health"`), `["pct", path]` (`round((v - 1) * 100)`), `["chance_pct", path]` (`v * 100`), or `["keys", action1, ...]`.
 
 ### Status effects on creatures
 
@@ -200,4 +264,5 @@ def on_hit(item, attacker, target, damage, crit):
 ## Example mods
 
 - `mods/bloody_dagger/`: adds the Bloody Dagger by reusing `item/dagger.png` with a red tint in Python, adds a chance to inflict bleeding (extra blood particles, slow, and damage over time) on melee and thrown hits, and patches the cave seller so you can buy it in a run.
+- `mods/greed_charm/`: adds a custom-sprited charm (`assets/images/item/charms/greed.png`) using `src/mod.py` + the generic `entity_killed` hook (`hooks.on('entity_killed', ...)`) and declarative `desc_vars` / `tooltip_stats` in JSON so defeated enemies have a small chance to drop an extra coin.
 - `mods/polish_lang/`: a pure language-pack mod that adds full Polish (`Polski`) translations to **Options -> Language**.

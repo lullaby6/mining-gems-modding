@@ -1,6 +1,6 @@
 import math, random
 import pygame
-from src import audio, config, fx
+from src import audio, config, fx, hooks
 
 
 def in_cone(x, y, angle, reach, half, rect):
@@ -37,6 +37,7 @@ def swing(attacker, item, angle, targets, crit_chance=0.0, crit=None, damage=Non
             if is_crit and crit:
                 attacker.scene.particles.play(crit['particles'], o.center_x, o.center_y)
             item.call('on_hit', attacker, o, amount, is_crit)
+            hooks.emit('melee_hit', attacker, item, o, amount, is_crit)
     audio.play_for(item, 'swing', x, y)
     if hits:
         audio.play_for(item, 'hit', hits[0].center_x, hits[0].center_y)

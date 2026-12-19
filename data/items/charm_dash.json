@@ -2,13 +2,21 @@
     "id": "charm_dash",
     "name": "items.charm_dash",
     "description": "items.charm_dash.description",
-    "tags": ["charm", "epic", "mobility"],
+    "tags": [
+        "charm",
+        "epic",
+        "mobility"
+    ],
     "category": "charm",
     "rarity": "epic",
     "image": "item/charms/dash.png",
     "stack": 1,
     "held_scale": 1.15,
-    "particle_color": [92, 194, 240],
+    "particle_color": [
+        92,
+        194,
+        240
+    ],
     "charm": {
         "dash": {
             "speed": 390,
@@ -19,10 +27,38 @@
             "end_factor": 0.45,
             "particles": "charm_dash",
             "trail_interval": 0.025,
-            "squash": [1.35, 0.75],
+            "squash": [
+                1.35,
+                0.75
+            ],
             "sound": "swing"
         }
     },
-    "sounds": {"pickup": "pickup_gem"},
-    "script": ["charm", "charms/dash"]
+    "sounds": {
+        "pickup": "pickup_gem"
+    },
+    "script": [
+        "charm",
+        "charms/dash"
+    ],
+    "desc_vars": {
+        "dash_key": [
+            "keys",
+            "dash"
+        ],
+        "keys": [
+            "keys",
+            "left",
+            "right"
+        ],
+        "cooldown": "charm.dash.cooldown"
+    },
+    "tooltip_stats": [
+        [
+            "held.charm_dash",
+            {
+                "time": "charm.dash.cooldown"
+            }
+        ]
+    ]
 }

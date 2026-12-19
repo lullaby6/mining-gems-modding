@@ -1,6 +1,6 @@
 import math, random
 from engine import move_towards
-from src import art, audio, config, content, fx, loot
+from src import art, audio, config, content, fx, hooks, loot
 from src.world.liquids import apply_physics, dominant
 
 HIT_FLASH = config.COMBAT['hit_flash']
@@ -104,6 +104,12 @@ class Living:
     def damage(self, amount, source_x=None, knockback=None, ignore_invulnerability=False, crit=False):
         if self.dead or self.destroyed or (self.invulnerable > 0 and not ignore_invulnerability):
             return False
+        if hooks.has('before_damage'):
+            ctx = hooks.modify('before_damage', {'amount': amount, 'source_x': source_x,
+                                                 'knockback': knockback, 'crit': crit, 'cancel': False}, self)
+            if ctx.get('cancel') or ctx['amount'] <= 0:
+                return False
+            amount, source_x, knockback, crit = ctx['amount'], ctx['source_x'], ctx['knockback'], ctx['crit']
         d = self.definition
         amount = min(amount, self.health)
         self.health -= amount
@@ -125,6 +131,7 @@ class Living:
         self.bleed()
         self.sound('death' if self.dead else 'hurt')
         self.on_damaged(amount)
+        hooks.emit('after_damage', self, amount, source_x, crit)
         if self.dead:
             self.die()
         return True
@@ -337,6 +344,7 @@ class Living:
         scene = getattr(self, 'scene', None)
         if scene is None or not hasattr(scene, 'add_drop') or getattr(scene, 'is_net_client', lambda: False)():
             return
+        hooks.emit('entity_killed', self, scene)
         d = self.definition
         table_id = d.get('loot')
         if table_id and table_id in content.loot:

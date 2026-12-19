@@ -148,6 +148,8 @@
             "lan_leave": {"icon": "users", "color": [255, 170, 110], "sound": "ui_back"},
             "lan_boss_tp": {"icon": "skull", "color": [255, 130, 100], "sound": "ui_warning"},
             "lan_revive": {"icon": "heart", "color": [146, 232, 162], "sound": "chest_open"},
+            "lan_revive_by": {"icon": "heart", "color": [146, 232, 162], "sound": "heart_up"},
+            "revive_low_hp": {"icon": "heart", "color": [255, 130, 110], "sound": "ui_failure"},
             "temple_cleared": {"icon": "gem", "color": [255, 214, 72], "sound": "chest_open"},
             "lan_temple_tp": {"icon": "warning", "color": [255, 130, 100], "sound": "ui_warning"},
             "miner_died": {"icon": "skull", "color": [255, 120, 110], "sound": "player_death"},

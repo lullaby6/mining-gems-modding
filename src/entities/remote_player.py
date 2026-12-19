@@ -7,7 +7,110 @@ from src.ui import fonts
 from src.ui.widgets import pixel_bar
 
 NET = config.NET
+REV = NET['revive']
 BAR = config.load_data('ui/hud.json')['player_bar']
+_revive_icons = {}
+
+
+def _revive_icon(name, size, color):
+    key = (name, size, tuple(color))
+    if key not in _revive_icons:
+        _revive_icons[key] = fonts.icon(name, size, tuple(color))
+    return _revive_icons[key]
+
+
+def apply_corpse_visuals(entity, dt, revive_progress=0.0):
+    """Drives the tip-over death animation and persistent downed-corpse pose/glow/lift in LAN co-op."""
+    anim = entity.definition.death_animation
+    entity.death_time += dt
+    k = min(1.0, entity.death_time / anim['duration'])
+    prog = max(0.0, min(1.0, float(revive_progress)))
+    entity.image_scale_x = entity.image_scale_y = 1.0
+    base_oy = entity.definition.image_offset[1]
+    if k < 1.0:
+        entity.image_rotation = -entity.facing * anim['tip'] * k
+        flash = anim['flash']
+        entity.tint = (flash[0], flash[1], flash[2], round(flash[3] * (1 - k)))
+        entity.image_offset_y = base_oy
+        return
+    entity.visible = True
+    t_now = getattr(entity.game, 'time', 0.0)
+    # Straighten and gently levitate the corpse as a teammate channels life into it
+    entity.image_rotation = -entity.facing * anim['tip'] * (1.0 - prog * 0.85)
+    bob = math.sin(t_now * 10.0) * 1.2 * prog if prog > 0 else 0.0
+    entity.image_offset_y = base_oy - REV['corpse_lift'] * prog + bob
+    c0, c1 = REV['corpse_tint'], REV['corpse_revive_tint']
+    if prog > 0:
+        pulse = 0.72 + 0.28 * math.sin(t_now * 12.0)
+        entity.tint = (round(c0[0] + (c1[0] - c0[0]) * prog),
+                       round(c0[1] + (c1[1] - c0[1]) * prog),
+                       round(c0[2] + (c1[2] - c0[2]) * prog),
+                       min(255, round((c0[3] + (c1[3] - c0[3]) * prog) * pulse)))
+    else:
+        entity.tint = tuple(c0)
+    base_l = REV['corpse_light']
+    entity.light = dict(base_l,
+                        radius=base_l['radius'] * (1.0 + 0.65 * prog),
+                        intensity=base_l['intensity'] * (1.0 + 1.1 * prog))
+
+
+def draw_revive_fx(game, src_pos, dst_pos, progress):
+    """Draws the animated life-transfer tether beam and circular progress ring over a corpse being revived."""
+    prog = max(0.0, min(1.0, float(progress)))
+    if prog <= 0:
+        return
+    screen = game.screen
+    t_now = game.time
+    x0, y0 = game.to_display(src_pos[0], src_pos[1], snap=False)
+    x1, y1 = game.to_display(dst_pos[0], dst_pos[1], snap=False)
+    dx, dy = x1 - x0, y1 - y0
+    dist = math.hypot(dx, dy)
+    if dist > 4:
+        nx, ny = -dy / dist, dx / dist
+        steps = max(8, min(28, int(dist // 10)))
+        amp = REV['beam_wave_amp'] * (0.6 + 0.4 * prog)
+        freq = REV['beam_wave_freq']
+        speed = REV['beam_wave_speed']
+        pts = []
+        for i in range(steps + 1):
+            u = i / steps
+            env = math.sin(u * math.pi)
+            wave = math.sin(u * math.tau * freq - t_now * speed) * amp * env
+            pts.append((round(x0 + dx * u + nx * wave), round(y0 + dy * u + ny * wave)))
+        pygame.draw.lines(screen, tuple(REV['beam_color']), False, pts, REV['beam_width'])
+        pygame.draw.lines(screen, tuple(REV['beam_core']), False, pts, REV['beam_core_width'])
+        # Traveling life orbs flowing from reviver to corpse
+        for k in range(3):
+            u = (t_now * 1.15 + k / 3.0) % 1.0
+            env = math.sin(u * math.pi)
+            wave = math.sin(u * math.tau * freq - t_now * speed) * amp * env
+            ox, oy = round(x0 + dx * u + nx * wave), round(y0 + dy * u + ny * wave)
+            pygame.draw.circle(screen, tuple(REV['beam_color']), (ox, oy), 4)
+            pygame.draw.circle(screen, tuple(REV['beam_core']), (ox, oy), 2)
+    # Circular progress ring + pulsing heart centered over the corpse
+    cx, cy = round(x1), round(y1 - 8)
+    rad = REV['ring_radius']
+    w = REV['ring_width']
+    pad = rad + w + 6
+    layer = pygame.Surface((pad * 2, pad * 2), pygame.SRCALPHA)
+    pygame.draw.circle(layer, tuple(REV['ring_bg']), (pad, pad), rad + 2)
+    pygame.draw.circle(layer, (*REV['ring_color'], 75), (pad, pad), rad, w)
+    screen.blit(layer, (cx - pad, cy - pad))
+    rect = pygame.Rect(cx - rad, cy - rad, rad * 2, rad * 2)
+    # Clockwise arc from 12 o'clock (pygame angles go CCW from +X: pi/2 is 12 o'clock)
+    end_a = math.pi / 2
+    start_a = end_a - math.tau * prog
+    if prog >= 0.995:
+        pygame.draw.circle(screen, tuple(REV['ring_color']), (cx, cy), rad, w)
+    else:
+        pygame.draw.arc(screen, tuple(REV['ring_color']), rect, start_a, end_a, w)
+        tip_x = round(cx + math.cos(start_a) * (rad - w / 2))
+        tip_y = round(cy - math.sin(start_a) * (rad - w / 2))
+        pygame.draw.circle(screen, tuple(REV['ring_glow']), (tip_x, tip_y), max(2, w // 2 + 1))
+    pulse = 1.0 + 0.14 * math.sin(t_now * 10.0)
+    heart_size = max(10, round(14 * pulse))
+    heart = _revive_icon('heart', heart_size, REV['ring_glow'] if prog > 0.85 else REV['ring_color'])
+    screen.blit(heart, (round(cx - heart.get_width() / 2), round(cy - heart.get_height() / 2)))
 
 
 class RemotePlayer(Sprite):
@@ -35,6 +138,10 @@ class RemotePlayer(Sprite):
         self.base_health = d.health
         self.dead = False
         self.death_time = None
+        self._revive_grace = 0.0
+        self.reviving_info = None
+        self.revive_progress = 0.0
+        self.revive_source = None
         self.held_id = None
         self.aim_angle = 0.0
         self.swing = 0.0
@@ -52,6 +159,7 @@ class RemotePlayer(Sprite):
         self.depth = 0
         self.ping_ms = 0
         self._tag_surf = None
+        self._corpse_tag_surf = None
         self._build_tag()
 
     @property
@@ -85,6 +193,30 @@ class RemotePlayer(Sprite):
         surf.blit(sh, (1, 2))
         surf.blit(txt, (0, 0))
         self._tag_surf = surf
+        # Downed corpse tag: skull icon + crimson player name
+        c_col = tuple(REV['corpse_tag_color'])
+        sk = _revive_icon('skull', BAR['tag']['font_size'], c_col)
+        ctxt = font.render(self.player_name, True, c_col)
+        csh = font.render(self.player_name, True, tuple(BAR['tag']['shadow']))
+        gap = 4
+        cw = sk.get_width() + gap + ctxt.get_width() + 2
+        ch = max(sk.get_height(), ctxt.get_height() + 2)
+        csurf = pygame.Surface((cw, ch), pygame.SRCALPHA)
+        csurf.blit(sk, (0, (ch - sk.get_height()) // 2))
+        csurf.blit(csh, (sk.get_width() + gap + 1, (ch - ctxt.get_height()) // 2 + 1))
+        csurf.blit(ctxt, (sk.get_width() + gap, (ch - ctxt.get_height()) // 2))
+        self._corpse_tag_surf = csurf
+
+    def can_revive_from(self, player):
+        if not self.dead or self.destroyed or player is None or player.dead:
+            return False
+        dist = math.hypot(player.center_x - self.center_x, player.center_y - self.center_y)
+        if dist > REV['range'] * config.TILE:
+            return False
+        if self.world is not None and self.world.raycast(player.center_x, player.center_y,
+                                                         self.center_x, self.center_y) is not None:
+            return False
+        return True
 
     @property
     def hearts(self):
@@ -105,7 +237,12 @@ class RemotePlayer(Sprite):
         self.health = int(st.get('hp', self.health))
         self.max_health = max(1, int(st.get('mhp', self.max_health)))
         was_dead = self.dead
-        self.dead = bool(st.get('dead', False))
+        incoming_dead = bool(st.get('dead', False))
+        if incoming_dead and self._revive_grace > 0:
+            incoming_dead = False
+        elif not incoming_dead:
+            self._revive_grace = 0.0
+        self.dead = incoming_dead
         if self.dead and not was_dead:
             self.death_time = 0.0
             self.visible = True
@@ -113,8 +250,11 @@ class RemotePlayer(Sprite):
             self.hang_info = None
             self.mining_tile = None
             self.mine_progress = 0.0
+            self.reviving_info = None
         elif not self.dead and was_dead:
             self.death_time = None
+            self.revive_progress = 0.0
+            self.revive_source = None
             self.image_rotation = 0.0
             self.tint = None
             self.visible = True
@@ -122,6 +262,7 @@ class RemotePlayer(Sprite):
         elif not self.dead:
             self.visible = True
             self.light = self.base_light
+        self.reviving_info = st.get('rev') if not self.dead else None
         self.held_id = st.get('held')
         self.aim_angle = float(st.get('aim', 0.0))
         self.swing = float(st.get('sw', 0.0))
@@ -159,21 +300,26 @@ class RemotePlayer(Sprite):
 
     def update(self):
         dt = self.dt
+        if self._revive_grace > 0:
+            self._revive_grace = max(0.0, self._revive_grace - dt)
         k = min(1.0, dt / max(0.001, NET['interp_delay']))
         self.x += (self.tx - self.x) * k
         self.y += (self.ty - self.y) * k
         if self.dead and self.death_time is not None:
-            anim = self.definition.death_animation
-            self.death_time += dt
-            p = min(1.0, self.death_time / anim['duration'])
-            self.image_rotation = -self.facing * anim['tip'] * p
-            flash = anim['flash']
-            self.tint = (flash[0], flash[1], flash[2], round(flash[3] * (1 - p))) if p < 1 else None
-            if self.death_time >= anim['duration'] + 0.4:
-                self.visible = False
+            net = getattr(self.scene, 'net', None)
+            wiped = net is not None and net.team_wiped
+            if wiped:
+                anim = self.definition.death_animation
+                self.death_time += dt
+                p = min(1.0, self.death_time / anim['duration'])
+                self.image_rotation = -self.facing * anim['tip'] * p
+                flash = anim['flash']
+                self.tint = (flash[0], flash[1], flash[2], round(flash[3] * (1 - p))) if p < 1 else None
                 self.light = None
-            self.image_scale_x = self.image_scale_y = 1.0
-            self.image_offset_y = self.definition.image_offset[1]
+                self.image_scale_x = self.image_scale_y = 1.0
+                self.image_offset_y = self.definition.image_offset[1]
+            else:
+                apply_corpse_visuals(self, dt, self.revive_progress)
         else:
             tremble = 0
             if self.hang_info and self.hang_info.get('t', 0):
@@ -195,9 +341,20 @@ class RemotePlayer(Sprite):
         self.image_offset_y = d.image_offset[1] - bob + self.image_height * (1 - sy) / 2
 
     def draw_hires(self):
-        if self.dead or not self.visible:
+        if not self.visible:
             return
         game, scene = self.game, self.scene
+        if self.dead:
+            net = getattr(scene, 'net', None)
+            if net is not None and net.team_wiped:
+                return
+            sx, sy = game.to_display(self.center_x, self.y - BAR['tag']['above'], snap=True)
+            bob = round(math.sin(game.time * 3.0) * 2)
+            tag = self._corpse_tag_surf
+            game.screen.blit(tag, (round(sx - tag.get_width() / 2), round(sy - tag.get_height()) + bob))
+            if self.revive_progress > 0 and self.revive_source is not None:
+                draw_revive_fx(game, self.revive_source, (self.center_x, self.center_y), self.revive_progress)
+            return
         if self.grapple_info:
             self._draw_grapple(game, scene)
         if self.held_id and self.held_id in content.items:

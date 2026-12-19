@@ -1,0 +1,54 @@
+{
+    "id": "charm_greed",
+    "name": "items.charm_greed",
+    "description": "items.charm_greed.description",
+    "tags": [
+        "charm",
+        "rare",
+        "utility"
+    ],
+    "category": "charm",
+    "rarity": "rare",
+    "image": "item/charms/greed.png",
+    "stack": 1,
+    "held_scale": 1.15,
+    "particle_color": [
+        255,
+        208,
+        64
+    ],
+    "charm": {
+        "greed": {
+            "chance": 0.01,
+            "item": "coin",
+            "count": 1,
+            "particles": "ore_sparkle",
+            "color": [
+                255,
+                214,
+                72
+            ]
+        }
+    },
+    "desc_vars": {
+        "percent": [
+            "chance_pct",
+            "charm.greed.chance"
+        ]
+    },
+    "tooltip_stats": [
+        [
+            "held.charm_greed",
+            {
+                "percent": [
+                    "chance_pct",
+                    "charm.greed.chance"
+                ]
+            }
+        ]
+    ],
+    "sounds": {
+        "pickup": "pickup_gem"
+    },
+    "script": "charm"
+}

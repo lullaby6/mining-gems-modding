@@ -1,15 +1,17 @@
 import math, random
 import pygame
 from engine import PlatformerBody
-from src import art, audio, config, content, fx, settings
+from src import art, audio, config, content, fx, hooks, settings
 from src.entities.entity import entity_image
 from src.entities import melee
 from src.entities.living import Living
 from src.entities.grapple import Grapple
+from src.entities.remote_player import apply_corpse_visuals, draw_revive_fx
 from src.effects import ActiveEffects
 from src.inventory import Inventory
 
 C = config.CONTROLS
+REV = config.NET['revive']
 MOVE_KEYS = ('left', 'right', 'jump', 'down')
 MOVEMENT = ('run_speed', 'ground_accel', 'air_accel', 'jump_margin', 'jump_cut', 'max_fall', 'fast_fall',
             'coyote_time', 'jump_buffer', 'hold_to_jump', 'hold_jump_delay', 'jump_cooldown', 'wall_probe_inset', 'corner_radius',
@@ -112,6 +114,10 @@ class Player(Living, PlatformerBody):
         self.hive_pending = 0
         self.hive_timer = 0.0
         self.fury_timer = 0.0
+        self.reviving = None
+        self.being_revived = 0.0
+        self.revive_source = None
+        self._revive_cd = 0.0
         self.sync_charms(heal=False)
 
     def sync_charms(self, heal=True):
@@ -178,6 +184,12 @@ class Player(Living, PlatformerBody):
             self.dash_time = 0.0
             self.dash_tap_dir, self.dash_tap_timer = 0, 0.0
 
+    def has_charm(self, item_id):
+        return any(c.id == item_id for c in self._equipped_charms)
+
+    def get_charm(self, item_id):
+        return next((c for c in self._equipped_charms if c.id == item_id), None)
+
     def fury_active(self):
         return self._charm_fury is not None and not self.dead and self.health <= self._charm_fury['at_health']
 
@@ -185,13 +197,13 @@ class Player(Living, PlatformerBody):
         k = self.effects.factor('damage')
         if self.fury_active():
             k *= self._charm_fury['damage_mult']
-        return k
+        return hooks.modify('player_stat', k, self, 'damage')
 
     def invulnerability_factor(self):
-        return self._charm_invuln
+        return hooks.modify('player_stat', self._charm_invuln, self, 'invulnerability')
 
     def knockback_stun_factor(self):
-        return self._charm_stun
+        return hooks.modify('player_stat', self._charm_stun, self, 'knockback_stun')
 
     def charm_overlay(self, item_id):
         """HUD feedback for an equipped charm icon: (fraction 0..1, kind) or None."""
@@ -237,6 +249,8 @@ class Player(Living, PlatformerBody):
         if self.grapple is not None:
             self.grapple.draw()
         super().draw_hires()
+        if self.dead and self.visible and self.being_revived > 0 and self.revive_source is not None:
+            draw_revive_fx(self.game, self.revive_source, (self.center_x, self.center_y), self.being_revived)
 
     def held_image(self, item):
         if item.id not in self.held_images:
@@ -481,6 +495,7 @@ class Player(Living, PlatformerBody):
         else:
             self.world.set(*tile, block.num)
             block.call('on_placed', self.world, tile[0], tile[1], self)
+            hooks.emit('block_placed', self.scene, block, tile[0], tile[1], self)
             self.scene.net_tile_changed(*tile)
         self.place_repeat = config.ITEMS['place_repeat']
         self.consume(item)
@@ -541,11 +556,14 @@ class Player(Living, PlatformerBody):
         self.update_walk(dt)
         self.update_squash(dt)
         self.strike_time = max(0.0, self.strike_time - dt)
+        self.update_revive(dt)
         self.update_moves(dt)
-        self.face_aim()
+        if self.reviving is None:
+            self.face_aim()
         self.update_hotbar(dt)
         self.update_grapple(dt)
         self.update_held_fire(dt)
+        hooks.emit('player_update', self, dt)
         if self.hang is not None:
             self.target, self.mining, self.mine_progress = None, None, 0.0
             return
@@ -566,6 +584,8 @@ class Player(Living, PlatformerBody):
         free = self.liquid is None and not self.climbing and self.controls is not None and self.hang is None and self.dash_time <= 0
         self.sneaking = free and inp.key(C['sneak'])
         factor = d.mining_move_factor if self.mining is not None and self.on_ground else 1
+        if self.reviving is not None:
+            factor *= REV['move_factor']
         if self.sneaking:
             factor *= d.sneak['speed']
         tapped = self.update_double_tap(dt, inp)
@@ -829,6 +849,7 @@ class Player(Living, PlatformerBody):
         self.hive_timer = 0.0
         self.stunned = 0.0
         self.slowed = False
+        self.reviving = None
         self.holding_breath = False
         self.drown_timer = 0.0
         self.velocity = (0.0, 0.0)
@@ -857,20 +878,99 @@ class Player(Living, PlatformerBody):
             fx_ = self.definition.teleport_fx
             emitter.play(fx_['particles'], self.center_x, self.center_y, color=tuple(fx_['color']))
 
-    def revive(self, x, y):
+    def sacrifice_health(self, amount):
+        """Spends health voluntarily (e.g. reviving a teammate); never allows dropping below 1 HP."""
+        amount = max(1, int(amount))
+        if self.dead or self.health <= amount:
+            return False
+        self.health -= amount
+        self.flash_time = config.COMBAT['hit_flash']['duration']
+        numbers = getattr(self.scene, 'damage_number', None)
+        if numbers is not None:
+            numbers(self, amount, False)
+        self.sound('hurt')
+        self.emit_hit(REV['channel_particles'])
+        if getattr(self, 'game', None) is not None and getattr(self.game, 'camera', None) is not None:
+            fx.shake(self.game.camera, **REV['shake'])
+        return True
+
+    def revive(self, x, y, health=None, invulnerability=None, reviver=None):
         self.death_time = None
         self.dying = None
-        self.health = self.max_health
+        self.being_revived = 0.0
+        self.revive_source = None
+        self.health = self.max_health if health is None else max(1, min(self.max_health, int(health)))
         self.charm_hp_pool = 0 if self._charm_max_hp else None
         self.hive_pending, self.hive_timer = 0, 0.0
-        self.invulnerable = 2.0
+        self.invulnerable = 2.0 if invulnerability is None else float(invulnerability)
         self.image_rotation = 0.0
+        self.image_offset_y = self.definition.image_offset[1]
         self.tint = None
         self.visible = True
         self.light = self.base_light
         self.breath = self.definition.breath['seconds']
         self.refresh_controls()
         self.teleport(x, y, snap_camera=True)
+        emitter = getattr(self.scene, 'particles', None)
+        if emitter is not None:
+            emitter.play(REV['complete_particles'], self.center_x, self.center_y)
+        audio.play(REV['complete_sound'], self.center_x, self.center_y)
+        if getattr(self, 'game', None) is not None and getattr(self.game, 'camera', None) is not None:
+            cam = self.game.camera
+            fx.shake(cam, **REV['shake'])
+            fl = dict(REV['flash'])
+            fl['color'] = tuple(fl['color'])
+            cam.flash(**fl)
+        hooks.emit('player_revived', self, reviver)
+
+    def update_revive(self, dt):
+        self._revive_cd = max(0.0, self._revive_cd - dt)
+        scene = getattr(self, 'scene', None)
+        if scene is None or not scene.is_net() or scene.net.team_wiped or self.dead:
+            self.reviving = None
+            return
+        inp = self.game.input
+        if not self.game.has_input(scene) or self.controls is None or self.wheel_open() or not inp.key(C['interact']):
+            self.reviving = None
+            return
+        corpse = scene.net.revivable_corpse(self)
+        if corpse is None:
+            self.reviving = None
+            return
+        if self.health < REV['min_health']:
+            if inp.key_pressed(C['interact']):
+                scene.show_notice('revive_low_hp')
+            self.reviving = None
+            return
+        if self._revive_cd > 0:
+            self.reviving = None
+            return
+        r = self.reviving
+        if r is None or r['pid'] != corpse.pid:
+            r = self.reviving = {'pid': corpse.pid, 'target': corpse, 'time': 0.0, 'progress': 0.0, 'pt': 0.0, 'st': 0.0}
+            audio.play(REV['channel_sound'], corpse.center_x, corpse.center_y, gain=REV['channel_sound_gain'])
+            if getattr(scene, 'particles', None) is not None:
+                scene.particles.play(REV['channel_particles'], corpse.center_x, corpse.center_y)
+        self.face(1 if corpse.center_x >= self.center_x else -1)
+        r['time'] += dt
+        r['progress'] = min(1.0, r['time'] / max(0.05, REV['duration']))
+        r['pt'] += dt
+        r['st'] += dt
+        if r['pt'] >= REV['particle_interval']:
+            r['pt'] = 0.0
+            emitter = getattr(scene, 'particles', None)
+            if emitter is not None:
+                u = random.uniform(0.35, 1.0)
+                px = self.center_x + (corpse.center_x - self.center_x) * u
+                py = self.center_y + (corpse.center_y - self.center_y) * u
+                emitter.play(REV['channel_particles'], px, py)
+        if r['st'] >= REV['channel_sound_interval']:
+            r['st'] = 0.0
+            audio.play(REV['channel_sound'], corpse.center_x, corpse.center_y, gain=REV['channel_sound_gain'])
+        if r['progress'] >= 1.0:
+            self.reviving = None
+            self._revive_cd = 0.6
+            scene.net.complete_revive(corpse)
 
     def net_state(self):
         held = self.held
@@ -899,6 +999,7 @@ class Player(Living, PlatformerBody):
             'mp': round(self.mine_progress, 2) if self.mining else 0.0,
             'g': bool(self.on_ground), 'sq': [round(v, 3) for v in self.squash],
             'ch': self.inventory.charms_to_save(),
+            'rev': [self.reviving['pid'], round(self.reviving['progress'], 2)] if self.reviving else None,
         }
 
     def die(self):
@@ -907,15 +1008,20 @@ class Player(Living, PlatformerBody):
         self.controls = None
         self.squash = [1.0, 1.0]
         self.scene.player_died()
+        hooks.emit('player_death', self)
 
     def update_dying(self, dt):
         anim = self.definition.death_animation
-        self.death_time += dt
-        k = min(1.0, self.death_time / anim['duration'])
-        self.image_rotation = -self.facing * anim['tip'] * k
-        flash = anim['flash']
-        self.tint = (flash[0], flash[1], flash[2], round(flash[3] * (1 - k))) if k < 1 else None
-        self.image_scale_x = self.image_scale_y = 1
+        scene = getattr(self, 'scene', None)
+        if scene is not None and scene.is_net() and not scene.net.team_wiped:
+            apply_corpse_visuals(self, dt, self.being_revived)
+        else:
+            self.death_time += dt
+            k = min(1.0, self.death_time / anim['duration'])
+            self.image_rotation = -self.facing * anim['tip'] * k
+            flash = anim['flash']
+            self.tint = (flash[0], flash[1], flash[2], round(flash[3] * (1 - k))) if k < 1 else None
+            self.image_scale_x = self.image_scale_y = 1
         if self.is_grounded():
             vx, vy = self.velocity
             self.velocity = (vx * max(0.0, 1 - anim['friction'] * dt), vy)
@@ -925,6 +1031,7 @@ class Player(Living, PlatformerBody):
         self.jumped_this_frame = True
         self.squash = list(self.definition.squash['jump'])
         self.game.emit('player_jumped')
+        hooks.emit('player_jump', self)
 
     def on_land(self, height):
         s, dust = self.definition.squash, self.definition.land_dust
@@ -938,6 +1045,7 @@ class Player(Living, PlatformerBody):
             if emitter is not None and effect:
                 x, y, w, h = self.outer_rect
                 emitter.play(effect, x + w / 2, y + h - 1, count=round(emitter.presets[effect]['count'] * amount))
+        hooks.emit('player_land', self, height)
 
     def on_fall_damage(self, amount):
         f = self.definition.fall_feedback
@@ -972,7 +1080,7 @@ class Player(Living, PlatformerBody):
     def crit_chance(self):
         crit = self.definition.crit
         falling = not self.on_ground and self.liquid is None and self.velocity[1] >= crit['fall_speed']
-        return crit['chance'] * (crit['fall_multiplier'] if falling else 1)
+        return hooks.modify('player_stat', crit['chance'] * (crit['fall_multiplier'] if falling else 1), self, 'crit_chance')
 
     def update_attack(self, dt):
         self.attack_timer -= dt
@@ -1125,6 +1233,7 @@ class Player(Living, PlatformerBody):
             block.call('on_overlap', self, dt)
 
     def on_damaged(self, amount):
+        self.reviving = None
         feedback, cam = self.definition.hurt_feedback, self.game.camera
         fx.shake(cam, **feedback['shake'])
         flash = dict(feedback['flash'])
@@ -1132,6 +1241,7 @@ class Player(Living, PlatformerBody):
         cam.flash(**flash)
         for item in self._equipped_charms:
             item.call('on_charm_damaged', self, amount)
+        hooks.emit('player_hurt', self, amount)
         if config.INVENTORY['close_on_damage'] and self.game.is_overlay_open('inventory'):
             self.game.hide_overlay('inventory')
         if config.MAP['close_on_damage'] and self.game.is_overlay_open('map'):
@@ -1201,7 +1311,8 @@ class Player(Living, PlatformerBody):
         tool = self.tool
         base = tool.call_first('mining_speed', block, default=tool.mining_speed)
         rate = block.call_first('mine_rate', tool, base, default=base / block.mine_time)
-        return rate * self.effects.factor('mining_speed') * self._charm_mining_speed
+        return hooks.modify('player_stat', rate * self.effects.factor('mining_speed') * self._charm_mining_speed,
+                            self, 'mining_speed')
 
     def update_mining(self, dt):
         world, tile = self.world, self.target
@@ -1240,6 +1351,7 @@ class Player(Living, PlatformerBody):
         if added:
             audio.play_for(content.items[item_id], 'pickup')
             self.game.emit('item_picked', (item_id, added))
+            hooks.emit('player_pickup', self, item_id, added)
         return added
 
     def draw(self):
@@ -1327,6 +1439,12 @@ class Player(Living, PlatformerBody):
             self.scene.net_send({'t': 'toss_item', 'item': item_id, 'count': count,
                                  'x': round(self.center_x + ox * self.facing, 1), 'y': round(self.center_y + oy, 1),
                                  'vx': round(self.facing * vx, 1), 'vy': round(vy, 1)})
+            return
+        if count > config.DROPS['merge']['threshold']:
+            drop = self.scene.add_drop(item_id, self.center_x + ox * self.facing, self.center_y + oy,
+                                       launch=False, pickup_delay=spec['pickup_delay'], count=count)
+            if drop is not None:
+                drop.velocity = (self.facing * vx, vy)
             return
         for _ in range(count):
             drop = self.scene.add_drop(item_id, self.center_x + ox * self.facing, self.center_y + oy,

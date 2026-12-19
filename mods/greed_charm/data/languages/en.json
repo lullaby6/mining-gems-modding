@@ -1,0 +1,9 @@
+{
+    "items": {
+        "charm_greed": "Greed Charm",
+        "charm_greed.description": "Defeated enemies have a {percent}% chance to drop an extra coin."
+    },
+    "held": {
+        "charm_greed": "Coin drop chance: {percent}%"
+    }
+}

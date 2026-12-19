@@ -2,17 +2,44 @@
     "id": "charm_stalwart_shell",
     "name": "items.charm_stalwart_shell",
     "description": "items.charm_stalwart_shell.description",
-    "tags": ["charm", "rare", "defense"],
+    "tags": [
+        "charm",
+        "rare",
+        "defense"
+    ],
     "category": "charm",
     "rarity": "rare",
     "image": "item/charms/stalwart_shell.png",
     "stack": 1,
     "held_scale": 1.15,
-    "particle_color": [232, 200, 118],
+    "particle_color": [
+        232,
+        200,
+        118
+    ],
     "charm": {
         "invulnerability": 1.75,
         "knockback_stun": 0.5
     },
-    "sounds": {"pickup": "pickup_gem"},
-    "script": "charm"
+    "sounds": {
+        "pickup": "pickup_gem"
+    },
+    "script": "charm",
+    "desc_vars": {
+        "percent": [
+            "pct",
+            "charm.invulnerability"
+        ]
+    },
+    "tooltip_stats": [
+        [
+            "held.charm_invuln",
+            {
+                "percent": [
+                    "pct",
+                    "charm.invulnerability"
+                ]
+            }
+        ]
+    ]
 }

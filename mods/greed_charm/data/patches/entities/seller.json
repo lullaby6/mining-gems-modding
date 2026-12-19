@@ -1,0 +1,24 @@
+{
+    "trade": {
+        "stock": {
+            "cave": {
+                "random": [
+                    {
+                        "weight": 1,
+                        "offers": [
+                            {
+                                "item": "charm_greed",
+                                "count": 1,
+                                "price": [
+                                    16,
+                                    24
+                                ],
+                                "max": 1
+                            }
+                        ]
+                    }
+                ]
+            }
+        }
+    }
+}

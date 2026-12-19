@@ -1,5 +1,5 @@
 import math, random
-from src import art, audio, config, content, fx
+from src import art, audio, config, content, fx, hooks
 from src.entities import melee
 from src.entities.miner import Miner
 from src.entities.player import draw_held
@@ -93,17 +93,34 @@ class LostMiner(Miner):
         p = getattr(scene, 'player', None)
         return p if (p is not None and not p.dead) else None
 
+    def is_threat(self, enemy, owner):
+        if enemy.destroyed or 'enemy' not in enemy.tags or getattr(enemy, 'dead', False) or getattr(enemy, 'dying', None) is not None:
+            return False
+        if getattr(enemy, 'burrowed', False) and getattr(enemy, 'windup', None) is None:
+            return False
+        if getattr(enemy, 'scared', 0.0) > 0:
+            return False
+        aggressive = (bool(getattr(enemy, 'aware', False))
+                      or getattr(enemy, 'windup', None) is not None
+                      or getattr(enemy, 'lunge_time', 0.0) > 0
+                      or 'boss' in enemy.tags)
+        if not aggressive:
+            return False
+        d_owner = math.hypot(enemy.center_x - owner.center_x, enemy.center_y - owner.center_y) if owner is not None else math.inf
+        d_self = math.hypot(enemy.center_x - self.center_x, enemy.center_y - self.center_y)
+        if d_owner <= self.hire_cfg['attack_range'] * config.TILE:
+            return True
+        return d_self <= self.hire_cfg['self_defend_range'] * config.TILE
+
     def nearest_enemy(self, owner):
         if self.scene is None:
             return None
-        reach = self.hire_cfg['attack_range'] * config.TILE
-        best, best_d = None, reach
+        best, best_d = None, math.inf
         for o in list(self.scene.game_objects.values()):
-            if o.destroyed or 'enemy' not in o.tags or getattr(o, 'dead', False) or getattr(o, 'dying', None) is not None:
+            if not self.is_threat(o, owner):
                 continue
-            d_self = math.hypot(o.center_x - self.center_x, o.center_y - self.center_y)
-            d_owner = math.hypot(o.center_x - owner.center_x, o.center_y - owner.center_y) if owner is not None else d_self
-            d = min(d_self, d_owner)
+            d = (math.hypot(o.center_x - owner.center_x, o.center_y - owner.center_y)
+                 if owner is not None else math.hypot(o.center_x - self.center_x, o.center_y - self.center_y))
             if d < best_d:
                 best, best_d = o, d
         return best
@@ -131,7 +148,8 @@ class LostMiner(Miner):
         self.melee_timer = cfg['melee_cooldown']
         self.melee_anim = cfg['swing_time']
         self.dig = None
-        enemy.damage(cfg['melee_damage'], self.center_x, cfg['melee_knockback'])
+        if enemy.damage(cfg['melee_damage'], self.center_x, cfg['melee_knockback']):
+            hooks.emit('melee_hit', self, self.tool_spec, enemy, cfg['melee_damage'], False)
         audio.play_for(self.tool_spec, 'swing', self.center_x, self.center_y)
         audio.play_for(self.tool_spec, 'hit', enemy.center_x, enemy.center_y)
         attack = self.tool_spec.attack

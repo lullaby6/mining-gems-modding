@@ -8,15 +8,19 @@ D = config.DROPS
 
 
 class ItemDrop(Sprite):
-    def __init__(self, item_id, x, y, age=0.0, launch=True, pickup_delay=None):
+    def __init__(self, item_id, x, y, age=0.0, launch=True, pickup_delay=None, count=1):
         item = content.items[item_id]
         size = D['size']
-        image = art.item_image(item)
+        self.count = max(1, int(count))
+        image, ox, oy = art.stacked_item_image(item, self.count)
         super().__init__(x=x - size / 2, y=y - size / 2, z=D['z'], width=size, height=size, image=image,
-                         image_width=size, image_height=size, tags=['item_drop'],
+                         image_width=image.get_width(), image_height=image.get_height(), tags=['item_drop'],
                          physics=dict(body='dynamic', shape='box', friction=D['friction'], fixed_rotation=True,
                                       gravity_scale=D['gravity_scale'], max_speed=D['max_speed']))
         self.item = item
+        self.image_offset_x = ox
+        self.base_offset_y = oy
+        self.image_offset_y = oy
         self.age = age
         self.pickup_delay = D['pickup_delay'] if pickup_delay is None else pickup_delay
         self.phase = random.uniform(0, math.tau)
@@ -28,6 +32,13 @@ class ItemDrop(Sprite):
         self.swarming = False
         if launch:
             self.velocity = (random.uniform(*D['launch_x']), random.uniform(*D['launch_y']))
+
+    def refresh_visual(self):
+        image, ox, oy = art.stacked_item_image(self.item, self.count)
+        self.set_image(image, image.get_width(), image.get_height())
+        self.image_offset_x = ox
+        self.base_offset_y = oy
+        self.white = None
 
     def should_collide(self, other, arbiter):
         if self.swarming:
@@ -46,7 +57,7 @@ class ItemDrop(Sprite):
         if self.update_liquid():
             return
         bob = D['bob']
-        self.image_offset_y = -bob['pixels'] * (0.5 + 0.5 * math.sin(self.age * bob['speed'] + self.phase))
+        self.image_offset_y = self.base_offset_y - bob['pixels'] * (0.5 + 0.5 * math.sin(self.age * bob['speed'] + self.phase))
         self.update_flames()
         self.update_despawn()
         self.swarming = False
@@ -115,9 +126,9 @@ class ItemDrop(Sprite):
             self.flames, self.light = None, None
             return
         dx, dy = self.item.flame['at']
-        k = self.width / self.image.get_width()
+        k = self.width / art.item_image(self.item).get_width()
         self.flames.update(self.scene, self.dt, 0.0,
-                           (self.center_x + dx * k, self.center_y + self.image_offset_y + dy * k))
+                           (self.center_x + dx * k, self.center_y + (self.image_offset_y - self.base_offset_y) + dy * k))
 
     def warning(self):
         return max(0.0, 1 - self.time_left / D['despawn']['warning'])
@@ -145,14 +156,23 @@ class ItemDrop(Sprite):
                                            round(self.y + self.image_offset_y - g._oy)))
 
     def drawing_image_surface(self):
-        return pygame.transform.scale(self.image, (self.width, self.height))
+        return self.image
 
     def pick_up(self, player):
-        player.give(self.item.id)
-        fx = getattr(self.scene, 'particles', None)
-        if fx is not None:
-            fx.play(D['pickup_particles'], self.center_x, self.center_y, color=self.item.get('particle_color'))
-        self.destroy()
+        added = player.give(self.item.id, self.count)
+        if added <= 0:
+            return
+        fx_em = getattr(self.scene, 'particles', None)
+        if fx_em is not None:
+            fx_em.play(D['pickup_particles'], self.center_x, self.center_y, color=self.item.get('particle_color'))
+        self.count -= added
+        if self.count <= 0:
+            self.destroy()
+        else:
+            self.refresh_visual()
 
     def to_save(self):
-        return [self.item.id, round(self.center_x, 2), round(self.center_y, 2), round(self.age, 2)]
+        row = [self.item.id, round(self.center_x, 2), round(self.center_y, 2), round(self.age, 2)]
+        if self.count > 1:
+            row.append(self.count)
+        return row

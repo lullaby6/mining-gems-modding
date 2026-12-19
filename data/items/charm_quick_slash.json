@@ -2,17 +2,57 @@
     "id": "charm_quick_slash",
     "name": "items.charm_quick_slash",
     "description": "items.charm_quick_slash.description",
-    "tags": ["charm", "epic", "combat"],
+    "tags": [
+        "charm",
+        "epic",
+        "combat"
+    ],
     "category": "charm",
     "rarity": "epic",
     "image": "item/charms/quick_slash.png",
     "stack": 1,
     "held_scale": 1.15,
-    "particle_color": [210, 216, 224],
+    "particle_color": [
+        210,
+        216,
+        224
+    ],
     "charm": {
         "attack_speed": 1.4,
         "mining_speed": 1.2
     },
-    "sounds": {"pickup": "pickup_gem"},
-    "script": "charm"
+    "sounds": {
+        "pickup": "pickup_gem"
+    },
+    "script": "charm",
+    "desc_vars": {
+        "attack_percent": [
+            "pct",
+            "charm.attack_speed"
+        ],
+        "mining_percent": [
+            "pct",
+            "charm.mining_speed"
+        ]
+    },
+    "tooltip_stats": [
+        [
+            "held.charm_atk_speed",
+            {
+                "percent": [
+                    "pct",
+                    "charm.attack_speed"
+                ]
+            }
+        ],
+        [
+            "held.mod.mining_speed",
+            {
+                "percent": [
+                    "pct",
+                    "charm.mining_speed"
+                ]
+            }
+        ]
+    ]
 }

@@ -1,0 +1,9 @@
+{
+    "items": {
+        "charm_greed": "Amulet chciwości",
+        "charm_greed.description": "Pokonani wrogowie mają {percent}% szans na upuszczenie dodatkowej monety."
+    },
+    "held": {
+        "charm_greed": "Szansa na monetę: {percent}%"
+    }
+}

@@ -1,6 +1,6 @@
 import math, random
 from engine import Sprite, move_towards
-from src import art, audio, config
+from src import art, audio, config, hooks
 
 
 class Arrow(Sprite):
@@ -139,6 +139,7 @@ class Arrow(Sprite):
                 if hurt:
                     o.emit_hit(d.get('hit_particles'))
                     d.call('on_hit', self, o, self.hit_damage, False)
+                    hooks.emit('projectile_hit', self, o, self.hit_damage, False)
                 if d.get('on_hit') == 'bounce':
                     self.bounce(d)
                     return True
