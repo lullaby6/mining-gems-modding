@@ -556,6 +556,8 @@
     "chat.joined": "{name} присоединился к игре.",
     "chat.left": "{name} покинул игру.",
     "menu.gallery": "Скриншоты",
+    "screenshot_toast.title": "Скриншот сохранён",
+    "screenshot_toast.hint": "Нажмите, чтобы открыть в галерее",
     "gallery.title": "СКРИНШОТЫ",
     "gallery.subtitle": "Скриншотов: {count}   Показано: {shown}",
     "gallery.search_placeholder": "Поиск по дате (напр. 2026-12-19)...",

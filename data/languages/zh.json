@@ -556,6 +556,8 @@
     "chat.joined": "{name} 加入了游戏。",
     "chat.left": "{name} 离开了游戏。",
     "menu.gallery": "截图",
+    "screenshot_toast.title": "截图已保存",
+    "screenshot_toast.hint": "点击在图库中查看",
     "gallery.title": "截图",
     "gallery.subtitle": "截图：{count}   显示：{shown}",
     "gallery.search_placeholder": "按日期搜索（例如 2026-12-19）...",

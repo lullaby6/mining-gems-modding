@@ -556,6 +556,8 @@
     "chat.joined": "{name} entrou na partida.",
     "chat.left": "{name} saiu da partida.",
     "menu.gallery": "Capturas",
+    "screenshot_toast.title": "Captura salva",
+    "screenshot_toast.hint": "Clique para vê-la na galeria",
     "gallery.title": "CAPTURAS",
     "gallery.subtitle": "Capturas: {count}   Exibindo: {shown}",
     "gallery.search_placeholder": "Buscar por data (ex. 2026-12-19)...",

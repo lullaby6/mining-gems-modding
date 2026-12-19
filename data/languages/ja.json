@@ -556,6 +556,8 @@
     "chat.joined": "{name} が参加しました。",
     "chat.left": "{name} が退出しました。",
     "menu.gallery": "スクリーンショット",
+    "screenshot_toast.title": "スクリーンショットを保存しました",
+    "screenshot_toast.hint": "クリックしてギャラリーで見る",
     "gallery.title": "スクリーンショット",
     "gallery.subtitle": "枚数: {count}   表示中: {shown}",
     "gallery.search_placeholder": "日付で検索（例: 2026-12-19）...",

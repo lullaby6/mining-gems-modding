@@ -556,6 +556,8 @@
     "chat.joined": "{name} è entrato nella partita.",
     "chat.left": "{name} ha lasciato la partita.",
     "menu.gallery": "Screenshot",
+    "screenshot_toast.title": "Screenshot salvato",
+    "screenshot_toast.hint": "Clicca per vederlo nella galleria",
     "gallery.title": "SCREENSHOT",
     "gallery.subtitle": "Screenshot: {count}   Visibili: {shown}",
     "gallery.search_placeholder": "Cerca per data (es. 2026-12-19)...",

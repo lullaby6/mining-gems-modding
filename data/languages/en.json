@@ -556,6 +556,8 @@
     "chat.joined": "{name} joined the game.",
     "chat.left": "{name} left the game.",
     "menu.gallery": "Screenshots",
+    "screenshot_toast.title": "Screenshot saved",
+    "screenshot_toast.hint": "Click to view it in the gallery",
     "gallery.title": "SCREENSHOTS",
     "gallery.subtitle": "Screenshots: {count}   Showing: {shown}",
     "gallery.search_placeholder": "Search by date (e.g. 2026-12-19)...",

@@ -556,6 +556,8 @@
     "chat.joined": "{name} ist dem Spiel beigetreten.",
     "chat.left": "{name} hat das Spiel verlassen.",
     "menu.gallery": "Screenshots",
+    "screenshot_toast.title": "Screenshot gespeichert",
+    "screenshot_toast.hint": "Klicken, um ihn in der Galerie anzusehen",
     "gallery.title": "SCREENSHOTS",
     "gallery.subtitle": "Screenshots: {count}   Angezeigt: {shown}",
     "gallery.search_placeholder": "Nach Datum suchen (z. B. 2026-12-19)...",
