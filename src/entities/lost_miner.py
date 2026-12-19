@@ -64,10 +64,11 @@ class LostMiner(Miner):
             audio.play('chest_open', self.center_x, self.center_y)
         return True
 
-    def damage(self, amount, source_x=None, knockback=None, ignore_invulnerability=False, crit=False):
+    def damage(self, amount, source_x=None, knockback=None, ignore_invulnerability=False, crit=False, attacker=None):
         if not self.hired:
             return False
-        return super().damage(amount, source_x, knockback, ignore_invulnerability=ignore_invulnerability, crit=crit)
+        return super().damage(amount, source_x, knockback, ignore_invulnerability=ignore_invulnerability,
+                              crit=crit, attacker=attacker)
 
     def die(self):
         was_hired = self.hired
@@ -148,7 +149,7 @@ class LostMiner(Miner):
         self.melee_timer = cfg['melee_cooldown']
         self.melee_anim = cfg['swing_time']
         self.dig = None
-        if enemy.damage(cfg['melee_damage'], self.center_x, cfg['melee_knockback']):
+        if enemy.damage(cfg['melee_damage'], self.center_x, cfg['melee_knockback'], attacker=self.owner() or self):
             hooks.emit('melee_hit', self, self.tool_spec, enemy, cfg['melee_damage'], False)
         audio.play_for(self.tool_spec, 'swing', self.center_x, self.center_y)
         audio.play_for(self.tool_spec, 'hit', enemy.center_x, enemy.center_y)

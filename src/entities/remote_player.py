@@ -169,7 +169,7 @@ class RemotePlayer(Sprite):
         c = self.definition.get('corner_radius', 0)
         return self.x - c, self.y - c, self.width + 2 * c, self.height + 2 * c
 
-    def damage(self, amount, source_x=None, knockback=None, ignore_invulnerability=False, crit=False):
+    def damage(self, amount, source_x=None, knockback=None, ignore_invulnerability=False, crit=False, attacker=None):
         if self.dead or self.destroyed:
             return False
         net = getattr(self.scene, 'net', None)
@@ -290,6 +290,12 @@ class RemotePlayer(Sprite):
         if self.world is not None:
             tx, ty = self.world.to_tile(self.center_x, self.center_y)
             self.depth = max(0, self.world.depth_at(tx, ty))
+
+    def has_charm(self, item_id):
+        return item_id in self.charms
+
+    def get_charm(self, item_id):
+        return content.items.get(item_id) if item_id in self.charms else None
 
     def snap_to(self, x, y):
         self.x = self.tx = float(x)

@@ -198,16 +198,16 @@ If your mod needs to react to anything in the game — kills, damage, stats, loo
 ```python
 from src import hooks
 
-def _on_kill(victim, scene):
-    if 'enemy' in victim.tags and scene.player.has_charm('charm_greed'):
+def _on_player_kill(player, victim, scene):
+    if 'enemy' in victim.tags and player.has_charm('charm_greed'):
         scene.add_drop('coin', victim.center_x, victim.center_y)
 
 def _on_before_damage(ctx, victim):
-    # ctx = {'amount', 'source_x', 'knockback', 'crit', 'cancel'}
+    # ctx = {'amount', 'source_x', 'knockback', 'crit', 'attacker', 'cancel'}
     return ctx
 
 def on_load(mod):
-    hooks.on('entity_killed', _on_kill)
+    hooks.on('player_kill', _on_player_kill)
     hooks.on('before_damage', _on_before_damage, priority=10)
 ```
 
@@ -217,7 +217,7 @@ Available global hooks:
 - **World & scene**: `world_generated(world, seed)`, `game_start(scene)`, `game_update(scene, dt)`, `entity_spawned(scene, entity)`, `lan_chat(scene, pid, name, text)`
 - **Blocks**: `block_mined(scene, block, tx, ty, player)`, `block_placed(scene, block, tx, ty, player)`
 - **Combat & entities**: `before_damage(ctx, victim)` *(modify)*, `after_damage(victim, amount, source_x, crit)`, `entity_killed(victim, scene)`, `melee_hit(attacker, item, target, amount, crit)`, `projectile_hit(proj, target, amount, crit)`
-- **Player**: `player_update(player, dt)`, `player_jump(player)`, `player_land(player, height)`, `player_hurt(player, amount)`, `player_death(player)`, `player_revived(player, reviver)`, `player_pickup(player, item_id, count)`, `player_stat(value, player, stat)` *(modify: `'damage'`, `'mining_speed'`, `'crit_chance'`, `'invulnerability'`, `'knockback_stun'`)*
+- **Player**: `player_update(player, dt)`, `player_jump(player)`, `player_land(player, height)`, `player_hurt(player, amount)`, `player_kill(player, victim, scene)`, `player_death(player)`, `player_revived(player, reviver)`, `player_pickup(player, item_id, count)`, `player_stat(value, player, stat)` *(modify: `'damage'`, `'mining_speed'`, `'crit_chance'`, `'invulnerability'`, `'knockback_stun'`)*
 - **Loot & economy**: `loot_rolled(items, table, depth)` *(modify)*, `shop_stock(offers, seller)` *(modify)*, `shop_buy(player, seller, offer)`, `shop_sell(player, seller, item_id, count, earned)`
 - **Bosses & temples**: `boss_start(scene, boss, biome)`, `boss_defeated(scene, boss, biome)`, `temple_start(scene, raid)`, `temple_cleared(scene, raid)`
 - **Tooltips**: `item_desc_values(vals, item)` *(modify)*, `item_tooltip(lines, item)` *(modify)*
@@ -264,5 +264,5 @@ def on_hit(item, attacker, target, damage, crit):
 ## Example mods
 
 - `mods/bloody_dagger/`: adds the Bloody Dagger by reusing `item/dagger.png` with a red tint in Python, adds a chance to inflict bleeding (extra blood particles, slow, and damage over time) on melee and thrown hits, and patches the cave seller so you can buy it in a run.
-- `mods/greed_charm/`: adds a custom-sprited charm (`assets/images/item/charms/greed.png`) using `src/mod.py` + the generic `entity_killed` hook (`hooks.on('entity_killed', ...)`) and declarative `desc_vars` / `tooltip_stats` in JSON so defeated enemies have a small chance to drop an extra coin.
+- `mods/greed_charm/`: adds a custom-sprited charm (`assets/images/item/charms/greed.png`) using `src/mod.py` + the generic `player_kill` hook (`hooks.on('player_kill', ...)`) and declarative `desc_vars` / `tooltip_stats` in JSON so enemies defeated by a player wearing the charm have a small chance to drop an extra coin.
 - `mods/polish_lang/`: a pure language-pack mod that adds full Polish (`Polski`) translations to **Options -> Language**.

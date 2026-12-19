@@ -41,7 +41,7 @@ class GiantSpider(WallSpider):
         else:
             audio.play(sound_id, self.center_x, self.center_y)
 
-    def damage(self, amount, source_x=None, knockback=None, ignore_invulnerability=False, crit=False):
+    def damage(self, amount, source_x=None, knockback=None, ignore_invulnerability=False, crit=False, attacker=None):
         if self.state == 'enrage':
             return False
         # phase gate: in phase 1 it never drops below the phase-2 line, so the fight always shows its second phase
@@ -50,7 +50,7 @@ class GiantSpider(WallSpider):
             amount = min(amount, self.health - gate)
         if amount <= 0:
             return False
-        hit = super().damage(amount, source_x, knockback, ignore_invulnerability, crit)
+        hit = super().damage(amount, source_x, knockback, ignore_invulnerability, crit, attacker=attacker)
         if hit and not self.dead:
             self.on_boss_hit()
         return hit

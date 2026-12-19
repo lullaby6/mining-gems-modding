@@ -41,24 +41,14 @@
         "wobble_speed": 2
     },
     "buttons": {
-        "y": 0.40,
-        "spacing": 68,
-        "icon_size": 22,
         "icon_color": [255, 214, 120],
-        "compact": {
-            "y": 0.395,
-            "spacing": 57,
-            "font_size": 20,
-            "padding_x": 20,
-            "padding_y": 10,
-            "min_width": 318,
-            "icon_size": 19,
-            "icon_spacing": 16
-        },
-        "dense": {
-            "from": 7,
-            "y": 0.365,
-            "spacing": 52
+        "layouts": {
+            "5": {"y": 0.40, "spacing": 68, "font_size": 24, "padding_x": 24, "padding_y": 14, "min_width": 340,
+                  "icon_size": 22, "icon_spacing": 20},
+            "6": {"y": 0.395, "spacing": 57, "font_size": 20, "padding_x": 20, "padding_y": 10, "min_width": 318,
+                  "icon_size": 19, "icon_spacing": 16},
+            "7": {"y": 0.39, "spacing": 49, "font_size": 18, "padding_x": 18, "padding_y": 8, "min_width": 300,
+                  "icon_size": 18, "icon_spacing": 14}
         }
     },
     "footer": {
