@@ -356,6 +356,7 @@
             [146, 236, 154],
             [255, 148, 188]
         ],
+        "spectate_buttons": {"next": 1, "previous": 3},
         "revive": {
             "range": 2.4,
             "duration": 2.4,
@@ -409,6 +410,20 @@
             "ignore_dirs": ["__pycache__", "__MACOSX", ".git"],
             "ignore_files": [".DS_Store", "Thumbs.db", "desktop.ini"],
             "ignore_ext": [".pyc", ".pyo"]
+        },
+        "online": {
+            "app": "mining-gems",
+            "prefix": "mininggems",
+            "digits": 6,
+            "stun": ["stun.l.google.com:19302", "stun1.l.google.com:19302", "stun.cloudflare.com:3478"],
+            "board": "https://ntfy.sh",
+            "punch_time": 12.0,
+            "punch_interval": 0.2,
+            "mtu": 1100,
+            "window": 256,
+            "keepalive": 1.0,
+            "dead_after": 15.0,
+            "stun_refresh": 20.0
         },
         "chat": {
             "max_length": 140,

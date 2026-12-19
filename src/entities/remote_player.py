@@ -134,6 +134,7 @@ class RemotePlayer(Sprite):
         self.max_health = d.health
         self.base_health = d.health
         self.dead = False
+        self.state_seen = False         # the first state (someone who joins already dead) doesn't show the death notice
         self.death_time = None
         self._revive_grace = 0.0
         self.reviving_info = None
@@ -178,6 +179,13 @@ class RemotePlayer(Sprite):
                                        'kb': kb, 'ign': bool(ignore_invulnerability)})
             return True
         return False
+
+    def notify_death(self):
+        scene = self.scene
+        if scene is None or not hasattr(scene, 'show_notice'):
+            return
+        alive, total = len(scene.all_players(alive_only=True)), len(scene.all_players(alive_only=False))
+        scene.show_notice('lan_death', name=self.player_name, alive=alive, total=total)
 
     def emit_hit(self, effect=None):
         emitter = getattr(self.scene, 'particles', None)
@@ -245,6 +253,8 @@ class RemotePlayer(Sprite):
         if self.dead and not was_dead:
             self.death_time = 0.0
             self.visible = True
+            if self.state_seen:
+                self.notify_death()
             self.grapple_info = None
             self.hang_info = None
             self.mining_tile = None
@@ -261,6 +271,7 @@ class RemotePlayer(Sprite):
         elif not self.dead:
             self.visible = True
             self.light = self.base_light
+        self.state_seen = True
         self.reviving_info = st.get('rev') if not self.dead else None
         self.held_id = st.get('held')
         self.aim_angle = float(st.get('aim', 0.0))

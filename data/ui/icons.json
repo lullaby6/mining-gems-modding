@@ -49,5 +49,6 @@
     "zoom": {"icon": "zoom-in"},
     "prev": {"icon": "chevron-left"},
     "next": {"icon": "chevron-right"},
-    "close": {"icon": "close"}
+    "close": {"icon": "close"},
+    "download": {"icon": "download"}
 }

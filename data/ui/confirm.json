@@ -8,7 +8,8 @@
         "delete_save": "trash",
         "edit_world_mods": "mods",
         "delete_screenshot": "trash",
-        "delete_lan_mod": "trash"
+        "delete_lan_mod": "trash",
+        "lan_mods": "download"
     },
     "panel": {
         "padding_x": 40,
@@ -32,6 +33,20 @@
         "shadow_offset": [0, 2],
         "line_gap": 8,
         "margin_bottom": 28
+    },
+    "list": {
+        "font_size": 14,
+        "row_height": 24,
+        "padding": [12, 8],
+        "max_rows": 8,
+        "icon": "mods",
+        "icon_size": 16,
+        "icon_gap": 10,
+        "icon_color": [255, 214, 120],
+        "color": [255, 238, 212],
+        "detail_color": [200, 176, 140],
+        "shadow_color": [20, 12, 6],
+        "margin_bottom": 24
     },
     "buttons": {
         "gap": 20,

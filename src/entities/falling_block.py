@@ -68,7 +68,8 @@ class FallingBlock(Sprite):
         if fixed is None and self.vy < rules['min_speed']:
             return False
         for o in list(self.scene.game_objects.values()):
-            if o.destroyed or not ({'player', 'enemy'} & set(o.tags)) or getattr(o, 'dead', True):
+            if (o.destroyed or not ({'player', 'enemy'} & set(o.tags)) or 'proxy' in o.tags
+                    or getattr(o, 'dead', True) or not callable(getattr(o, 'damage', None))):
                 continue
             x, y, w, h = o.outer_rect
             if x < self.x + self.width and self.x < x + w and y < self.y + self.height and self.y < y + h:

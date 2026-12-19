@@ -98,8 +98,16 @@
             "noise": false
         }
     },
+    "online": {
+        "host_width": 230,
+        "code_width": 110,
+        "button_width": 120,
+        "gap": 24,
+        "icon_size": 14,
+        "icon_color": [255, 214, 120]
+    },
     "direct": {
-        "input_width": 260,
+        "input_width": 200,
         "button_width": 136,
         "gap": 12,
         "icon_size": 14,
