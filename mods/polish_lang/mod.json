@@ -2,6 +2,6 @@
     "name": "Polish Language",
     "author": "lullaby6",
     "version": "1.0.0",
-    "game_version": "0.0.14",
+    "game_version": "0.0.15",
     "description": "Adds Polish (Polski) as a selectable language in Options -> Language, translating all menus, HUD, items, enemies, and dialogues."
 }
