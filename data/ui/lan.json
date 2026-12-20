@@ -35,6 +35,7 @@
         "bg": [30, 19, 12],
         "border": [120, 82, 50],
         "focus_border": [255, 198, 96],
+        "selection": [150, 96, 40],
         "border_width": 2,
         "border_radius": 4
     },

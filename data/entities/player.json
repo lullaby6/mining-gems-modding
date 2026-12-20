@@ -13,6 +13,7 @@
 
     "run_speed": 115,
     "mining_move_factor": 0.7,
+    "coop_mining": {"per_player": 1.0},
     "sneak": {"speed": 0.45, "edge_margin": 2, "max_rise": 60},
     "sprint": {"speed": 1.55, "stamina": 3, "drain": 2, "refill": 0.9, "delay": 0.6, "exhausted_until": 0.3,
                "min_speed": 10, "particles": "player_sprint", "particle_interval": 0.04,

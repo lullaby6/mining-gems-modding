@@ -15,7 +15,7 @@ def on_tick(block, scene, dt):
                 hit = world.block_at(tx, top - k)
                 if hit is None:
                     continue
-                if hit is block and (tx, top - k) not in scene.warnings:
+                if hit.id == block.id and (tx, top - k) not in scene.warnings:
                     if p is not scene.player or scene.game.camera.is_rect_visible(
                             *world.tile_rect(tx, top - k), -trigger['on_screen_margin']):
                         scene.warnings[(tx, top - k)] = {'time': trigger['delay'], 'emit': 0.0}
@@ -26,7 +26,7 @@ def on_tick(block, scene, dt):
         if cur is None or not cur.get('trigger'):
             del scene.warnings[(tx, ty)]
             continue
-        if cur is not block:
+        if cur.id != block.id:
             continue
         w['time'] -= dt
         if w['time'] <= 0:

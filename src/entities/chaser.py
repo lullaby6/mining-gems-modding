@@ -1,7 +1,7 @@
 import math, random
-import pygame
-from engine import find_path
+from engine import find_path, gfx
 from src import config, content
+from src.entities import pathing
 
 TELEGRAPH = config.COMBAT['telegraph']
 
@@ -152,7 +152,7 @@ class Chaser:
             # only hurts while charging (crab, hornet)
             contact = self.lunge_time > 0
         if self.attack_timer <= 0 and self.scared <= 0 and contact and self.touching(player):
-            if player.damage(d.damage, self.center_x, d.contact_knockback):
+            if player.damage(d.damage, self.center_x, d.contact_knockback, attacker=self):
                 self.attack_timer = ai['attack_cooldown']
                 self.lunge_time = 0.0
         distance = math.hypot(player.center_x - self.center_x, player.center_y - self.center_y) / config.TILE
@@ -184,7 +184,10 @@ class Chaser:
         return player, distance
 
     def plan(self, start, goal):
-        return find_path(start, goal, self.neighbors, path_cost, self.ai['max_nodes']) if goal else None
+        if not goal:
+            return None
+        path = pathing.find(self, start, goal)
+        return find_path(start, goal, self.neighbors, path_cost, self.ai['max_nodes']) if path is False else path
 
     def sees(self, player):
         return self.world.raycast(self.center_x, self.center_y, player.center_x, player.center_y) is None
@@ -276,5 +279,5 @@ class Chaser:
         if not self.path or len(self.path) < 2:
             return
         points = [self.node_point(n) for n in self.path]
-        pygame.draw.lines(screen, config.VISUALS['debug_path_color'], False,
+        gfx.lines(screen, config.VISUALS['debug_path_color'], False,
                           [(round(x - ox), round(y - oy)) for x, y in points])

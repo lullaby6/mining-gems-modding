@@ -1,0 +1,75 @@
+{
+    "id": "thrown_signal_flare",
+    "class": "SignalFlare",
+    "script": "signal_flare",
+    "tags": [
+        "thrown",
+        "hires",
+        "light"
+    ],
+    "image": "item/dynamite.png",
+    "size": [
+        8,
+        8
+    ],
+    "z": 6,
+    "own_flight": true,
+    "gravity_scale": 0.6,
+    "max_fall": 520,
+    "spin": 480,
+    "flight_life": 8,
+    "burn_time": 25,
+    "fade_time": 4,
+    "spark_interval": 0.12,
+    "light": {
+        "radius": 150,
+        "color": [
+            255,
+            110,
+            80
+        ],
+        "intensity": 1.0,
+        "flicker": 0.12
+    },
+    "trail_particles": "signal_flare_sparks",
+    "burn_particles": "signal_flare_sparks",
+    "burst": {
+        "count": 18,
+        "speed": [
+            40,
+            110
+        ],
+        "life": [
+            0.3,
+            0.7
+        ],
+        "size": [
+            0.5,
+            1.25
+        ],
+        "gravity": 160,
+        "colors": [
+            [
+                255,
+                230,
+                180
+            ],
+            [
+                255,
+                120,
+                70
+            ],
+            [
+                200,
+                60,
+                40
+            ]
+        ],
+        "shape": "square",
+        "shrink": true
+    },
+    "sounds": {
+        "land": "place_torch",
+        "burn_out": "item_burn"
+    }
+}

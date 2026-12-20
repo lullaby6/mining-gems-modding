@@ -1,6 +1,5 @@
 import math, random
-import pygame
-from engine import Sprite
+from engine import Sprite, gfx
 from src import art, config, content, pixel_fx
 from src.entities.entity import entity_image
 from src.ui import fonts
@@ -175,8 +174,10 @@ class RemotePlayer(Sprite):
             sx = self.center_x if source_x is None else source_x
             kb = (list(knockback) if isinstance(knockback, (list, tuple))
                   else ([knockback, knockback] if knockback is not None else list(NET['remote_knockback'])))
+            # eid: who hit (the client can parry that enemy's blow, Player.damage)
             net.server.send(self.pid, {'t': 'hit_player', 'dmg': int(amount), 'sx': round(sx, 1),
-                                       'kb': kb, 'ign': bool(ignore_invulnerability)})
+                                       'kb': kb, 'ign': bool(ignore_invulnerability),
+                                       'eid': net.obj_to_id.get(attacker)})
             return True
         return False
 
@@ -196,7 +197,7 @@ class RemotePlayer(Sprite):
         font = fonts.text_font(BAR['tag']['font_size'])
         txt = font.render(self.player_name, True, self.tag_color)
         sh = font.render(self.player_name, True, tuple(BAR['tag']['shadow']))
-        surf = pygame.Surface((txt.get_width() + 2, txt.get_height() + 2), pygame.SRCALPHA)
+        surf = gfx.new((txt.get_width() + 2, txt.get_height() + 2))
         surf.blit(sh, (1, 2))
         surf.blit(txt, (0, 0))
         self._tag_surf = surf
@@ -208,7 +209,7 @@ class RemotePlayer(Sprite):
         gap = 4
         cw = sk.get_width() + gap + ctxt.get_width() + 2
         ch = max(sk.get_height(), ctxt.get_height() + 2)
-        csurf = pygame.Surface((cw, ch), pygame.SRCALPHA)
+        csurf = gfx.new((cw, ch))
         csurf.blit(sk, (0, (ch - sk.get_height()) // 2))
         csurf.blit(csh, (sk.get_width() + gap + 1, (ch - ctxt.get_height()) // 2 + 1))
         csurf.blit(ctxt, (sk.get_width() + gap, (ch - ctxt.get_height()) // 2))
@@ -472,4 +473,4 @@ class RemotePlayer(Sprite):
                 if i % every == 0 and lighting is not None:
                     light = lighting.color_at(px, py)
                 dx, dy = game.to_display(px - grow, py - grow, snap=True)
-                screen.fill(shade(color, light), pygame.Rect(dx, dy, size * (1 + 2 * grow), size * (1 + 2 * grow)))
+                screen.fill(shade(color, light), gfx.Rect(dx, dy, size * (1 + 2 * grow), size * (1 + 2 * grow)))

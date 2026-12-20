@@ -1,5 +1,5 @@
 {
-    "version": "0.0.13",
+    "version": "0.0.14",
     "user_folder": "Mining Gems",
     "window": {
         "width": 1280,
@@ -49,8 +49,9 @@
             "ui_volume": 100
         },
         "particle_levels": {"off": 0, "low": 0.35, "medium": 0.7, "high": 1.0},
-        "key_scopes": {"inventory_toss": "inventory", "inventory": "all", "pause": "all", "hotbar_1": "all", "hotbar_2": "all", "hotbar_3": "all", "hotbar_4": "all", "hotbar_5": "all", "hotbar_6": "all", "hotbar_7": "all", "hotbar_8": "all", "hotbar_9": "all"},
-        "rebindable": ["left", "right", "jump", "down", "sneak", "sprint", "dash", "inventory", "interact", "chat", "cycle_item", "inventory_toss", "pause", "skip_tutorial", "screenshot", "fullscreen", "debug", "hotbar_1", "hotbar_2", "hotbar_3", "hotbar_4", "hotbar_5", "hotbar_6", "hotbar_7", "hotbar_8", "hotbar_9"]
+        "key_scopes": {"inventory_toss": "inventory", "player_list": "lan", "skip_tutorial": "solo", "inventory": "all", "pause": "all", "hotbar_1": "all", "hotbar_2": "all", "hotbar_3": "all", "hotbar_4": "all", "hotbar_5": "all", "hotbar_6": "all", "hotbar_7": "all", "hotbar_8": "all", "hotbar_9": "all"},
+        "scope_parents": {"lan": "game", "solo": "game"},
+        "rebindable": ["left", "right", "jump", "down", "sneak", "sprint", "dash", "inventory", "interact", "chat", "player_list", "cycle_item", "inventory_toss", "pause", "skip_tutorial", "screenshot", "fullscreen", "debug", "hotbar_1", "hotbar_2", "hotbar_3", "hotbar_4", "hotbar_5", "hotbar_6", "hotbar_7", "hotbar_8", "hotbar_9"]
     },
     "inventory": {
         "size": 36,
@@ -177,7 +178,8 @@
         "evaporate": 3,
         "flow": 3,
         "max_steps": 2,
-        "chunk_cache": 160
+        "chunk_cache": 160,
+        "escape": {"radius": 10, "interval": 0.3}
     },
     "blood": {
         "particles": "blood",
@@ -208,6 +210,8 @@
         "slash_z": 7,
         "debug_cone": {"steps": 12, "width": 1, "color": [120, 200, 255], "active_color": [255, 90, 90]},
         "telegraph": {"windup": 0.45, "lunge": 1.2, "color": [255, 226, 120, 150], "pulse": 16, "shake": 1},
+        "projectile_parry": {"enabled": true, "tag": "deflectable", "window": 0.12, "aim_margin": 8, "speed": 1.2, "min_speed": 260, "particles": "crit", "particle_count": 6, "sound": "hit", "hit_stop": 0.05, "net_reach": 4},
+        "melee_parry": {"enabled": true, "window": 0.12, "reach": 3.0, "cone_margin": 25, "particles": "parry_spark", "sound": "parry", "hit_stop": 0.14, "shake": {"intensity": 2.5, "duration": 0.18, "decay": true}, "ring": {"radius": [3, 11], "width": 1, "time": 0.24, "colors": [[255, 255, 255], [255, 226, 120]], "z": 8}, "light": {"radius": 48, "color": [255, 240, 200], "intensity": 0.9, "falloff": 1.5}},
         "damage_numbers": {
             "font_size": 20,
             "enemy_color": [255, 70, 60],
@@ -347,6 +351,7 @@
         "ping_interval": 2.0,
         "timeout": 12.0,
         "connect_timeout": 5.0,
+        "welcome_timeout": 15.0,
         "interp_delay": 0.06,
         "snap_distance": 160,
         "boss_hp_scale": {"1": 1.0, "2": 1.5, "3": 2.0, "4": 2.5},
@@ -407,6 +412,9 @@
             "max_mod_size": 67108864,
             "max_total": 268435456,
             "beacon_names": 6,
+            "author_max": 40,
+            "description_max": 300,
+            "languages_max": 8,
             "ignore_dirs": ["__pycache__", "__MACOSX", ".git"],
             "ignore_files": [".DS_Store", "Thumbs.db", "desktop.ini"],
             "ignore_ext": [".pyc", ".pyo"]
@@ -453,6 +461,7 @@
         "chat": ["t"],
         "cycle_item": ["q"], "inventory_toss": ["q"],
         "skip_tutorial": ["tab"],
+        "player_list": ["tab"],
         "cancel": ["escape"],
         "confirm": ["return", "enter"],
         "menu_up": ["w", "up"],

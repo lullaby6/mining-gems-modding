@@ -253,7 +253,7 @@ class LostMiner(Miner):
 
         # Call Walker.update (not Miner.update, which hardcodes scene.player!)
         super(Miner, self).update()
-        if self.dying is None and not self.destroyed:
+        if self.dying is None and not self.destroyed and not self.in_harm():
             self.update_dig(dt)
 
     def chase(self, dt):

@@ -28,6 +28,7 @@ class Walker(Chaser, Living, PlatformerBody):
         self.leaps = {}
         self.climb_ignore = 0.0
         self._jump_entries = None
+        self.escape_to, self.escape_timer = None, 0.0
 
     def on_knockback(self, seconds):
         self.stun(seconds)
@@ -93,7 +94,10 @@ class Walker(Chaser, Living, PlatformerBody):
 
     def jump_entries(self):
         if self._jump_entries is None:
-            self._jump_entries = tuple(zip(jumps.starts(self.outer_rect[2]), self.jump_table()))
+            entries = tuple(zip(jumps.starts(self.outer_rect[2]), self.jump_table()))
+            if not entries:
+                return ()  # no gravity yet (not in a scene): try again once it is
+            self._jump_entries = entries
         return self._jump_entries
 
     def jump_moves(self, node, skip=()):
@@ -192,7 +196,7 @@ class Walker(Chaser, Living, PlatformerBody):
                 i = path.index(here)
                 if i + 1 < len(path):
                     return self.step_to(path[i + 1])
-            elif not self.on_ground and not self.swimming():
+            elif not self.on_ground and not self.swimming() and self.climb_spec() is None:
                 return None
             else:
                 self.repath = 0
@@ -215,12 +219,53 @@ class Walker(Chaser, Living, PlatformerBody):
         self.velocity = (math.copysign(speed, dx), self.velocity[1])
         return True
 
+    def in_harm(self):
+        return self.ai.get('swims') and self.liquid is not None and bool(self.liquid.get('damage'))
+
+    def escape_tile(self):
+        # nearest tile it can stand on outside a harmful liquid (lava), searching through open tiles: the A* can't
+        # start inside one, so without this it would just sink
+        start, radius = self.cell(), config.LIQUIDS['escape']['radius']
+        solid, seen, queue = self.world.is_solid, {start}, [start]
+        for node in queue:
+            x, y = node
+            if node != start and self.standable(x, y):
+                return node
+            for nx, ny in ((x + 1, y), (x - 1, y), (x, y - 1), (x, y + 1)):
+                if (nx, ny) not in seen and abs(nx - start[0]) <= radius and abs(ny - start[1]) <= radius \
+                        and not solid(nx, ny):
+                    seen.add((nx, ny))
+                    queue.append((nx, ny))
+        return None
+
+    def update_escape(self, dt):
+        if not self.in_harm():
+            self.escape_to = None
+            return False
+        self.escape_timer -= dt
+        if self.escape_timer <= 0:
+            self.escape_timer = config.LIQUIDS['escape']['interval']
+            self.escape_to = self.escape_tile()
+        self.up = True
+        if self.escape_to is None:
+            self.move(dt, self.facing)
+            return True
+        dx = self.world.tile_center(*self.escape_to)[0] - self.center_x
+        self.move(dt, 0 if abs(dx) <= self.ai['arrive'] else 1 if dx > 0 else -1)
+        return True
+
     def update_walk(self, dt, player, distance):
         if getattr(self, 'stunned', 0.0) > 0:
+            return
+        if self.update_escape(dt):
             return
         if self.windup is not None:
             self.move(dt, 0)
             self.face(1 if player is not None and player.center_x >= self.center_x else -1)
+            if not self.on_ground and self.climb_spec() is not None:
+                # winding up on a vine or ladder: it holds on instead of sliding all the way down
+                self.velocity = (self.velocity[0], -self.gravity * dt / 2)
+                self.fall_start = None
             return
         if self.update_leap(dt):
             return
@@ -243,8 +288,8 @@ class Walker(Chaser, Living, PlatformerBody):
         direction = 0 if abs(dx) <= self.ai['arrive'] else 1 if dx > 0 else -1
         self.up = rise >= 1 or (self.center_y - target_y) / config.TILE >= self.ai['swim_up']
         climb = self.climb_spec()
-        if climb is not None and (not self.on_ground or rise >= 1):
-            self.climb_move(dt, climb, direction, rise, self.world.to_tile(target_x, target_y))
+        if climb is not None and (not self.on_ground or rise >= 1) and not (leap is not None and self.on_ground):
+            self.climb_move(dt, climb, direction, rise, self.world.to_tile(target_x, target_y), gap)
             return
         jump, hop = False, None
         if leap is not None and self.on_ground and direction:
@@ -276,10 +321,17 @@ class Walker(Chaser, Living, PlatformerBody):
             return None
         return self.world.climb_at(*self.outer_rect)
 
-    def climb_move(self, dt, climb, direction, rise, target):
-        # on a vine or ladder: up or down toward the next tile of the path, holding on (no gravity) otherwise; leaving
-        # it at the top for a ledge is a jump, like the player's top jump
+    def climb_move(self, dt, climb, direction, rise, target, gap=False):
+        # on a vine or ladder: up or down toward the next tile of the path; leaving it at the top for a ledge is a
+        # jump, like the player's top jump, and so is crossing a gap to the side (steered like a jump move)
         self.move(dt, direction)
+        if gap and direction:
+            self.climb_ignore = config.JUMPS['climb_ignore']
+            self.leap_to, self.leap_air = target, False
+            self.velocity = (direction * self.leap_speed(), -self.jump_speed)
+            self.on_jump() if hasattr(self, 'on_jump') else None
+            self.fall_start = None
+            return
         if rise >= 1 and not self.climbable(*target):
             self.climb_ignore = config.JUMPS['climb_ignore']
             vy = -self.jump_speed
@@ -289,6 +341,10 @@ class Walker(Chaser, Living, PlatformerBody):
         elif rise <= -1:
             vy = climb['down_speed']
         else:
-            vy = 0.0
+            # a step to the side: feet level with the bottom of the target row first (coming down a ladder in a
+            # shaft, the body is still between the walls when the feet reach the tunnel), then hold on
+            x, y, w, h = self.outer_rect
+            off = (target[1] + 1) * config.TILE - (y + h)
+            vy = max(-climb['up_speed'], min(climb['down_speed'], off / dt)) if dt > 0 else 0.0
         self.velocity = (self.velocity[0], vy - self.gravity * dt / 2)
         self.fall_start = None

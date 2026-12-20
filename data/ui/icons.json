@@ -50,5 +50,6 @@
     "prev": {"icon": "chevron-left"},
     "next": {"icon": "chevron-right"},
     "close": {"icon": "close"},
-    "download": {"icon": "download"}
+    "download": {"icon": "download"},
+    "shield": {"icon": "shield"}
 }

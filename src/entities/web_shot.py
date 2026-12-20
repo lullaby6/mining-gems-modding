@@ -1,14 +1,13 @@
 import math, random
-import pygame
-from engine import Sprite
+from engine import Sprite, gfx
 from src import audio, config
 
 
 def ball(d):
     r = d.radius
-    surf = pygame.Surface((r * 2, r * 2), pygame.SRCALPHA)
-    pygame.draw.circle(surf, tuple(d.outline), (r, r), r)
-    pygame.draw.circle(surf, tuple(d.color), (r, r), r - 1)
+    surf = gfx.new((r * 2, r * 2))
+    gfx.circle(surf, tuple(d.outline), (r, r), r)
+    gfx.circle(surf, tuple(d.color), (r, r), r - 1)
     return surf
 
 

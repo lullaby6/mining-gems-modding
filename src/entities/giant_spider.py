@@ -82,9 +82,9 @@ class GiantSpider(WallSpider):
     def hit(self, player, damage, knockback):
         # a RemotePlayer has no damage(): the host tells its client
         if hasattr(player, 'damage'):
-            return player.damage(damage, self.center_x, knockback)
+            return player.damage(damage, self.center_x, knockback, attacker=self)
         if getattr(self.scene, 'net', None) is not None and self.scene.net.is_host:
-            self.scene.net.server.send(player.pid, {'t': 'hit_player', 'dmg': damage,
+            self.scene.net.server.send(player.pid, {'t': 'hit_player', 'dmg': damage, 'eid': self.scene.net.obj_to_id.get(self),
                                                     'sx': round(self.center_x, 1), 'kb': list(knockback)})
             return True
         return False

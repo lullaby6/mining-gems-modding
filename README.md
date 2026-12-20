@@ -6,6 +6,8 @@ Mods live in the `mods/` folder next to the game executable (or in the project r
 
 Reference repository: https://github.com/lullaby6/mining-gems-modding — browse all vanilla `data/` configs, `src/` scripts, example mods, language files, and asset/sound paths to see how base game features work.
 
+Engine reference: [ENGINE.md](ENGINE.md) documents the part of the game's engine that mod scripts use (`GameObject`, `Sprite`, scene, camera, input, world/tiles, lighting, particles, drawing, timers, the `engine.gfx` / `mixer` / `system` facades). The engine's source is not public, but it ships inside the game, so mods can `import engine`.
+
 > Note: in LAN multiplayer everyone plays with the host world's gameplay mods. A player who lacks a mod (or has a different version) is asked to download it when joining; downloads go to `lan_mods/` and can be installed or deleted from the Mods browser. Language packs are not synced. Mods may contain Python scripts, so players only download them from hosts they trust.
 
 ## Folder or `.zip` layout
@@ -63,7 +65,7 @@ Players can drop a `.zip` file straight into `mods/` without extracting it — J
     "name": "Bloody Dagger",
     "author": "YourName",
     "version": "1.0.0",
-    "game_version": "0.0.13",
+    "game_version": "0.0.14",
     "description": "Adds a crimson dagger that can make enemies bleed."
 }
 ```
@@ -178,7 +180,7 @@ If you want to see how any vanilla item, block, liquid, structure, or enemy work
 ### Definition hooks (attached via `"script"` in JSON)
 
 - **Items**:
-  - `on_image(item, surface)` -> return a modified `pygame.Surface` (e.g. using `art.tint_surface(surface, (220, 34, 34), 0.8)`).
+  - `on_image(item, surface)` -> return a modified image (e.g. using `art.tint_surface(surface, (220, 34, 34), 0.8)`). Don't import pygame in mods: draw with the engine's `engine.gfx` facade (`gfx.new`, `gfx.rect`, `gfx.scale`, `gfx.flip`...), so mods keep working if the engine changes backend.
   - `on_hit(item, attacker, target, damage, crit)` -> runs when a melee hit lands.
   - `on_use(item, player)` / `on_primary(item, player)` / `on_select(item, player, slot)` / `trajectory_spec(item, player)`.
   - `on_charm_update(item, player, dt)` / `on_charm_damaged(item, player, amount)` / `charm_overlay(item, player)`.
@@ -216,7 +218,7 @@ All registered listeners are cleared automatically when switching worlds or retu
 Available global hooks:
 - **World & scene**: `world_generated(world, seed)`, `game_start(scene)`, `game_update(scene, dt)`, `entity_spawned(scene, entity)`, `lan_chat(scene, pid, name, text)`
 - **Blocks**: `block_mined(scene, block, tx, ty, player)`, `block_placed(scene, block, tx, ty, player)`
-- **Combat & entities**: `before_damage(ctx, victim)` *(modify)*, `after_damage(victim, amount, source_x, crit)`, `entity_killed(victim, scene)`, `melee_hit(attacker, item, target, amount, crit)`, `projectile_hit(proj, target, amount, crit)`
+- **Combat & entities**: `before_damage(ctx, victim)` *(modify)*, `after_damage(victim, amount, source_x, crit)`, `entity_killed(victim, scene)`, `melee_hit(attacker, item, target, amount, crit)`, `projectile_hit(proj, target, amount, crit)`, `player_parry(player, attacker, scene)` (experimental melee parry: a swing toward an enemy cancelled its blow), `projectile_parried(attacker, projectile, scene)` (a player's swing knocked an enemy arrow away)
 - **Player**: `player_update(player, dt)`, `player_jump(player)`, `player_land(player, height)`, `player_hurt(player, amount)`, `player_kill(player, victim, scene)`, `player_death(player)`, `player_revived(player, reviver)`, `player_pickup(player, item_id, count)`, `player_stat(value, player, stat)` *(modify: `'damage'`, `'mining_speed'`, `'crit_chance'`, `'invulnerability'`, `'knockback_stun'`)*
 - **Loot & economy**: `loot_rolled(items, table, depth)` *(modify)*, `shop_stock(offers, seller)` *(modify)*, `shop_buy(player, seller, offer)`, `shop_sell(player, seller, item_id, count, earned)`
 - **Bosses & temples**: `boss_start(scene, boss, biome)`, `boss_defeated(scene, boss, biome)`, `temple_start(scene, raid)`, `temple_cleared(scene, raid)`
@@ -265,4 +267,5 @@ def on_hit(item, attacker, target, damage, crit):
 
 - `mods/bloody_dagger/`: adds the Bloody Dagger by reusing `item/dagger.png` with a red tint in Python, adds a chance to inflict bleeding (extra blood particles, slow, and damage over time) on melee and thrown hits, and patches the cave seller so you can buy it in a run.
 - `mods/greed_charm/`: adds a custom-sprited charm (`assets/images/item/charms/greed.png`) using `src/mod.py` + the generic `player_kill` hook (`hooks.on('player_kill', ...)`) and declarative `desc_vars` / `tooltip_stats` in JSON so enemies defeated by a player wearing the charm have a small chance to drop an extra coin.
+- `mods/signal_flare/`: adds the Signal Flare, a throwable that sticks where it lands and lights up the cave. Its entity (`src/entities/signal_flare.py`) is a `Sprite` built directly on the engine API (own flight, block collision, `light`, particles, `draw_hires`), reuses the base `throwable` script for aiming and multiplayer, and adds its own particle preset in `data/particles/`. See [ENGINE.md](ENGINE.md).
 - `mods/polish_lang/`: a pure language-pack mod that adds full Polish (`Polski`) translations to **Options -> Language**.

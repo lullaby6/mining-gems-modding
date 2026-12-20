@@ -1,6 +1,7 @@
 import math, random
-import pygame, pymunk
+import pymunk
 from src import art, audio, config
+from engine import gfx
 
 
 class Grapple:
@@ -242,4 +243,4 @@ class Grapple:
                 if i % every == 0 and lighting is not None:
                     light = lighting.color_at(px, py)
                 dx, dy = game.to_display(px - grow, py - grow, snap=True)
-                screen.fill(shade(color, light), pygame.Rect(dx, dy, size * (1 + 2 * grow), size * (1 + 2 * grow)))
+                screen.fill(shade(color, light), gfx.Rect(dx, dy, size * (1 + 2 * grow), size * (1 + 2 * grow)))

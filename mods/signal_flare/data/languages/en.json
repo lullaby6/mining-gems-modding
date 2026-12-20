@@ -1,0 +1,6 @@
+{
+    "items": {
+        "signal_flare": "Signal Flare",
+        "signal_flare.description": "Throw it: it sticks where it lands and lights up the cave in red for {time} seconds."
+    }
+}

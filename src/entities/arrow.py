@@ -1,6 +1,7 @@
 import math, random
 from engine import Sprite, move_towards
 from src import art, audio, config, hooks
+from src.entities import melee
 
 
 class Arrow(Sprite):
@@ -159,6 +160,24 @@ class Arrow(Sprite):
         self.vy = -random.uniform(*b['lift'])
         self.gravity_scale, self.harmless, self.age = b['gravity_scale'], True, 0.0
         audio.play_for(d, 'bounce', self.center_x, self.center_y)
+
+    def deflect(self, attacker, angle):
+        # parried (combat.projectile_parry): flies off where the swing pointed, a bit faster, and now it's the attacker's, so it
+        # only hurts creatures (and its owner can pick it up once it sticks)
+        if self.stuck is not None or self.host is not None or self.spent or self.harmless:
+            return False
+        p = config.COMBAT['projectile_parry']
+        speed = max(p['min_speed'], math.hypot(self.vx, self.vy) * p['speed'])
+        self.vx, self.vy = math.cos(angle) * speed, math.sin(angle) * speed
+        self.owner, self.age = attacker, 0.0
+        self.point()
+        scene = self.scene
+        melee.parry_fx(scene, self.center_x, self.center_y)
+        if getattr(scene, 'is_net_host', lambda: False)():
+            scene.net.server.broadcast({'t': 'fx', 'k': 'parry', 'x': round(self.center_x, 1),
+                                        'y': round(self.center_y, 1)})
+        hooks.emit('projectile_parried', attacker, self, scene)
+        return True
 
     def stick_in(self, host):
         # it stays stuck in the creature, `in_creature.depth` px in, until `in_creature.time` or the creature dies

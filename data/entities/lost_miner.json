@@ -75,7 +75,7 @@
         "swing": {"from": -70, "range": 110}
     },
     "hire": {
-        "price": [10, 22],
+        "price": [10, 15],
         "talk_range": 3.5,
         "follow_distance": 3.0,
         "attack_range": 8.0,

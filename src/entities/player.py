@@ -1,6 +1,5 @@
 import math, random
-import pygame
-from engine import PlatformerBody
+from engine import PlatformerBody, gfx
 from src import art, audio, config, content, fx, hooks, settings
 from src.entities.entity import entity_image
 from src.entities import melee
@@ -80,6 +79,8 @@ class Player(Living, PlatformerBody):
         self.attack_anim = 0.0
         self.attack_swing_time = 0.01
         self.swing_angle = 0.0
+        self.parry_time, self.parried = 0.0, set()
+        self.held_blows = []   # enemy blows waiting combat.melee_parry.window seconds: a swing back parries them
         self.enemy = None
         self.base_run_speed = self.run_speed
         self.sneaking = False
@@ -551,6 +552,7 @@ class Player(Living, PlatformerBody):
             self.update_dying(dt)
             return
         self.update_hurt(dt)
+        self.update_held_blows(dt)
         self.update_liquid(dt)
         self.update_swim(dt)
         self.update_breath(dt)
@@ -571,10 +573,12 @@ class Player(Living, PlatformerBody):
         self.update_held_fire(dt)
         hooks.emit('player_update', self, dt)
         if self.hang is not None:
-            self.target, self.mining, self.mine_progress = None, None, 0.0
+            self.stop_mining()
+            self.target = None
             return
         if self.update_attack(dt):
-            self.target, self.mining, self.mine_progress = None, None, 0.0
+            self.stop_mining()
+            self.target = None
             return
         self.update_target()
         if not self.holding_tool:
@@ -843,9 +847,12 @@ class Player(Living, PlatformerBody):
             self.gravity_scale = self.definition.get('gravity_scale', 1.0)
         self.vine_jump = None
         self.climb_ignore = 0.0
-        self.target, self.mining, self.mine_progress = None, None, 0.0
+        self.stop_mining()
+        self.target = None
         self.place_repeat = 0.0
         self.wheel = None
+        self.parry_time, self.parried = 0.0, set()
+        self.held_blows = []
         self.fall_start = None
         self.dash_time = 0.0
         self.dash_dir = (0, 0)
@@ -1091,11 +1098,55 @@ class Player(Living, PlatformerBody):
     def update_attack(self, dt):
         self.attack_timer -= dt
         self.attack_anim = max(0.0, self.attack_anim - dt)
+        self.update_parry(dt)
         self.enemy = self.hovered_enemy() if self.tool is not None else None
-        if self.enemy is None:
+        if self.enemy is None and (self.tool is None or self.hovered_shot() is None):
             return False
         self.swing_at()
         return True
+
+    def hovered_shot(self):
+        # an enemy's arrow under the mouse and within reach: clicking it swings at it (parry)
+        if not melee.PROJECTILE_PARRY['enabled']:
+            return None
+        mx, my = self.game.input.mouse_world
+        margin = melee.PROJECTILE_PARRY['aim_margin']
+        reach = max(self.reach, self.tool.attack['reach'] * config.TILE * self._charm_attack_reach)
+        client = self.scene.is_net_client()
+        for o in list(self.scene.game_objects.values()):
+            if melee.PROJECTILE_PARRY['tag'] not in o.tags or o.destroyed:
+                continue
+            if not client and not melee.can_parry(self, o):
+                continue
+            if not (o.x - margin <= mx <= o.x + o.width + margin and o.y - margin <= my <= o.y + o.height + margin):
+                continue
+            if math.hypot(o.center_x - self.center_x, o.center_y - self.center_y) > reach + margin:
+                continue
+            return o
+        return None
+
+    def update_parry(self, dt):
+        # while the swing lasts (combat.projectile_parry.window), an enemy's arrow inside its cone is knocked away where it
+        # points; a LAN client asks the host, which owns the arrows
+        if self.parry_time <= 0 or self.tool is None:
+            return
+        self.parry_time -= dt
+        attack = self.tool.attack
+        reach = attack['reach'] * config.TILE * self._charm_attack_reach
+        shots = [o for o in melee.parry_targets(self, self.swing_angle, reach, math.radians(attack['cone']) / 2)
+                 if o not in self.parried]
+        if not shots:
+            return
+        self.parried.update(shots)
+        if self.scene.is_net_client():
+            eids = [o.net_id for o in shots if hasattr(o, 'net_id')]
+            if eids:
+                self.scene.net_send({'t': 'parry', 'eids': eids, 'a': round(self.swing_angle, 3)})
+            return
+        if any(melee.can_parry(self, o) and o.deflect(self, self.swing_angle) for o in shots):
+            fx.hit_stop(self.game, melee.PROJECTILE_PARRY['hit_stop'])
+            if self.tool.get('hit_shake'):
+                fx.shake(self.game.camera, **self.tool.hit_shake)
 
     def swing_at(self):
         if self.tool is None or not self.using_mouse() or self.attack_timer > 0:
@@ -1107,7 +1158,10 @@ class Player(Living, PlatformerBody):
         mx, my = self.game.input.mouse_world
         self.face(1 if mx >= self.center_x else -1)
         self.swing_angle = self.aim_angle()
-        enemies = [o for o in self.scene.game_objects.values() if 'enemy' in o.tags]
+        self.parry_time, self.parried = melee.PROJECTILE_PARRY['window'] if melee.PROJECTILE_PARRY['enabled'] else 0.0, set()
+        self.update_parry(0.0)
+        parried = self.parry_blows(self.swing_angle, math.radians(tool.attack['cone']) / 2) if self.held_blows else ()
+        enemies = [o for o in self.scene.game_objects.values() if 'enemy' in o.tags and o not in parried]
         damage = round(tool.damage * self.damage_factor())
         if self.scene.is_net_client():
             attack = tool.attack
@@ -1238,6 +1292,51 @@ class Player(Living, PlatformerBody):
         for block in self.world.overlap_blocks(*self.outer_rect):
             block.call('on_overlap', self, dt)
 
+    def damage(self, amount, source_x=None, knockback=None, ignore_invulnerability=False, crit=False, attacker=None):
+        # melee parry (experimental, combat.melee_parry): an enemy's blow from close up waits `window` seconds
+        # before it hurts; swinging back at that enemy in that time cancels both (Player.parry_blows)
+        if self.holds_blow(attacker, ignore_invulnerability):
+            if all(b[1] is not attacker for b in self.held_blows):
+                self.held_blows.append([melee.MELEE_PARRY['window'], attacker, amount, source_x, knockback, crit])
+            return True
+        return super().damage(amount, source_x, knockback, ignore_invulnerability, crit, attacker)
+
+    def holds_blow(self, attacker, ignore_invulnerability):
+        p = melee.MELEE_PARRY
+        if not p['enabled'] or attacker is None or ignore_invulnerability or self.tool is None:
+            return False
+        if self.dead or self.destroyed or self.invulnerable > 0 or 'enemy' not in getattr(attacker, 'tags', ()):
+            return False
+        reach = p['reach'] * config.TILE
+        return math.hypot(attacker.center_x - self.center_x, attacker.center_y - self.center_y) <= reach
+
+    def update_held_blows(self, dt):
+        for blow in list(self.held_blows):
+            blow[0] -= dt
+            if blow[0] <= 0 and blow in self.held_blows:
+                self.held_blows.remove(blow)
+                _, attacker, amount, sx, kb, crit = blow
+                super().damage(amount, sx, kb, False, crit, attacker)
+
+    def parry_blows(self, angle, half):
+        # the held blows whose enemy is in the swing's direction: both attacks cancel out
+        parried = []
+        for blow in list(self.held_blows):
+            attacker = blow[1]
+            if melee.faces(self, angle, half, attacker):
+                self.held_blows.remove(blow)
+                parried.append(attacker)
+        for attacker in parried:
+            x, y = (self.center_x + attacker.center_x) / 2, (self.center_y + attacker.center_y) / 2
+            melee.melee_parry_fx(self.scene, x, y)
+            if self.scene.is_net_client():
+                self.scene.net_send({'t': 'melee_parry', 'x': round(x, 1), 'y': round(y, 1)})
+            elif getattr(self.scene, 'net', None) is not None and self.scene.net.is_host:
+                self.scene.net.server.broadcast({'t': 'fx', 'k': 'melee_parry', 'x': round(x, 1), 'y': round(y, 1)})
+            self.game.emit('player_parried', attacker)
+            hooks.emit('player_parry', self, attacker, self.scene)
+        return parried
+
     def on_damaged(self, amount):
         self.reviving = None
         feedback, cam = self.definition.hurt_feedback, self.game.camera
@@ -1320,17 +1419,53 @@ class Player(Living, PlatformerBody):
         return hooks.modify('player_stat', rate * self.effects.factor('mining_speed') * self._charm_mining_speed,
                             self, 'mining_speed')
 
+    def stop_mining(self):
+        # a block left half mined keeps its cracks (World.cracked) and picks up from there next time
+        tile, progress = self.mining, self.mine_progress
+        self.mining, self.mine_progress = None, 0.0
+        if tile is None or progress <= 0 or getattr(self, 'world', None) is None:
+            return
+        if self.world.crack(*tile, progress):
+            # in LAN everyone sees the cracks: the host keeps them (and saves them) and tells the rest
+            msg = {'t': 'crack', 'tx': tile[0], 'ty': tile[1], 'p': round(progress, 3)}
+            scene = self.scene
+            if scene is None or not hasattr(scene, 'is_net_client'):
+                return
+            if scene.is_net_client():
+                scene.net_send(msg)
+            elif scene.is_net_host():
+                scene.net.server.broadcast(msg)
+
+    def co_miners(self, tile):
+        # LAN teammates picking at this same block right now (their state says which tile and how far)
+        net = getattr(self.scene, 'net', None)
+        if net is None:
+            return []
+        return [rp for rp in net.remotes.values()
+                if not rp.dead and getattr(rp, 'mining_tile', None) == tile]
+
+    def crack_of(self, tile, block):
+        # what is left of an earlier try at this block (none if it is a different block now)
+        num, progress = self.world.cracked.pop(tile, (None, 0.0))
+        return progress if num == block.num else 0.0
+
     def update_mining(self, dt):
         world, tile = self.world, self.target
         block = world.block_at(*tile) if tile else None
         if not (block and self.using_mouse() and world.can_break(*tile)):
-            self.mining, self.mine_progress = None, 0.0
+            self.stop_mining()
             return
         if tile != self.mining:
-            self.mining, self.mine_progress = tile, 0.0
+            self.stop_mining()
+            self.mining, self.mine_progress = tile, self.crack_of(tile, block)
         cx, _ = world.tile_center(*tile)
         self.face(1 if cx >= self.center_x else -1)
-        self.mine_progress += dt * self.mine_rate(block)
+        others = self.co_miners(tile)
+        rate = self.mine_rate(block) * (1 + self.definition.coop_mining['per_player'] * len(others))
+        self.mine_progress += dt * rate
+        if others:
+            # everyone on the same block shares one progress: catch up with whoever is furthest along
+            self.mine_progress = max(self.mine_progress, max(o.mine_progress for o in others))
         strikes = self.strikes()
         self.swing += dt
         if self.mine_progress >= 1:
@@ -1360,9 +1495,22 @@ class Player(Living, PlatformerBody):
             hooks.emit('player_pickup', self, item_id, added)
         return added
 
+    def draw_cracked(self, screen, ox, oy):
+        world, t = self.world, config.TILE
+        stages = config.VISUALS['cracks']['stages']
+        for tile, (num, progress) in list(world.cracked.items()):
+            block = world.block_at(*tile)
+            if block is None or block.num != num:
+                del world.cracked[tile]     # broken or replaced since
+                continue
+            stage = min(stages, int(progress * (stages + 1)))
+            if stage > 0:
+                screen.blit(art.cracks(stage), (round(tile[0] * t - ox), round(tile[1] * t - oy)))
+
     def draw(self):
         game, t = self.game, config.TILE
         screen, ox, oy = game.screen, game._ox, game._oy
+        self.draw_cracked(screen, ox, oy)
         if self.target:
             tx, ty = self.target
             pos = (round(tx * t - ox), round(ty * t - oy))
@@ -1530,7 +1678,7 @@ class Player(Living, PlatformerBody):
             melee.draw_cone(screen, self.center_x, self.center_y, self.swing_angle if active else self.aim_angle(),
                             self.tool, ox, oy, active, reach_mult=self._charm_attack_reach)
         center = (round(self.center_x - ox), round(self.center_y - oy))
-        pygame.draw.circle(screen, config.VISUALS['debug_reach_color'], center, round(self.reach), 1)
+        gfx.circle(screen, config.VISUALS['debug_reach_color'], center, round(self.reach), 1)
         if self.target:
             tx, ty = self.world.tile_center(*self.target)
-            pygame.draw.line(screen, config.VISUALS['debug_reach_color'], center, (round(tx - ox), round(ty - oy)))
+            gfx.line(screen, config.VISUALS['debug_reach_color'], center, (round(tx - ox), round(ty - oy)))

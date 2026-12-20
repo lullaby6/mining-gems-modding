@@ -1,0 +1,23 @@
+{
+    "trade": {
+        "stock": {
+            "cave": {
+                "random": [
+                    {
+                        "weight": 3,
+                        "offers": [
+                            {
+                                "item": "signal_flare",
+                                "count": 4,
+                                "price": [
+                                    3,
+                                    5
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        }
+    }
+}

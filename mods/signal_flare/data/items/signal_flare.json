@@ -1,0 +1,44 @@
+{
+    "id": "signal_flare",
+    "name": "items.signal_flare",
+    "description": "items.signal_flare.description",
+    "tags": [
+        "throwable",
+        "uncommon",
+        "usable",
+        "light"
+    ],
+    "image": "item/dynamite.png",
+    "tint": [
+        255,
+        70,
+        50
+    ],
+    "tint_mix": 0.85,
+    "particle_color": [
+        255,
+        90,
+        60
+    ],
+    "category": "throwable",
+    "rarity": "uncommon",
+    "stack": 16,
+    "value": 2,
+    "throws": {
+        "entity": "thrown_signal_flare",
+        "time_per_tile": 0.05,
+        "flight_time": [
+            0.22,
+            0.6
+        ],
+        "max_speed": 500
+    },
+    "sounds": {
+        "pickup": "pickup",
+        "use": "swing"
+    },
+    "script": [
+        "throwable",
+        "signal_flare"
+    ]
+}

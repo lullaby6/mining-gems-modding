@@ -134,6 +134,10 @@ class Miner(Walker):
             self.dig, self.repath = None, 0
 
     def update_walk(self, dt, player, distance):
+        if self.update_escape(dt):
+            # getting out of lava comes before digging
+            self.dig = None
+            return
         if self.dig is not None:
             self.move(dt, 0)
             return

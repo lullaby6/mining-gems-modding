@@ -16,6 +16,8 @@ def table(w, h, run_speed, jump_speed, gravity, max_fall, max_drop):
     point (starts) and each horizontal distance dx (1..jumps.reach, to the right; mirrored for the left) a list of
     the tiles its body sweeps, in order and relative to the start tile, and the landings along the way as (tiles
     that must be clear, dy)."""
+    if gravity <= 0:
+        return []  # not in a scene yet: without gravity the simulated jump would never come down
     key = (w, h, round(run_speed), round(jump_speed), round(gravity), round(max_fall), max_drop)
     if key not in _tables:
         _tables[key] = [[_simulate(dx, start, w, h, run_speed, jump_speed, gravity, max_fall, max_drop)

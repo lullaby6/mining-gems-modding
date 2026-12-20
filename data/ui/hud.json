@@ -220,6 +220,7 @@
         "input_gap": 6,
         "input_padding_x": 10,
         "input_bg": [24, 15, 10, 238],
+        "selection": [150, 96, 40],
         "border_radius": 4,
         "bubble_above": 34,
         "bubble_width": 230,

@@ -1,0 +1,9 @@
+{
+    "ctrl": ["left ctrl", "right ctrl", "left meta", "right meta"],
+    "shift": ["left shift", "right shift"],
+    "select_all": "a",
+    "copy": "c",
+    "cut": "x",
+    "paste": "v",
+    "double_click": 0.35
+}

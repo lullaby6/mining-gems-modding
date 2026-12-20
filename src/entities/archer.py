@@ -21,6 +21,7 @@ class Archer(Walker):
         self.shot_timer = random.uniform(*bow['cooldown'])
         self.draw_timer = None
         self.aim = math.radians(bow['idle_angle'])
+        self.sight_left = 0.0
 
     def can_lunge(self, player, distance):
         return False
@@ -82,10 +83,16 @@ class Archer(Walker):
                   else getattr(scene, 'player', None))
         if target is not None and not target.dead and self.aware and getattr(self, 'stunned', 0.0) <= 0:
             visible, dist = self.in_range(target)
-            if visible:
+            # a moment of memory: losing sight for a frame (a ledge corner) doesn't send it walking again
+            self.sight_left = bow['sight_memory'] if visible else max(0.0, self.sight_left - dt)
+            # in the air it finishes the jump it started: stopping there drops it back under the ledge, where it
+            # can't see you, so it would jump again forever
+            if (visible or self.sight_left > 0) and self.on_ground and self.leap_to is None:
                 away = -1 if target.center_x >= self.center_x else 1
-                retreat = dist < bow['keep_distance'] and self.draw_timer is None and self.on_ground
-                self.move(dt, away if retreat and not self.touching_wall(away) else 0)
+                # backs off when you're too close, but never off a ledge or into a wall
+                retreat = (dist < bow['keep_distance'] and self.draw_timer is None
+                           and not self.touching_wall(away) and not self.over_gap(away))
+                self.move(dt, away if retreat else 0)
                 return
         super().update_walk(dt, player, distance)
 

@@ -1,12 +1,11 @@
-import pygame
-from engine import Sprite
+from engine import Sprite, gfx
 from src import art
 
 
 def entity_image(d):
     image = art.entity_custom_image(d, art.image(d.image))
     flip_x, flip_y = d.get('image_flip', [False, False])
-    return pygame.transform.flip(image, flip_x, flip_y) if flip_x or flip_y else image
+    return gfx.flip(image, flip_x, flip_y) if flip_x or flip_y else image
 
 
 class Entity(Sprite):

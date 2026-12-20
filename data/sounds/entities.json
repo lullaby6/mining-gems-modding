@@ -6,6 +6,7 @@
     "player_gasp": {"files": ["entities/player_gasp_1.ogg", "entities/player_gasp_2.ogg", "entities/player_gasp_3.ogg"], "volume": 0.5},
     "swing": {"files": ["entities/player_swing_1.ogg", "entities/player_swing_2.ogg", "entities/player_swing_3.ogg"], "volume": 0.35},
     "hit": {"files": ["entities/hit_1.ogg", "entities/hit_2.ogg", "entities/hit_3.ogg"], "volume": 0.55},
+    "parry": {"files": ["entities/parry_1.ogg", "entities/parry_2.ogg"], "volume": 0.7, "range": 18},
     "slime_hurt": {"volume": 0.4, "range": 18, "max_instances": 2, "files": ["entities/slime_hurt.ogg"]},
     "slime_death": {"volume": 0.4, "range": 18, "max_instances": 2, "files": ["entities/slime_death.ogg"]},
     "skeleton_rattle": {"files": ["entities/skeleton_rattle_1.ogg", "entities/skeleton_rattle_2.ogg", "entities/skeleton_rattle_3.ogg"], "volume": 0.45},

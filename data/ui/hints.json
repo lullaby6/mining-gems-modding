@@ -21,6 +21,14 @@
             "timeout": 6.0,
             "keys": ["jump"],
             "hint": ["left", "right"]
+        },
+        {
+            "id": "parry",
+            "icon": "shield",
+            "trigger": "event",
+            "event": "parried",
+            "timeout": 8.0,
+            "hint": []
         }
     ]
 }

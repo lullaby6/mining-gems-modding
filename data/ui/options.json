@@ -1,6 +1,11 @@
 {
     "z": 150,
-    "overlay_color": [12, 7, 4, 150],
+    "overlay_color": [
+        12,
+        7,
+        4,
+        150
+    ],
     "panel": {
         "width": 680,
         "padding_x": 40,
@@ -8,9 +13,20 @@
     },
     "title": {
         "font_size": 40,
-        "color": [255, 206, 92],
-        "shadow_color": [38, 20, 8],
-        "shadow_offset": [0, 5],
+        "color": [
+            255,
+            206,
+            92
+        ],
+        "shadow_color": [
+            38,
+            20,
+            8
+        ],
+        "shadow_offset": [
+            0,
+            5
+        ],
         "icon": "options",
         "icon_size": 30,
         "icon_gap": 16,
@@ -24,63 +40,287 @@
         "grid_gap_x": 16,
         "grid_gap_y": 12,
         "icon_size": 20,
-        "icon_color": [255, 214, 120],
+        "icon_color": [
+            255,
+            214,
+            120
+        ],
         "selected_icon": "check",
         "list": [
-            {"id": "gameplay", "icon": "gameplay", "rows": [
-                {"setting": "autojump", "type": "toggle"},
-                {"setting": "auto_tool", "type": "toggle"},
-                {"setting": "tutorial", "type": "toggle", "on_reset": ["tutorial_seen"]}
-            ]},
-            {"id": "video", "icon": "video", "rows": [
-                {"setting": "fullscreen", "type": "toggle"},
-                {"setting": "lighting", "type": "toggle"},
-                {"setting": "screen_shake", "type": "toggle"},
-                {"setting": "speed_zoom", "type": "toggle"},
-                {"setting": "particles", "type": "choice", "values": "particle_levels", "text": "options.level.{value}"},
-                {"setting": "ambient_particles", "type": "toggle"}
-            ]},
-            {"id": "audio", "icon": "audio", "rows": [
-                {"setting": "sound_volume", "type": "slider", "min": 0, "max": 100, "step": 5, "text": "options.percent"},
-                {"setting": "music_volume", "type": "slider", "min": 0, "max": 100, "step": 5, "text": "options.percent"},
-                {"setting": "ambient_volume", "type": "slider", "min": 0, "max": 100, "step": 5, "text": "options.percent"},
-                {"setting": "blocks_volume", "type": "slider", "min": 0, "max": 100, "step": 5, "text": "options.percent"},
-                {"setting": "entities_volume", "type": "slider", "min": 0, "max": 100, "step": 5, "text": "options.percent"},
-                {"setting": "items_volume", "type": "slider", "min": 0, "max": 100, "step": 5, "text": "options.percent"},
-                {"setting": "liquids_volume", "type": "slider", "min": 0, "max": 100, "step": 5, "text": "options.percent"},
-                {"setting": "ui_volume", "type": "slider", "min": 0, "max": 100, "step": 5, "text": "options.percent"}
-            ]},
-            {"id": "controls", "icon": "controls", "rows": "controls"},
-            {"id": "language", "icon": "language", "rows": "languages"}
+            {
+                "id": "gameplay",
+                "icon": "gameplay",
+                "rows": [
+                    {
+                        "setting": "autojump",
+                        "type": "toggle"
+                    },
+                    {
+                        "setting": "auto_tool",
+                        "type": "toggle"
+                    },
+                    {
+                        "setting": "tutorial",
+                        "type": "toggle",
+                        "on_reset": [
+                            "tutorial_seen"
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": "video",
+                "icon": "video",
+                "rows": [
+                    {
+                        "setting": "fullscreen",
+                        "type": "toggle"
+                    },
+                    {
+                        "setting": "lighting",
+                        "type": "toggle"
+                    },
+                    {
+                        "setting": "screen_shake",
+                        "type": "toggle"
+                    },
+                    {
+                        "setting": "speed_zoom",
+                        "type": "toggle"
+                    },
+                    {
+                        "setting": "particles",
+                        "type": "choice",
+                        "values": "particle_levels",
+                        "text": "options.level.{value}"
+                    },
+                    {
+                        "setting": "ambient_particles",
+                        "type": "toggle"
+                    }
+                ]
+            },
+            {
+                "id": "audio",
+                "icon": "audio",
+                "rows": [
+                    {
+                        "setting": "sound_volume",
+                        "type": "slider",
+                        "min": 0,
+                        "max": 100,
+                        "step": 5,
+                        "text": "options.percent"
+                    },
+                    {
+                        "setting": "music_volume",
+                        "type": "slider",
+                        "min": 0,
+                        "max": 100,
+                        "step": 5,
+                        "text": "options.percent"
+                    },
+                    {
+                        "setting": "ambient_volume",
+                        "type": "slider",
+                        "min": 0,
+                        "max": 100,
+                        "step": 5,
+                        "text": "options.percent"
+                    },
+                    {
+                        "setting": "blocks_volume",
+                        "type": "slider",
+                        "min": 0,
+                        "max": 100,
+                        "step": 5,
+                        "text": "options.percent"
+                    },
+                    {
+                        "setting": "entities_volume",
+                        "type": "slider",
+                        "min": 0,
+                        "max": 100,
+                        "step": 5,
+                        "text": "options.percent"
+                    },
+                    {
+                        "setting": "items_volume",
+                        "type": "slider",
+                        "min": 0,
+                        "max": 100,
+                        "step": 5,
+                        "text": "options.percent"
+                    },
+                    {
+                        "setting": "liquids_volume",
+                        "type": "slider",
+                        "min": 0,
+                        "max": 100,
+                        "step": 5,
+                        "text": "options.percent"
+                    },
+                    {
+                        "setting": "ui_volume",
+                        "type": "slider",
+                        "min": 0,
+                        "max": 100,
+                        "step": 5,
+                        "text": "options.percent"
+                    }
+                ]
+            },
+            {
+                "id": "controls",
+                "icon": "controls",
+                "rows": "controls"
+            },
+            {
+                "id": "language",
+                "icon": "language",
+                "rows": "languages"
+            }
         ]
     },
     "rows": {
         "font_size": 18,
-        "color": [255, 238, 212],
-        "shadow_color": [20, 12, 6],
-        "shadow_offset": [0, 2],
+        "color": [
+            255,
+            238,
+            212
+        ],
+        "shadow_color": [
+            20,
+            12,
+            6
+        ],
+        "shadow_offset": [
+            0,
+            2
+        ],
         "spacing": 48,
         "max": 8,
         "scroll_step": 48,
-        "waiting_color": [255, 214, 60],
+        "waiting_color": [
+            255,
+            214,
+            60
+        ],
         "scrollbar": {
             "width": 10,
             "gap": 14,
             "radius": 5,
-            "track_color": [30, 18, 10, 170],
-            "thumb_color": [150, 104, 56],
-            "thumb_hover_color": [196, 140, 76],
-            "thumb_drag_color": [255, 206, 92],
+            "track_color": [
+                30,
+                18,
+                10,
+                170
+            ],
+            "thumb_color": [
+                150,
+                104,
+                56
+            ],
+            "thumb_hover_color": [
+                196,
+                140,
+                76
+            ],
+            "thumb_drag_color": [
+                255,
+                206,
+                92
+            ],
             "min_thumb": 28
         }
     },
     "slider": {
-        "shade": [10, 6, 3, 150]
+        "shade": [
+            10,
+            6,
+            3,
+            150
+        ]
     },
     "back": {
         "icon": "back",
         "icon_size": 20,
-        "icon_color": [255, 214, 120],
+        "icon_color": [
+            255,
+            214,
+            120
+        ],
         "margin_top": 18
+    },
+    "conflict": {
+        "button": {
+            "color": [
+                116,
+                44,
+                34
+            ],
+            "hover_color": [
+                150,
+                58,
+                44
+            ],
+            "pressed_color": [
+                90,
+                34,
+                26
+            ],
+            "border_color": [
+                214,
+                84,
+                62
+            ],
+            "hover_border_color": [
+                255,
+                140,
+                110
+            ],
+            "font_color": [
+                255,
+                196,
+                180
+            ]
+        },
+        "toast": {
+            "z": 100,
+            "duration": 4.0,
+            "fade": 0.5,
+            "margin_top": 6,
+            "padding": [
+                12,
+                7
+            ],
+            "icon": "warning",
+            "icon_size": 18,
+            "icon_gap": 8,
+            "icon_color": [
+                255,
+                120,
+                100
+            ],
+            "title_size": 16,
+            "title_color": [
+                255,
+                150,
+                130
+            ],
+            "text_size": 14,
+            "text_color": [
+                255,
+                238,
+                212
+            ],
+            "shadow_color": [
+                0,
+                0,
+                0
+            ],
+            "line_gap": 4,
+            "sound": "ui_warning"
+        }
     }
 }

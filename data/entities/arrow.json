@@ -3,7 +3,7 @@
     "class": "Arrow",
     "script": "arrow",
     "name": "entities.arrow",
-    "tags": ["projectile", "no_flip"],
+    "tags": ["projectile", "no_flip", "deflectable"],
     "image": "item/arrow.png",
     "image_angle": 45,
     "size": [

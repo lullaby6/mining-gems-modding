@@ -32,6 +32,6 @@ def on_tick(block, scene, dt):
                 hit = world.block_at(tx, ty)
                 if hit is None or not hit.get('solid', True):
                     continue
-                if hit is block:
+                if hit.id == block.id:
                     fire(block, scene, tx, ty)
                 break

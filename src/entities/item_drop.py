@@ -1,6 +1,5 @@
 import math, random
-import pygame
-from engine import Sprite, lerp, move_towards
+from engine import Sprite, lerp, move_towards, gfx
 from src import art, audio, config, content, fx
 from src.world.liquids import apply_physics, dominant
 
@@ -148,8 +147,7 @@ class ItemDrop(Sprite):
         if not self.blinking():
             return
         if self.white is None:
-            mask = pygame.mask.from_surface(self.drawing_image_surface())
-            self.white = mask.to_surface(setcolor=(255, 255, 255, 255), unsetcolor=(0, 0, 0, 0))
+            self.white = gfx.silhouette(self.drawing_image_surface())
         self.white.set_alpha(round(D['despawn']['blink_alpha'] * self.image_alpha / 255))
         g = self.game
         self.game.screen.blit(self.white, (round(self.x + self.image_offset_x - g._ox),

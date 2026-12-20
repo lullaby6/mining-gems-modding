@@ -1,0 +1,54 @@
+{
+    "id": "parry_spark",
+    "tags": [
+        "combat",
+        "sparkle"
+    ],
+    "count": 16,
+    "shape": "square",
+    "size": [
+        1,
+        1.5
+    ],
+    "colors": [
+        [
+            255,
+            255,
+            255
+        ],
+        [
+            255,
+            240,
+            190
+        ],
+        [
+            255,
+            214,
+            110
+        ]
+    ],
+    "speed": [
+        70,
+        170
+    ],
+    "angle": [
+        0,
+        360
+    ],
+    "rotation": [
+        0,
+        90
+    ],
+    "spin": [
+        -540,
+        540
+    ],
+    "gravity": 120,
+    "drag": 2.4,
+    "life": [
+        0.25,
+        0.5
+    ],
+    "shrink": false,
+    "fade": true
+}
