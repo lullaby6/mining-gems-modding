@@ -324,7 +324,7 @@
         "missing_image_color": [255, 0, 255],
         "selection_color": [255, 255, 255, 230],
         "selection_corner": 5,
-        "cracks": {"image": "block/cracks.png", "stages": 6, "lines": 5, "step": 1.5, "turn": 0.7, "center_jitter": 1.5, "color": [18, 12, 8, 210], "seed": 11},
+        "cracks": {"image": "block/cracks.png", "stages": 6, "idle_alpha": 0.5, "lines": 5, "step": 1.5, "turn": 0.7, "center_jitter": 1.5, "color": [18, 12, 8, 210], "seed": 11},
         "mine_jitter": {"pixels": 1, "duration": 0.06},
         "rotate": {"upscale": 8, "step": 2},
         "sparkle_scan": 0.5,

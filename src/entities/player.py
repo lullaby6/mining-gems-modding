@@ -1497,7 +1497,7 @@ class Player(Living, PlatformerBody):
 
     def draw_cracked(self, screen, ox, oy):
         world, t = self.world, config.TILE
-        stages = config.VISUALS['cracks']['stages']
+        stages, alpha = config.VISUALS['cracks']['stages'], config.VISUALS['cracks']['idle_alpha']
         for tile, (num, progress) in list(world.cracked.items()):
             block = world.block_at(*tile)
             if block is None or block.num != num:
@@ -1505,7 +1505,7 @@ class Player(Living, PlatformerBody):
                 continue
             stage = min(stages, int(progress * (stages + 1)))
             if stage > 0:
-                screen.blit(art.cracks(stage), (round(tile[0] * t - ox), round(tile[1] * t - oy)))
+                screen.blit(art.cracks_faded(stage, alpha), (round(tile[0] * t - ox), round(tile[1] * t - oy)))
 
     def draw(self):
         game, t = self.game, config.TILE
