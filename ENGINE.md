@@ -357,6 +357,8 @@ Use these instead of pygame.
 
 **`engine.system`**: `ticks()` (ms since start), `get_clipboard()` / `set_clipboard(text)` (Unicode on every OS).
 
+**Events** that hooks such as `key_down(event, key)` or `mouse_down(event, key)` receive are `engine.Event`, the same on every backend: `event.key` is the key's name (`'a'`, `'left shift'`, the same as `key`), plus `event.pos`, `event.button`, `event.unicode` and `event.y` (mouse wheel). The window itself (`engine.window`) is the engine's business: mods don't need it.
+
 ## 17. Utilities
 
 From `engine`:
