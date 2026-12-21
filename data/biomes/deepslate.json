@@ -17,5 +17,6 @@
     "seller": [
         {"id": "deepslate_start", "depth": [10, 16], "greet": "biome"},
         {"id": "deepslate_mid", "depth": [220, 280]}
-    ]
+    ],
+    "fog": {"color": [70, 58, 96], "density": 0.18}
 }

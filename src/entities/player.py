@@ -31,6 +31,7 @@ def draw_held(screen, image, entity, hand_offset, angle, ox, oy, hide=None):
 
 
 WHEEL = config.load_data('ui/hud.json')['wheel']
+CYCLE = config.INVENTORY['hotbar']['cycle']
 
 class Player(Living, PlatformerBody):
     def __init__(self, definition, x, y, world=None):
@@ -276,7 +277,8 @@ class Player(Living, PlatformerBody):
         controls = config.CONTROLS
         for k in range(len(self.inventory.hotbar)):
             if any(inp.key_pressed(key) for key in controls.get(f'hotbar_{k + 1}', ())):
-                self.select(k)
+                if not (k == self.selected and self.cycle_slot(k)):
+                    self.select(k)
         if self.update_wheel(dt, inp, controls['cycle_item']):
             return
         self.place_repeat = max(0.0, self.place_repeat - dt)
@@ -307,6 +309,24 @@ class Player(Living, PlatformerBody):
     def usable(self, stack):
         item = content.items[stack['item']] if stack is not None else None
         return item is not None and (item.script is not None or bool(item.get('tool')))
+
+    def cyclable(self, stack):
+        # what the slot cycler moves: usable items, never the map nor one that's out (grappling hook, boomerang)
+        return self.usable(stack) and not stack.get('in_use') and not self.opens_map(stack)
+
+    def cycle_list(self, k):
+        # inventory slots of hotbar slot k's cycle (the hotbar slot first); empty if that slot holds something else
+        hand = self.inventory.hotbar_slot(k)
+        if not (CYCLE['enabled'] and settings.get('slot_cycler')) or (hand is not None and not self.cyclable(hand)):
+            return []
+        return self.inventory.cycle_slots(k, self.cyclable)
+
+    def cycle_slot(self, k):
+        # pressing the key of the slot that's already selected swaps it with the next usable item of its column
+        if not self.cycle_list(k) or not self.inventory.cycle(k, self.cyclable):
+            return False
+        audio.play(CYCLE['sound'])
+        return True
 
     def wheel_slots(self):
         return [k for k in range(len(self.inventory.hotbar)) if self.usable(self.inventory.hotbar_slot(k))]

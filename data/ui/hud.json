@@ -77,6 +77,18 @@
         "selected": {"noise": true, "color": [66, 45, 28, 240], "border_color": [255, 214, 96], "border_width": 3,
                      "border_radius": 3}
     },
+    "cycle": {
+        "z": 5,
+        "gap": 14,
+        "slot_size": 36,
+        "slot_gap": 3,
+        "icon_size": 22,
+        "count": {"font_size": 10, "color": [255, 255, 255], "shadow_color": [20, 12, 6], "margin": [3, 1]},
+        "slot": {"noise": true, "color": [28, 18, 11, 190], "border_color": [80, 55, 34], "border_width": 2,
+                 "border_radius": 3},
+        "next": {"noise": true, "color": [48, 33, 20, 220], "border_color": [176, 140, 76], "border_width": 2,
+                 "border_radius": 3}
+    },
     "held_info": {
         "z": 6,
         "gap": 10,

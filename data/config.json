@@ -30,12 +30,14 @@
             "disabled_mods": [],
             "fullscreen": false,
             "lighting": true,
+            "fog": true,
             "screen_shake": true,
             "speed_zoom": false,
             "particles": "high",
             "ambient_particles": true,
             "autojump": true,
             "auto_tool": true,
+            "slot_cycler": true,
             "tutorial": true,
             "tutorial_seen": false,
             "hints_seen": [],
@@ -61,7 +63,8 @@
         "double_click": 0.3,
         "shortcuts": {"quick_move": ["left shift", "right shift"], "toss_stack": ["left ctrl", "right ctrl"]},
         "close_on_damage": true,
-        "hotbar": {"size": 9, "prefer": ["tool", "weapon", "potion", "placeable", "throwable", "consumable", "charm"]},
+        "hotbar": {"size": 9, "prefer": ["tool", "weapon", "potion", "placeable", "throwable", "consumable", "charm"],
+                   "cycle": {"enabled": true, "sound": "hotbar_select"}},
         "charms": {"size": 3, "empty_image": "item/charms/empty.png"}
     },
     "map": {
@@ -298,6 +301,28 @@
             "fade": 16,
             "step": 4
         }
+    },
+    "fog": {
+        "enabled": true,
+        "color": [72, 80, 104],
+        "density": 0.14,
+        "transition": 1.5,
+        "depth": {"start": 6, "fade": 30},
+        "clear": 1.0,
+        "clear_radius": 1.45,
+        "clear_falloff": 1.2,
+        "clear_levels": 0,
+        "light_range": [0.05, 0.22],
+        "mask_cell": 8,
+        "scale": 2,
+        "layers": [
+            {"size": [384, 192], "cell": 64, "octaves": 2, "coverage": 0.7, "softness": 1.2, "alpha": 60, "levels": 3,
+             "parallax": 0.6, "drift": [4, 0], "seed": 11},
+            {"size": [256, 128], "cell": 40, "octaves": 3, "coverage": 0.55, "softness": 1.0, "alpha": 70, "levels": 4,
+             "parallax": 0.85, "drift": [-7, 1], "seed": 23},
+            {"size": [192, 96], "cell": 24, "octaves": 3, "coverage": 0.4, "softness": 0.9, "alpha": 80, "levels": 4,
+             "parallax": 1.15, "drift": [12, -2], "seed": 37}
+        ]
     },
     "cursor": {
         "image": "gui/crosshair.png",

@@ -15,5 +15,6 @@
     "boss": "giant_wall_spider",
     "seller": [
         {"id": "stone_mid", "depth": [200, 260]}
-    ]
+    ],
+    "fog": {"color": [72, 80, 104], "density": 0.14}
 }
