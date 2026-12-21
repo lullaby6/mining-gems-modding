@@ -52,6 +52,7 @@
         "max_nodes": 700,
         "jump_tiles": 2,
         "max_drop": 7,
+        "safe_falls": true,
         "lunge_range": 0,
         "arrive": 3,
         "attack_cooldown": 0.65,

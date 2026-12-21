@@ -12,5 +12,7 @@
     "chest_open": {"files": ["blocks/chest_open_1.ogg", "blocks/chest_open_2.ogg", "blocks/chest_open_3.ogg", "blocks/chest_open_4.ogg"], "volume": 0.55},
     "chest_close": {"files": ["blocks/chest_close_1.ogg", "blocks/chest_close_2.ogg", "blocks/chest_close_3.ogg"], "volume": 0.5},
     "place_wood": {"files": ["blocks/place_wood_1.ogg"], "volume": 0.5, "range": 20},
-    "break_wood": {"files": ["blocks/break_wood_1.ogg"], "volume": 0.5, "range": 20}
+    "break_wood": {"files": ["blocks/break_wood_1.ogg"], "volume": 0.5, "range": 20},
+    "waystone_activate": {"files": ["blocks/waystone_activate_1.ogg"], "volume": 0.55, "range": 24},
+    "waystone_teleport": {"files": ["blocks/waystone_teleport_1.ogg"], "volume": 0.5, "range": 24}
 }

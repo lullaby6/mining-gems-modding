@@ -20,6 +20,7 @@ class Grapple:
         self.tired = 0.0
         self.dust = 0.0
         self.jump_climb = False
+        self.last_tap = None
 
     @classmethod
     def restore(cls, player, item, data):
@@ -116,16 +117,21 @@ class Grapple:
             self.length = max(self.min_length(), dist)
         if c is not None and p.game.has_input(p.scene):
             jump_held = inp.key(c['jump'])
+            if airborne and inp.key_pressed(c['jump']) and not p.jumped_this_frame:
+                # in the air the jump key climbs the rope; tapping it twice within grapple.double_tap seconds
+                # jumps off it instead: keeps the swing and adds a jump
+                now = p.game.time
+                if self.last_tap is not None and now - self.last_tap <= s['double_tap']:
+                    vx, vy = p.velocity
+                    p.velocity = (vx, min(vy, -p.jump_speed * s['jump_boost']))
+                    p.on_jump()
+                    return self.retract()
+                self.last_tap = now
+                self.jump_climb = True
             if not jump_held:
                 self.jump_climb = False
             elif not airborne or p.jumped_this_frame:
                 self.jump_climb = True
-            if airborne and inp.key_pressed(c['jump']) and not p.jumped_this_frame:
-                # jump off the rope: keeps the swing and adds a jump
-                vx, vy = p.velocity
-                p.velocity = (vx, min(vy, -p.jump_speed * s['jump_boost']))
-                p.on_jump()
-                return self.retract()
             if inp.key(c['down']):
                 self.length = min(self.max_length(), self.length + s['reel_speed'] * dt)
             elif inp.key(config.CONTROLS['sneak']):
@@ -144,16 +150,14 @@ class Grapple:
         p.air_accel = s['air_accel'] if airborne else p.base_air_accel
 
     def update_grip(self, dt, airborne):
-        # hanging in the air tires the hand (it refills on the ground, Player.update_grapple): near the end the hook
-        # trembles, slides out of the block dropping dust, and finally pops out
+        # hanging in the air spends the player's stamina (a full bar lasts grip.time seconds; on the ground it
+        # refills like after running): near the end the hook trembles, slides out of the block dropping dust,
+        # and finally pops out
         p, g = self.player, self.spec['grip']
-        if airborne:
-            p.hook_grip = (g['time'] if p.hook_grip is None else p.hook_grip) - dt
-        left = g['time'] if p.hook_grip is None else p.hook_grip
-        if left <= 0:
+        if airborne and p.tire(g['time'], dt):
             self.pop()
             return True
-        self.tired = max(0.0, 1 - left / (g['time'] * g['tired_at']))
+        self.tired = p.tiredness(g['tired_at']) if airborne else 0.0
         if self.tired:
             p.image_offset_x = p.definition.image_offset[0] + random.choice((-1, 0, 1)) * g['tremble']
             self.dust -= dt

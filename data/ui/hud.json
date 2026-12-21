@@ -153,6 +153,7 @@
             "boss_final": {"icon": "skull", "color": [255, 214, 60], "sound": "chest_open"},
             "last_tool": {"icon": "warning", "color": [255, 170, 90], "sound": "ui_failure"},
             "keep_item": {"icon": "warning", "color": [255, 170, 90], "sound": "ui_failure"},
+            "loot_locked": {"icon": "lock", "color": [255, 170, 90], "sound": "ui_failure"},
             "whistle_failed": {"icon": "bullhorn", "color": [255, 170, 90], "sound": "ui_failure"},
             "max_hearts": {"icon": "heart", "color": [255, 110, 120], "sound": "ui_failure"},
             "tutorial_abandoned": {"icon": "comment", "color": [255, 170, 90], "sound": "ui_warning"},

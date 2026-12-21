@@ -1,0 +1,28 @@
+{
+    "bg_color": [0, 0, 0],
+    "min_time": 0.4,
+    "fps": 30,
+    "title": {
+        "font_size": 40,
+        "color": [255, 214, 120],
+        "shadow_color": [40, 26, 6],
+        "shadow_offset": [0, 4],
+        "icon": "world",
+        "icon_size": 30,
+        "icon_gap": 16,
+        "dots": {"count": 3, "size": 6, "gap": 6, "interval": 0.35, "margin": 10}
+    },
+    "bar": {
+        "width": 110,
+        "height": 7,
+        "pixel": 3,
+        "gap": 30,
+        "speed": 1.6,
+        "style": {"outline": [24, 12, 6], "back": [44, 32, 38], "fill": [255, 190, 70], "trail": [120, 90, 60],
+                  "light": 0.35, "shade": -0.35, "segments": 11}
+    },
+    "stage": {"font_size": 16, "color": [222, 206, 184], "gap": 18},
+    "seed": {"font_size": 12, "color": [140, 128, 120], "margin_bottom": 26},
+    "stages": {"caves": 0.0, "tunnels": 0.3, "ores": 0.45, "decor": 0.55, "liquids": 0.65, "structures": 0.75,
+               "blend": 0.95, "ready": 1.0}
+}

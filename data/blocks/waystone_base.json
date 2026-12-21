@@ -1,0 +1,11 @@
+{
+    "id": "waystone_base",
+    "name": "blocks.waystone_base",
+    "tags": ["waystone_base", "decoration", "unbreakable"],
+    "image": "block/brick.png",
+    "solid": true,
+    "breakable": false,
+    "particle_color": [110, 96, 92],
+    "sounds": {"step": "step_stone"},
+    "script": null
+}

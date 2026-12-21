@@ -9,6 +9,7 @@
         "app_id": "MiningGems.Game",
         "pixel_art": true,
         "fps": 120,
+        "ui_fps": 30,
         "background": [14, 12, 22]
     },
     "fonts": {
@@ -202,14 +203,17 @@
         "radius": 60,
         "max_enemies": 18,
         "local": {"radius": 9, "max": 8, "per_kind": 2},
+        "cleared": {"enabled": true, "radius": 16, "time": 180, "zones": {"dungeon": 90, "mineshaft": 90}, "max": 64},
         "room": {
             "cave": {"min_area": 16, "min_size": [4, 2], "clearance": [2, 2], "max_scan": 32},
             "water": {"min_area": 6, "min_size": [3, 1], "clearance": [2, 1], "max_scan": 16}
         }
     },
     "pathing": {"parallel": true, "parallel_min": 4},
-    "jumps": {"reach": 4, "air_speed": 125, "cost": 1.5, "sim_step": 0.008, "trigger": 3, "climb_up_cost": 1.2, "climb_ignore": 0.3},
+    "jumps": {"reach": 4, "air_speed": 125, "cost": 1.5, "sim_step": 0.008, "trigger": 3, "climb_up_cost": 1.2, "climb_ignore": 0.3, "safe_fall_margin": 0.5},
     "combat": {
+        "enemy_damage_cap": 1,
+        "enemy_damage_cap_exempt": ["boss"],
         "separation": {"allow": 2, "strength": 40, "inset": 2, "grid_from": 32},
         "sneak_detection": 0.5,
         "vault": {"probe": 3, "speed_ratio": 0.75, "time": 0.4, "lift": 4},
@@ -369,6 +373,7 @@
         "sync_tags": ["enemy", "boss", "npc", "item_drop", "falling_block", "projectile", "thrown"],
         "hit_tags": ["projectile"],
         "remote_knockback": [140, 100],
+        "loot": {"slack": 2, "timeout": 5, "click_pad": 6},
         "host": "0.0.0.0",
         "port": 25568,
         "discovery_port": 25566,

@@ -74,6 +74,7 @@
     "light": {"radius": 120, "color": [255, 225, 185], "intensity": 1.0, "falloff": 2.6},
 
     "reach": 3,
+    "interact_reach": 6,
     "target_inset": 1,
     "tool": "iron_pickaxe",
     "mining_tool": "pickaxe",

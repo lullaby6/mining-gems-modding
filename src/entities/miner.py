@@ -101,6 +101,9 @@ class Miner(Walker):
         else:
             # sideways only: when the next tile is free he walks (and falls) there instead of digging the floor
             order = [(cx + side, cy)] + ([(cx + side, cy - 1)] if dy < 0 else [])
+            if self.ai.get('safe_falls') and side and not self.safe_column(cx + side, cy):
+                # the way on is a drop that would hurt: dig down here a step at a time instead of jumping
+                order = [(cx, cy + 1)]
         for tile in order:
             if self.diggable(*tile):
                 return tile

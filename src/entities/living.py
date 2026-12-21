@@ -6,6 +6,16 @@ from src.world.liquids import apply_physics, dominant
 HIT_FLASH = config.COMBAT['hit_flash']
 
 
+
+def enemy_hit(amount, attacker):
+    # no enemy blow or arrow takes more than combat.enemy_damage_cap off a player (0 or null: no cap), except from
+    # attackers with a tag of combat.enemy_damage_cap_exempt (the bosses)
+    cap = config.COMBAT.get('enemy_damage_cap')
+    tags = getattr(attacker, 'tags', ()) if attacker is not None else ()
+    if cap and 'enemy' in tags and not any(t in tags for t in config.COMBAT.get('enemy_damage_cap_exempt', ())):
+        return min(amount, cap)
+    return amount
+
 class Living:
     liquid = None
     liquid_depth = 0.0
@@ -354,6 +364,8 @@ class Living:
         killer = self.last_attacker
         if killer is not None and 'player' in getattr(killer, 'tags', ()):
             hooks.emit('player_kill', killer, self, scene)
+            if hasattr(scene, 'note_kill'):
+                scene.note_kill(self)
         d = self.definition
         table_id = d.get('loot')
         if table_id and table_id in content.loot:

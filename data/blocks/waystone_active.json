@@ -1,0 +1,22 @@
+{
+    "id": "waystone_active",
+    "name": "blocks.waystone_active",
+    "tags": ["waystone", "waystone_active", "light", "unbreakable"],
+    "image": "block/waystone.png",
+    "flip": "none",
+    "solid": true,
+    "breakable": false,
+    "needs_support": "below",
+    "particle_color": [190, 90, 255],
+    "map_color": [190, 90, 255],
+    "sparkle": {"particles": "ore_sparkle", "rate": 0.45, "tint_chance": 0.6},
+    "spark": {"particles": "gem_spark", "rate": 0.2},
+    "light": {"radius": 30, "color": [190, 90, 255], "intensity": 0.7},
+    "waystone": {
+        "active": true,
+        "travel": {"particles": "waystone_burst", "sound": "waystone_teleport",
+                   "shake": {"intensity": 1.2, "duration": 0.12, "decay": true}}
+    },
+    "sounds": {"step": "step_stone"},
+    "script": "waystone"
+}

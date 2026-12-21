@@ -4,7 +4,7 @@ from src.entities.grapple import Grapple
 
 def on_use(item, player):
     if player.grapple is None:
-        if player.hang is None and (player.hook_grip is None or player.hook_grip > 0):
+        if player.hang is None and player.can_grip():
             player.grapple = Grapple(player, item)
             player.set_in_use(item.id, True)
             audio.play_for(item, 'throw', player.center_x, player.center_y)

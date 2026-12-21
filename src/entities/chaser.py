@@ -20,6 +20,10 @@ def enclosed(world, entity):
 class Chaser:
     def setup_chase(self, d):
         self.ai = d.ai
+        fall = d.get('fall_damage')
+        if self.ai.get('safe_falls') and fall:
+            # it never plans a drop that would hurt it: walking off a ledge of N rows is a fall of ~N rows
+            self.ai = dict(self.ai, max_drop=min(self.ai['max_drop'], math.ceil(fall['min_height']) - 1))
         self.path = None
         self.repath = random.uniform(0, self.ai['repath_interval'])
         self.attack_timer = 0.0

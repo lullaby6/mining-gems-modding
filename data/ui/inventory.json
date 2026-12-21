@@ -103,6 +103,37 @@
         "icon_gap": 10,
         "margin_top": 16
     },
+    "loot": {
+        "grid": {
+            "slot_size": 40,
+            "slot_gap": 4,
+            "icon_size": 24,
+            "hotbar_gap": 10,
+            "count": {"font_size": 12, "color": [255, 255, 255], "shadow_color": [20, 12, 6], "margin": [4, 2]}
+        },
+        "section_gap": 18,
+        "header": {
+            "font_size": 14,
+            "color": [226, 194, 152],
+            "shadow_color": [24, 12, 4],
+            "shadow_offset": [0, 2],
+            "icon": "users",
+            "icon_size": 14,
+            "icon_gap": 8,
+            "margin_bottom": 8
+        },
+        "title": {
+            "font_size": 24,
+            "color": [255, 206, 92],
+            "shadow_color": [38, 20, 8],
+            "shadow_offset": [0, 4],
+            "icon": "skull",
+            "icon_size": 20,
+            "icon_gap": 12,
+            "margin_bottom": 8
+        },
+        "locked_alpha": 110
+    },
     "shortcuts": {
         "font_size": 12,
         "color": [196, 160, 122],

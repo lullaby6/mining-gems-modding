@@ -190,6 +190,8 @@ If you want to see how any vanilla item, block, liquid, structure, or enemy work
   - `on_hit(entity_def, projectile, target, damage, crit)` -> runs when an `Arrow` projectile hits a target.
 - **Blocks**:
   - `on_tick`, `on_mined`, `on_placed`, `on_overlap`, `on_ceiling_hit`, `on_land_hit`, `on_land_damage`, `mine_rate`.
+  - `on_interact(block, player, tx, ty)` -> right click on the block within reach (return `True` to consume the click). In LAN a client's click is sent to the host (`block_interact`), which runs the hook with the remote player; change tiles with `world.set` so the change is broadcast. See `src/blocks/waystone.py`.
+  - `on_travel(block, player, tx, ty)` -> used by the waystone travel map: teleport `player` next to this block (return `False` if there is no room).
 - **Liquids**:
   - `on_entity_touch(liquid, entity, dt)`, `on_item_touch(liquid, drop)`, `on_wet_block(liquid, world, tx, ty, block)`, `on_contact(liquid, liquids, tx, ty, ox, oy, other)`.
 

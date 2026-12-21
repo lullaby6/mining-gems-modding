@@ -1,0 +1,29 @@
+{
+    "id": "deepslate_fossil_head",
+    "name": "blocks.fossil_head",
+    "tags": [
+        "fossil",
+        "bone",
+        "deepslate"
+    ],
+    "image": "block/deepslate.png",
+    "flip": "none",
+    "border_group": "fossil",
+    "overlay": "block/fossil_head.png",
+    "solid": true,
+    "breakable": true,
+    "mine_time": 0.6,
+    "particle_color": [
+        214,
+        208,
+        184
+    ],
+    "break_particles": "debris",
+    "mine_particles": "mining_chips",
+    "mine_particle_interval": 0.07,
+    "sounds": {
+        "step": "step_stone",
+        "mine": "mine_rock"
+    },
+    "script": null
+}

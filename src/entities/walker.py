@@ -97,8 +97,39 @@ class Walker(Chaser, Living, PlatformerBody):
             entries = tuple(zip(jumps.starts(self.outer_rect[2]), self.jump_table()))
             if not entries:
                 return ()  # no gravity yet (not in a scene): try again once it is
-            self._jump_entries = entries
+            self._jump_entries = self.safe_jumps(entries)
         return self._jump_entries
+
+    def safe_jumps(self, entries):
+        # with ai.safe_falls, no jump lands low enough that the fall from its top would hurt (fall_damage.min_height)
+        fall = self.definition.get('fall_damage')
+        if not self.ai.get('safe_falls') or not fall:
+            return entries
+        apex = self.jump_speed ** 2 / (2 * self.gravity) / config.TILE
+        limit = fall['min_height'] - config.JUMPS['safe_fall_margin'] - apex
+        return tuple((start, [(tiles, [(count, dy) for count, dy in landings if dy <= limit])
+                              for tiles, landings in table]) for start, table in entries)
+
+    def safe_column(self, tx, ty):
+        # stepping into column tx at feet row ty: a wall, or somewhere to stand within ai.max_drop rows down
+        solid = self.world.is_solid
+        if solid(tx, ty):
+            return True
+        for ny in range(ty, ty + self.ai['max_drop'] + 1):
+            if solid(tx, ny):
+                return False
+            if self.standable(tx, ny) or self.floats(tx, ny):
+                return True
+        return False
+
+    def safe_ahead(self, direction):
+        # ai.safe_falls: it doesn't walk off a ledge it can't drop from unhurt (it digs or waits instead)
+        if not direction or not self.on_ground or not self.ai.get('safe_falls'):
+            return True
+        x, y, w, h = self.outer_rect
+        here = self.world.to_tile(self.center_x, y + h - 1)
+        front = self.world.to_tile(x + w + 1 if direction > 0 else x - 1, y + h - 1)
+        return front[0] == here[0] or self.safe_column(*front)
 
     def jump_moves(self, node, skip=()):
         # jumps over gaps and up or down onto ledges that walking can't reach: each one only if every tile its
@@ -281,7 +312,7 @@ class Walker(Chaser, Living, PlatformerBody):
                 direction = 1 if self.center_x >= player.center_x else -1
             else:
                 direction = self.facing if player is not None or self.wandering else 0
-            self.move(dt, direction)
+            self.move(dt, direction if self.safe_ahead(direction) else 0)
             return
         target_x, target_y, gap, rise, leap = step
         dx = target_x - self.center_x
@@ -309,6 +340,8 @@ class Walker(Chaser, Living, PlatformerBody):
             if not jump:
                 hop = self.vault_target(direction)
                 jump = hop is not None
+        if not jump and not self.safe_ahead(direction):
+            direction = 0
         if self.move(dt, direction, jump) and hop is not None:
             # a short hop just above the other creature, like the player's auto jump, not a full jump
             v = config.COMBAT['vault']

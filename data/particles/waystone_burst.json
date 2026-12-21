@@ -1,0 +1,15 @@
+{
+    "id": "waystone_burst",
+    "tags": ["sparkle", "block"],
+    "count": 26,
+    "shape": "square",
+    "size": [0.75, 1.75],
+    "colors": [[190, 90, 255], [150, 60, 230], [225, 170, 255], [120, 40, 200]],
+    "speed": [30, 100],
+    "angle": [0, 360],
+    "gravity": -55,
+    "drag": 2.4,
+    "life": [0.5, 1.1],
+    "shrink": true,
+    "fade": true
+}

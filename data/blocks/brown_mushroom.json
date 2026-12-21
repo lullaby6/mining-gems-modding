@@ -1,0 +1,42 @@
+{
+    "id": "brown_mushroom",
+    "name": "blocks.brown_mushroom",
+    "tags": [
+        "plant",
+        "trample",
+        "decoration",
+        "mushroom"
+    ],
+    "image": "block/brown_mushroom.png",
+    "solid": false,
+    "breakable": true,
+    "breaks_in_liquid": true,
+    "mine_time": 0.05,
+    "particle_color": [
+        155,
+        114,
+        87
+    ],
+    "break_particles": "debris",
+    "mine_particles": "mining_chips",
+    "mine_particle_interval": 0.07,
+    "needs_support": "below",
+    "decoration": {
+        "spawn": "floor",
+        "per_1000": 5,
+        "size": [
+            1,
+            2
+        ],
+        "min_depth": 6,
+        "on": [
+            "stone",
+            "deepslate",
+            "dirt"
+        ]
+    },
+    "sounds": {
+        "break": "break_plant"
+    },
+    "script": null
+}

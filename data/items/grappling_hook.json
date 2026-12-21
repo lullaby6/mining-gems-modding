@@ -22,6 +22,7 @@
         "taut": 2,
         "air_accel": 140,
         "jump_boost": 1.0,
+        "double_tap": 0.25,
         "step": 3,
         "hand": [3, -3],
         "scale": 1.5,

@@ -3,7 +3,7 @@ from engine import PlatformerBody, gfx
 from src import art, audio, config, content, fx, hooks, settings
 from src.entities.entity import entity_image
 from src.entities import melee
-from src.entities.living import Living
+from src.entities.living import Living, enemy_hit
 from src.entities.grapple import Grapple
 from src.entities.remote_player import apply_corpse_visuals, draw_revive_fx
 from src.effects import ActiveEffects
@@ -99,11 +99,9 @@ class Player(Living, PlatformerBody):
         self.strike_offset = (0, 0)
         self.death_time = None
         self.hang = None
-        self.grip = d.hang['grip']
         self.hang_cooldown = 0.0
         self.grapple = None
         self.boomerang = None
-        self.hook_grip = None
         self.jumped_this_frame = False
         self.base_air_accel = self.air_accel
         self.dash_time = 0.0
@@ -450,16 +448,27 @@ class Player(Living, PlatformerBody):
     def use_held(self):
         if getattr(self.scene, 'talk_at_mouse', lambda: False)():
             return
+        if getattr(self.scene, 'loot_at_mouse', lambda: False)():
+            return
+        if self.interact_block():
+            return
         held = self.held
         item = content.items[held['item']] if held is not None else None
         if item is None or self.cooldown_left(item.id) > 0:
             return
         item.call_first('on_use', self)
 
+    def interact_block(self):
+        # right click on a block with the `on_interact` hook in its script (a waystone), in reach: the block handles
+        # it instead of the item in the hand
+        tile = self.world.to_tile(*self.game.input.mouse_world)
+        block = self.world.block_at(*tile)
+        if block is None or not block.hooks('on_interact') or not self.can_reach(tile, self.interact_range):
+            return False
+        return bool(block.call_first('on_interact', self, *tile))
+
     def update_grapple(self, dt):
         g = self.grapple
-        if self.on_ground:
-            self.hook_grip = None
         if g is not None:
             g.update(dt)
             if g.done:
@@ -470,8 +479,7 @@ class Player(Living, PlatformerBody):
     def grapple_save(self):
         return self.grapple.to_save() if self.grapple is not None else None
 
-    def load_grapple(self, data, grip=None):
-        self.hook_grip = grip
+    def load_grapple(self, data):
         item = content.items.get(data['item']) if data else None
         if item is None or not item.get('grapple') or not self.world.is_solid(*data['tile']):
             return
@@ -666,6 +674,25 @@ class Player(Living, PlatformerBody):
     def max_stamina(self):
         return self.definition.sprint['stamina']
 
+    def tire(self, full_time, dt):
+        # hanging (from the pickaxe or the hook) spends stamina so that a full bar lasts `full_time` seconds, and holds
+        # off its refill like running does; True when it runs out (you're exhausted and let go)
+        s = self.definition.sprint
+        self.stamina = max(0.0, self.stamina - self.max_stamina / full_time * dt)
+        self.stamina_delay = s['delay']
+        if self.stamina <= 0:
+            self.exhausted = True
+            return True
+        return False
+
+    def can_grip(self):
+        # out of stamina you can't hang again until it refills to sprint.exhausted_until, like running
+        return self.stamina > 0 and not self.exhausted
+
+    def tiredness(self, tired_at):
+        # 0 until the stamina drops under `tired_at` of the bar, then up to 1 when it's empty (trembling, dust)
+        return max(0.0, 1 - self.stamina / (self.max_stamina * tired_at))
+
     def supported(self, x):
         world, margin = self.world, self.definition.sneak['edge_margin']
         foot = self.y + self.height + self.corner_radius + 1
@@ -714,17 +741,15 @@ class Player(Living, PlatformerBody):
 
     def update_hang(self, dt):
         # right click with the pickaxe in the air, next to a wall: it sticks in the block and you hang there until
-        # you jump off, let go (down) or your grip runs out. The grip only refills on the ground
+        # you jump off, let go (down) or your stamina runs out (a full bar lasts hang.grip seconds)
         h, inp = self.definition.hang, self.game.input
         self.hang_cooldown = max(0.0, self.hang_cooldown - dt)
         hang = self.hang
         if hang is None:
             self.image_offset_x = self.definition.image_offset[0]
-            if self.on_ground:
-                self.grip = h['grip']
-            elif (inp.mouse(config.USE_BUTTON) and self.hang_cooldown <= 0 and self.grip > 0 and not self.climbing
-                  and self.liquid is None and self.controls is not None and self.hang_tool()
-                  and self.game.has_input(self.scene) and not self.wheel_open()):
+            if (not self.on_ground and inp.mouse(config.USE_BUTTON) and self.hang_cooldown <= 0 and self.can_grip()
+                    and not self.climbing and self.liquid is None and self.controls is not None and self.hang_tool()
+                    and self.game.has_input(self.scene) and not self.wheel_open()):
                 self.try_hang()
             return
         if (not self.hang_tool() or not self.world.is_solid(*hang['tile']) or self.liquid is not None
@@ -737,8 +762,7 @@ class Player(Living, PlatformerBody):
         if inp.key_pressed(C['down']) or inp.key_pressed(C['sneak']):
             self.release_hang()
             return
-        self.grip -= dt
-        if self.grip <= 0:
+        if self.tire(h['grip'], dt):
             self.release_hang(tired=True)
             return
         self.stunned = max(getattr(self, 'stunned', 0.0), dt * 2)
@@ -746,7 +770,7 @@ class Player(Living, PlatformerBody):
         self.velocity = (0.0, -self.gravity * dt / 2)
         self.fall_start = None
         self.face(hang['dir'])
-        tired = max(0.0, 1 - self.grip / (h['grip'] * h['tired_at']))
+        tired = self.tiredness(h['tired_at'])
         hang['tired'] = tired
         self.image_offset_x = self.definition.image_offset[0] + (random.choice((-1, 0, 1)) * h['tremble'] if tired else 0)
         if tired:
@@ -823,7 +847,6 @@ class Player(Living, PlatformerBody):
             self.hang_particles(h['pop']['particles'], None)
             audio.play_for(self.tool, 'slip', *hang['point'])
             self.squash = list(h['pop']['squash'])
-            self.grip = 0.0
         self.hang = None
         self.stunned = 0.0
         self.hang_cooldown = h['cooldown']
@@ -851,7 +874,6 @@ class Player(Living, PlatformerBody):
             self.set_in_use(item_id, False)
             self.air_accel = self.base_air_accel
             self.image_offset_x = self.definition.image_offset[0]
-        self.hook_grip = None
         self.jumped_this_frame = False
         if self.boomerang is not None:
             self.boomerang.destroy()
@@ -861,7 +883,6 @@ class Player(Living, PlatformerBody):
                 s['in_use'] = False
         if self.hang is not None:
             self.release_hang(jump=False, tired=False)
-        self.grip = self.definition.hang['grip']
         if self.climbing:
             self.climbing = False
             self.gravity_scale = self.definition.get('gravity_scale', 1.0)
@@ -893,7 +914,7 @@ class Player(Living, PlatformerBody):
                     o.drop_off()
         game = getattr(self, 'game', None)
         if game is not None:
-            for ov in ('inventory', 'map', 'shop', 'dialogue'):
+            for ov in ('inventory', 'loot', 'map', 'shop', 'dialogue'):
                 if game.is_overlay_open(ov):
                     game.hide_overlay(ov)
 
@@ -1314,6 +1335,7 @@ class Player(Living, PlatformerBody):
             block.call('on_overlap', self, dt)
 
     def damage(self, amount, source_x=None, knockback=None, ignore_invulnerability=False, crit=False, attacker=None):
+        amount = enemy_hit(amount, attacker)
         # melee parry (experimental, combat.melee_parry): an enemy's blow from close up waits `window` seconds
         # before it hurts; swinging back at that enemy in that time cancels both (Player.parry_blows)
         if self.holds_blow(attacker, ignore_invulnerability):
@@ -1368,8 +1390,10 @@ class Player(Living, PlatformerBody):
         for item in self._equipped_charms:
             item.call('on_charm_damaged', self, amount)
         hooks.emit('player_hurt', self, amount)
-        if config.INVENTORY['close_on_damage'] and self.game.is_overlay_open('inventory'):
-            self.game.hide_overlay('inventory')
+        if config.INVENTORY['close_on_damage']:
+            for ov in ('inventory', 'loot'):
+                if self.game.is_overlay_open(ov):
+                    self.game.hide_overlay(ov)
         if config.MAP['close_on_damage'] and self.game.is_overlay_open('map'):
             self.game.hide_overlay('map')
 
@@ -1397,6 +1421,11 @@ class Player(Living, PlatformerBody):
     def reach(self):
         return self.definition.reach * config.TILE * self._charm_mining_reach
 
+    @property
+    def interact_range(self):
+        # right click on something that isn't mined: a waystone, a fallen teammate's body
+        return self.definition.interact_reach * config.TILE
+
     def update_target(self):
         mx, my = self.game.input.mouse_world
         x0, y0 = self.center_x, self.center_y
@@ -1420,11 +1449,11 @@ class Player(Living, PlatformerBody):
                   if not world.is_solid(tx, ty) and (tx, ty) != tile}
         return lambda tx, ty: (tx, ty) not in inside and world.is_selectable(tx, ty)
 
-    def can_reach(self, tile):
+    def can_reach(self, tile, reach=None):
         world, x0, y0 = self.world, self.center_x, self.center_y
         x, y, w, h = world.tile_rect(*tile)
         nx, ny = min(max(x0, x), x + w), min(max(y0, y), y + h)
-        if math.hypot(nx - x0, ny - y0) > self.reach:
+        if math.hypot(nx - x0, ny - y0) > (self.reach if reach is None else reach):
             return False
         inset, hit = self.definition.target_inset, self.aim_hit(tile)
         for fx in (inset, w / 2, w - inset):

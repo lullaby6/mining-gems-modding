@@ -4,6 +4,7 @@ from src import art, config, content, pixel_fx
 from src.entities.entity import entity_image
 from src.ui import fonts
 from src.ui.widgets import pixel_bar
+from src.world.liquids import dominant
 
 NET = config.NET
 REV = NET['revive']
@@ -166,11 +167,29 @@ class RemotePlayer(Sprite):
         c = self.definition.get('corner_radius', 0)
         return self.x - c, self.y - c, self.width + 2 * c, self.height + 2 * c
 
+    def _liquid_here(self):
+        # the liquid this teammate is in, read from this machine's liquids (the same everywhere in LAN), so the
+        # AI can ask a RemotePlayer what it asks a Player (Living.liquid / liquid_depth)
+        world = self.world
+        if world is None or getattr(world, 'liquids', None) is None:
+            return None, 0.0
+        return dominant(world.liquids.touching(*self.outer_rect))
+
+    @property
+    def liquid(self):
+        return self._liquid_here()[0]
+
+    @property
+    def liquid_depth(self):
+        return self._liquid_here()[1]
+
     def damage(self, amount, source_x=None, knockback=None, ignore_invulnerability=False, crit=False, attacker=None):
         if self.dead or self.destroyed:
             return False
         net = getattr(self.scene, 'net', None)
         if net is not None and net.is_host and net.server is not None:
+            from src.entities.living import enemy_hit
+            amount = enemy_hit(amount, attacker)
             sx = self.center_x if source_x is None else source_x
             kb = (list(knockback) if isinstance(knockback, (list, tuple))
                   else ([knockback, knockback] if knockback is not None else list(NET['remote_knockback'])))
@@ -216,10 +235,17 @@ class RemotePlayer(Sprite):
         self._corpse_tag_surf = csurf
 
     def can_revive_from(self, player):
+        return self.corpse_reachable(player, REV['range'])
+
+    def can_loot_from(self, player):
+        # right click on the body opens its inventory (src/scenes/loot.py)
+        return self.corpse_reachable(player, content.entities['player'].interact_reach)
+
+    def corpse_reachable(self, player, tiles):
         if not self.dead or self.destroyed or player is None or player.dead:
             return False
         dist = math.hypot(player.center_x - self.center_x, player.center_y - self.center_y)
-        if dist > REV['range'] * config.TILE:
+        if dist > tiles * config.TILE:
             return False
         if self.world is not None and self.world.raycast(player.center_x, player.center_y,
                                                          self.center_x, self.center_y) is not None:
