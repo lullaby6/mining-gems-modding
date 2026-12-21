@@ -216,7 +216,7 @@ def on_load(mod):
 All registered listeners are cleared automatically when switching worlds or returning to the menu.
 
 Available global hooks:
-- **World & scene**: `world_generated(world, seed)`, `game_start(scene)`, `game_update(scene, dt)`, `entity_spawned(scene, entity)`, `lan_chat(scene, pid, name, text)`
+- **World & scene**: `world_generated(world, seed)` (always on the main thread, even when the world was generated on a worker thread while the screen faded out; structure scripts, `place` / `shift`, can run on that thread, so they should only work on the arrays they're given), `game_start(scene)`, `game_update(scene, dt)`, `entity_spawned(scene, entity)`, `lan_chat(scene, pid, name, text)`
 - **Blocks**: `block_mined(scene, block, tx, ty, player)`, `block_placed(scene, block, tx, ty, player)`
 - **Combat & entities**: `before_damage(ctx, victim)` *(modify)*, `after_damage(victim, amount, source_x, crit)`, `entity_killed(victim, scene)`, `melee_hit(attacker, item, target, amount, crit)`, `projectile_hit(proj, target, amount, crit)`, `player_parry(player, attacker, scene)` (experimental melee parry: a swing toward an enemy cancelled its blow), `projectile_parried(attacker, projectile, scene)` (a player's swing knocked an enemy arrow away)
 - **Player**: `player_update(player, dt)`, `player_jump(player)`, `player_land(player, height)`, `player_hurt(player, amount)`, `player_kill(player, victim, scene)`, `player_death(player)`, `player_revived(player, reviver)`, `player_pickup(player, item_id, count)`, `player_stat(value, player, stat)` *(modify: `'damage'`, `'mining_speed'`, `'crit_chance'`, `'invulnerability'`, `'knockback_stun'`)*

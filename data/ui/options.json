@@ -105,6 +105,16 @@
                     {
                         "setting": "fog",
                         "type": "toggle"
+                    },
+                    {
+                        "setting": "max_fps",
+                        "type": "slider",
+                        "min": 10,
+                        "max": 250,
+                        "step": 10,
+                        "text": "options.fps",
+                        "max_value": 0,
+                        "max_text": "options.fps_unlimited"
                     }
                 ]
             },

@@ -41,8 +41,8 @@ class Walker(Chaser, Living, PlatformerBody):
     def blocker(self, direction):
         probe = config.COMBAT['vault']['probe']
         x, y, w, h = self.outer_rect
-        for o in self.scene.enemies():
-            if o is self or o.dead or getattr(o, 'hanging', False):
+        for o in self.scene.spatial('enemy').query(x - probe, y, w + 2 * probe, h):
+            if o.destroyed or o is self or o.dead or getattr(o, 'hanging', False):
                 continue
             ox, oy, ow, oh = o.outer_rect
             gap = ox - (x + w) if direction > 0 else x - (ox + ow)

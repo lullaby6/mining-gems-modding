@@ -160,6 +160,62 @@ class LostMiner(Miner):
                                 self.melee_angle, attack, self.definition.tool['scale']))
         return True
 
+    def update_walk(self, dt, player, distance):
+        if self.fight_step(dt):
+            return
+        super().update_walk(dt, player, distance)
+
+    def fight_step(self, dt):
+        # hit and back off: it only walks in when its swing is ready, and after the swing (or while an enemy winds
+        # up an attack) it steps back to `keep_distance`, still facing it. Only on the same level and on the ground;
+        # anything else (climbing, jumps, tunnels) is the normal path
+        cfg, target = self.hire_cfg['combat'], self._goal_entity
+        if (not self.hired or target is None or 'enemy' not in target.tags or not self.on_ground
+                or self.leap_to is not None or getattr(self, 'stunned', 0.0) > 0
+                or abs(target.center_y - self.center_y) / config.TILE > cfg['same_level']):
+            return False
+        danger = self.closest_threat() or target
+        towards = 1 if danger.center_x >= self.center_x else -1
+        d = self.distance_to(danger)
+        winding = getattr(danger, 'windup', None) is not None
+        if (self.melee_timer > 0 or winding) and d < cfg['keep_distance']:
+            away = -towards
+            self.move(dt, away if self.safe_step(away) else 0)
+            self.face(towards)
+            return True
+        dt_target = self.distance_to(target)
+        if self.melee_timer <= 0 and dt_target <= self.hire_cfg['melee_range']:
+            self.move(dt, 0)
+            self.face(1 if target.center_x >= self.center_x else -1)
+            return True
+        if self.melee_timer > 0 and dt_target < cfg['keep_distance'] + cfg['hold_margin']:
+            # waiting for the next swing at a safe distance
+            self.move(dt, 0)
+            self.face(1 if target.center_x >= self.center_x else -1)
+            return True
+        return False
+
+    def closest_threat(self):
+        # the threatening enemy nearest to the miner itself, within `danger_range` (not only the one it's after)
+        reach = self.hire_cfg['combat']['danger_range'] * config.TILE
+        owner, best, best_d = self.owner(), None, reach
+        x, y, w, h = self.outer_rect
+        for o in self.scene.spatial('enemy').query(x - reach, y - reach, w + 2 * reach, h + 2 * reach):
+            if o is self or not self.is_threat(o, owner):
+                continue
+            d = math.hypot(o.center_x - self.center_x, o.center_y - self.center_y)
+            if d < best_d:
+                best, best_d = o, d
+        return best
+
+    def safe_step(self, direction):
+        # backing off never goes into a wall nor off a drop deeper than `max_drop` rows
+        if self.touching_wall(direction):
+            return False
+        x, y, w, h = self.outer_rect
+        tx, ty = self.world.to_tile(x + w + 1 if direction > 0 else x - 1, y + h + 1)
+        return any(self.world.is_solid(tx, ty + i) for i in range(self.hire_cfg['combat']['max_drop'] + 1))
+
     def teleport_near_owner(self, owner, force_inside=None):
         world, cfg = self.world, self.hire_cfg
         if world is None or owner is None:

@@ -62,8 +62,8 @@ def parry_targets(attacker, angle, reach, half):
     # the projectiles inside the swing's cone with nothing solid in between
     x, y, world = attacker.center_x, attacker.center_y, attacker.world
     found = []
-    for o in list(attacker.scene.game_objects.values()):
-        if PROJECTILE_PARRY['tag'] not in o.tags or o.destroyed:
+    for o in attacker.scene.spatial(PROJECTILE_PARRY['tag']).near(x, y, reach):
+        if o.destroyed:
             continue
         if not in_cone(x, y, angle, reach, half, (o.x, o.y, o.width, o.height)):
             continue

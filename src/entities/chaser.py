@@ -177,7 +177,11 @@ class Chaser:
             if self.repath <= 0 and self.standable(*start):
                 self.repath = ai['repath_interval']
                 goal = self.goal(player)
-                self.path = self.plan(start, goal)
+                planner = getattr(self.scene, 'planner', None)
+                if planner is not None and pathing.batchable(self):
+                    planner.request(self, start, goal)  # with the others, on the workers (pathing.Planner)
+                else:
+                    self.path = self.plan(start, goal)
         if self.path is None:
             self.update_wander(dt)
             return None, distance

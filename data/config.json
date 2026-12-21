@@ -42,6 +42,7 @@
             "tutorial_seen": false,
             "hints_seen": [],
             "music_volume": 70,
+            "max_fps": 120,
             "sound_volume": 80,
             "ambient_volume": 100,
             "blocks_volume": 100,
@@ -109,6 +110,8 @@
         ],
         "cave_smoothing": 4,
         "final_smoothing": 1,
+        "biome_blend": {"enabled": true, "salt": 4242, "up": 3, "down": 6, "noise": [[24, 0.7], [8, 0.3]],
+                        "drip": {"chance": 0.45, "length": [1, 4]}, "scatter": 2, "scatter_chance": 0.12},
         "tunnels": {
             "count": 90,
             "margin_x": 4,
@@ -204,9 +207,10 @@
             "water": {"min_area": 6, "min_size": [3, 1], "clearance": [2, 1], "max_scan": 16}
         }
     },
+    "pathing": {"parallel": true, "parallel_min": 4},
     "jumps": {"reach": 4, "air_speed": 125, "cost": 1.5, "sim_step": 0.008, "trigger": 3, "climb_up_cost": 1.2, "climb_ignore": 0.3},
     "combat": {
-        "separation": {"allow": 2, "strength": 40, "inset": 2},
+        "separation": {"allow": 2, "strength": 40, "inset": 2, "grid_from": 32},
         "sneak_detection": 0.5,
         "vault": {"probe": 3, "speed_ratio": 0.75, "time": 0.4, "lift": 4},
         "hit_flash": {"color": [255, 255, 255, 235], "duration": 0.08},
@@ -274,6 +278,7 @@
     "screenshots": "screenshots",
     "crash_reports": "crash-reports",
     "audio": {
+        "preload_jobs": 4,
         "channels": 32,
         "range": 24,
         "falloff": 1.5,
@@ -302,6 +307,7 @@
             "step": 4
         }
     },
+    "spatial": {"cell": 128, "slack": 16},
     "fog": {
         "enabled": true,
         "color": [72, 80, 104],

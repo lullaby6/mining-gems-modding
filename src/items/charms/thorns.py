@@ -12,8 +12,8 @@ def on_charm_damaged(item, player, amount):
     if getattr(player.scene, 'particles', None) is not None and th.get('particles'):
         player.scene.particles.play(th['particles'], cx, cy)
     hit = False
-    for o in list(player.scene.game_objects.values()):
-        if 'enemy' not in o.tags or o.destroyed or getattr(o, 'dead', False):
+    for o in player.scene.spatial('enemy').near(cx, cy, r):
+        if o.destroyed or getattr(o, 'dead', False):
             continue
         rx, ry, rw, rh = o.outer_rect
         nx, ny = min(max(cx, rx), rx + rw), min(max(cy, ry), ry + rh)

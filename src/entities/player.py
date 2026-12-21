@@ -1096,8 +1096,8 @@ class Player(Living, PlatformerBody):
     def hovered_enemy(self):
         mx, my = self.game.input.mouse_world
         margin = self.definition.attack_aim_margin
-        for o in list(self.scene.game_objects.values()):
-            if 'enemy' not in o.tags or o.destroyed or getattr(o, 'dead', False):
+        for o in self.scene.spatial('enemy').query(mx - margin, my - margin, 2 * margin, 2 * margin):
+            if o.destroyed or getattr(o, 'dead', False):
                 continue
             x, y, w, h = o.outer_rect
             if not (x - margin <= mx <= x + w + margin and y - margin <= my <= y + h + margin):
@@ -1133,8 +1133,8 @@ class Player(Living, PlatformerBody):
         margin = melee.PROJECTILE_PARRY['aim_margin']
         reach = max(self.reach, self.tool.attack['reach'] * config.TILE * self._charm_attack_reach)
         client = self.scene.is_net_client()
-        for o in list(self.scene.game_objects.values()):
-            if melee.PROJECTILE_PARRY['tag'] not in o.tags or o.destroyed:
+        for o in self.scene.spatial(melee.PROJECTILE_PARRY['tag']).query(mx - margin, my - margin, 2 * margin, 2 * margin):
+            if o.destroyed:
                 continue
             if not client and not melee.can_parry(self, o):
                 continue
@@ -1181,7 +1181,8 @@ class Player(Living, PlatformerBody):
         self.parry_time, self.parried = melee.PROJECTILE_PARRY['window'] if melee.PROJECTILE_PARRY['enabled'] else 0.0, set()
         self.update_parry(0.0)
         parried = self.parry_blows(self.swing_angle, math.radians(tool.attack['cone']) / 2) if self.held_blows else ()
-        enemies = [o for o in self.scene.game_objects.values() if 'enemy' in o.tags and o not in parried]
+        reach = tool.attack['reach'] * config.TILE * self._charm_attack_reach
+        enemies = [o for o in self.scene.spatial('enemy').near(self.center_x, self.center_y, reach) if o not in parried]
         damage = round(tool.damage * self.damage_factor())
         if self.scene.is_net_client():
             attack = tool.attack

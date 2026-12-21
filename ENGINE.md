@@ -181,6 +181,7 @@ For enemies, prefer subclassing the game's own classes (`src/entities/walker.py`
 | `get_game_objects_by_tag(tag)`, `get_first_by_tag(tag)`, `count_by_tag(tag)` | find objects by tag |
 | `objects_at(x, y, tag=None)`, `query_rect(x, y, w, h, tag=None)` | find objects by area |
 | `objects_on_screen(tag=None, margin=0)` | objects inside the camera view |
+| `spatial(tag=None)` | a spatial hash of the objects with that tag, built once per frame: `.near(x, y, radius)`, `.query(x, y, w, h)`, `.pairs()`. Use it instead of looping over every object when you search "what's near here?"; re-check live positions (the game grows each rect by `config.json > spatial.slack`) |
 | `after(delay, fn, *args)`, `every(delay, fn, *args)`, `tween(target, duration, ...)` | timers ([section 15](#15-timers-and-tweens)) |
 | `game` | the `Game` |
 | `space.gravity` | `(gx, gy)` gravity in px/s² (the game uses `(0, config.GRAVITY)`) |
@@ -304,6 +305,8 @@ The cave is dark; light comes from:
 
 `scene.lighting.color_at(x, y)` gives the `(r, g, b)` light at a world point in the last frame. Use it to darken what you draw in `draw_hires()`, which is drawn after the lighting.
 
+**Fog.** Caves also have `scene.fog`, an engine `Fog`: layers of drifting noise drawn over the world after the lighting, cleared wherever the light shines (it follows the light map, so your lights clear it with no extra work). The game sets its color per biome (`data/biomes/<id>.json > fog.color`; the density and the rest are the same everywhere, in `config.json > fog`), and the player can turn it off in Options. Don't draw it yourself; if you need to, read or change `scene.fog.color` / `scene.fog.density` (they can change every frame).
+
 ## 13. Particles
 
 `scene.particles` is the game's emitter. It respects the player's particle options.
@@ -356,6 +359,8 @@ Use these instead of pygame.
 **`engine.mixer`** (low-level sound): `ready()`, `load_sound(source)`, `channel(i)`. Prefer the game's `audio.play` ([section 18](#18-game-helper-modules)): it handles volume options, positional panning and the cave echo.
 
 **`engine.system`**: `ticks()` (ms since start), `get_clipboard()` / `set_clipboard(text)` (Unicode on every OS).
+
+**`engine.jobs`** (work on threads): `jobs.run(func, *args, on_done=callback)` runs something slow without freezing the game (`callback(result)` is called later, on the main thread); `jobs.map(func, items)` spreads a list over the threads and waits. Python runs one thread's Python code at a time, so this only goes faster for work done in C (numpy, zlib, reading files). The function must not draw, play sounds nor change game objects: give it its own data (a copy, a seed).
 
 **Events** that hooks such as `key_down(event, key)` or `mouse_down(event, key)` receive are `engine.Event`, the same on every backend: `event.key` is the key's name (`'a'`, `'left shift'`, the same as `key`), plus `event.pos`, `event.button`, `event.unicode` and `event.y` (mouse wheel). The window itself (`engine.window`) is the engine's business: mods don't need it.
 

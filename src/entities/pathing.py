@@ -1,3 +1,4 @@
+from engine import jobs
 from src import config, content
 from src.fast import path as fast
 
@@ -90,3 +91,40 @@ def find(e, start, goal):
     return fast.find(world.grid, world.walls, world._solid_bytes, liq.kind, liq.amount, cached[1], world.cols,
                      world.rows, start, goal, e.ai['max_nodes'], digs=kind[2] and e.digs,
                      lock_row=-1 if lock is None else lock)
+
+
+def batchable(e):
+    # its plan can run on a worker thread: stock plan() over the C kernel (the search there runs without the GIL)
+    if fast is None or not config.PATHING['parallel'] or _kind(type(e)) is None:
+        return False
+    from src.entities.chaser import Chaser
+    from src.entities.miner import Miner
+    return type(e).plan in (Chaser.plan, Miner.plan)
+
+
+def _plan(request):
+    e, start, goal = request
+    return e.plan(start, goal)
+
+
+class Planner:
+    # the plans the enemies ask for during a frame (Chaser.update_path) run together at the start of the next one,
+    # spread over the engine's workers (engine.jobs.map): the C searches run in parallel. The main thread waits for
+    # them, so nothing changes the world meanwhile; each enemy gets its path before its next update
+    def __init__(self):
+        self.requests = []
+
+    def request(self, e, start, goal):
+        self.requests.append((e, start, goal))
+
+    def clear(self):
+        self.requests = []
+
+    def run(self):
+        requests, self.requests = self.requests, []
+        if not requests:
+            return
+        paths = jobs.map(_plan, requests, min_items=config.PATHING['parallel_min'])
+        for (e, _, _), path in zip(requests, paths):
+            if not e.destroyed:
+                e.path = path
