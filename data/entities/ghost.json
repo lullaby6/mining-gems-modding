@@ -42,6 +42,7 @@
         "repath_interval": 0.5,
         "max_nodes": 200,
         "lunge_range": 1.0,
+        "align": {"height": 0.5, "side": 1.5},
         "attack_cooldown": 1.0,
         "wander": {"walk": [1.5, 3], "idle": [1, 2], "radius": 4, "attempts": 1}
     },

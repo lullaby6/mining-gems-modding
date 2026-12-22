@@ -1,4 +1,5 @@
 import math, random
+from src import config
 from src.entities.free_mover import FreeMover
 
 
@@ -26,7 +27,25 @@ class Ghost(FreeMover):
         return self.node_point((cx + random.randint(-r, r), cy + random.randint(-r, r)))
 
     def can_lunge(self, player, distance):
-        return distance <= self.ai['lunge_range']
+        return distance <= self.ai['lunge_range'] and self.aligned(player)
+
+    # it only attacks from the side, at the player's height (ai.align.height blocks up or down): coming from below
+    # it would hit from inside the rock, where it can't be hit back
+    def aligned(self, player):
+        return abs(self.center_y - player.center_y) <= self.ai['align']['height'] * config.TILE
+
+    def contact_ready(self, player):
+        return self.aligned(player)
+
+    def align_point(self, player):
+        # beside the player at their height (ai.align.side blocks away), on its own side unless that one is rock
+        world, side = self.world, self.ai['align']['side'] * config.TILE
+        sides = (1, -1) if self.center_x >= player.center_x else (-1, 1)
+        for s in sides:
+            x = player.center_x + s * side
+            if not world.is_solid(*world.to_tile(x, player.center_y)):
+                return x, player.center_y
+        return player.center_x + sides[0] * side, player.center_y
 
     def update(self):
         dt = self.dt
@@ -41,8 +60,10 @@ class Ghost(FreeMover):
         self.phase += dt * m['bob_speed']
         if self.windup is not None:
             target, bob = None, 0.0
+        elif player is not None and self.aligned(player):
+            target, bob = (player.center_x, player.center_y), 0.0
         elif player is not None:
-            target, bob = (player.center_x, player.center_y), m['chase_bob'] * math.sin(self.phase)
+            target, bob = self.align_point(player), m['chase_bob'] * math.sin(self.phase)
         else:
             target, bob = self.wander_target(), m['idle_bob'] * math.sin(self.phase)
         want_x, _ = self.steer(dt, target, 0.0, bob)

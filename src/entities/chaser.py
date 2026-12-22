@@ -133,6 +133,10 @@ class Chaser:
         left, top = min(x, px) + 1, min(y, py) + 1
         return not self.world.rect_hits_solid(left, top, max(x + w, px + pw) - left - 1, max(y + h, py + ph) - top - 1)
 
+    def contact_ready(self, player):
+        # whether touching `player` hurts right now (the ghost only hurts at the player's height)
+        return True
+
     def touching(self, other):
         x, y, w, h = self.outer_rect
         ox, oy, ow, oh = other.outer_rect
@@ -155,7 +159,8 @@ class Chaser:
         if contact == 'lunge':
             # only hurts while charging (crab, hornet)
             contact = self.lunge_time > 0
-        if self.attack_timer <= 0 and self.scared <= 0 and contact and self.touching(player):
+        if (self.attack_timer <= 0 and self.scared <= 0 and contact and self.touching(player)
+                and self.contact_ready(player)):
             if player.damage(d.damage, self.center_x, d.contact_knockback, attacker=self):
                 self.attack_timer = ai['attack_cooldown']
                 self.lunge_time = 0.0
