@@ -1494,6 +1494,18 @@ class Player(Living, PlatformerBody):
         return [rp for rp in net.remotes.values()
                 if not rp.dead and getattr(rp, 'mining_tile', None) == tile]
 
+    def co_allies(self, tile, block):
+        # hired miners digging this same block: how far each is, as a fraction of the block
+        if self.scene is None or not hasattr(self.scene, 'spatial'):
+            return []
+        cx, cy = self.world.tile_center(*tile)
+        out = []
+        for o in self.scene.spatial('ally').near(cx, cy, 3 * config.TILE):
+            mine = o.definition.get('mine') if getattr(o, 'dig', None) == tile and not o.destroyed else None
+            if mine:
+                out.append(o.dig_time / max(1e-6, block.mine_time * mine['time_factor']))
+        return out
+
     def crack_of(self, tile, block):
         # what is left of an earlier try at this block (none if it is a different block now)
         num, progress = self.world.cracked.pop(tile, (None, 0.0))
@@ -1510,12 +1522,13 @@ class Player(Living, PlatformerBody):
             self.mining, self.mine_progress = tile, self.crack_of(tile, block)
         cx, _ = world.tile_center(*tile)
         self.face(1 if cx >= self.center_x else -1)
-        others = self.co_miners(tile)
+        others = [o.mine_progress for o in self.co_miners(tile)] + self.co_allies(tile, block)
         rate = self.mine_rate(block) * (1 + self.definition.coop_mining['per_player'] * len(others))
         self.mine_progress += dt * rate
         if others:
-            # everyone on the same block shares one progress: catch up with whoever is furthest along
-            self.mine_progress = max(self.mine_progress, max(o.mine_progress for o in others))
+            # everyone on the same block (teammates and hired miners) shares one progress:
+            # catch up with whoever is furthest along
+            self.mine_progress = max(self.mine_progress, max(others))
         strikes = self.strikes()
         self.swing += dt
         if self.mine_progress >= 1:

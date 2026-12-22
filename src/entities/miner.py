@@ -109,6 +109,29 @@ class Miner(Walker):
                 return tile
         return None
 
+    def under_player(self, tile):
+        # mine.spare_players: never the block a player is standing on (he could fall to his death)
+        if not self.definition.mine.get('spare_players') or not hasattr(self.scene, 'all_players'):
+            return False
+        tx, ty = tile
+        for p in self.scene.all_players(alive_only=True):
+            x, y, w, h = p.outer_rect
+            left, feet = self.world.to_tile(x, y + h + 1)
+            if feet == ty and left <= tx <= self.world.to_tile(x + w - 1, y)[0]:
+                return True
+        return False
+
+    def holds_liquid(self, tile):
+        # mine.spare_liquids: never a block with a harmful liquid (lava) beside it or above it, or breaking it
+        # would let the lava flow out onto him and the players
+        if not self.definition.mine.get('spare_liquids'):
+            return False
+        tx, ty = tile
+        return self.harmful(tx - 1, ty) or self.harmful(tx + 1, ty) or self.harmful(tx, ty - 1)
+
+    def spared(self, tile):
+        return self.under_player(tile) or self.holds_liquid(tile)
+
     def update_dig(self, dt):
         mine = self.definition.mine
         scene = self.scene
@@ -118,6 +141,8 @@ class Miner(Walker):
         self.tunnel = player if self.digs and self.path is None else None
         if self.digs and self.on_ground:
             target = self.dig_target(player)
+        if target is not None and self.spared(target):
+            target = None
         if target != self.dig:
             self.dig, self.dig_time, self.chip_timer = target, 0.0, mine['strike_interval'] / 2
         if target is None:

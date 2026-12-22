@@ -101,7 +101,9 @@
         "strike_interval": 0.35,
         "path_cost": 3,
         "walk_detour": 2.5,
-        "max_block_time": 5
+        "max_block_time": 5,
+        "spare_players": true,
+        "spare_liquids": true
     },
     "tool": {
         "item": "iron_pickaxe",

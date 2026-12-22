@@ -215,7 +215,7 @@
     "combat": {
         "enemy_damage_cap": 1,
         "enemy_damage_cap_exempt": ["boss"],
-        "separation": {"allow": 2, "strength": 40, "inset": 2, "grid_from": 32},
+        "separation": {"allow": 2, "strength": 40, "inset": 2, "grid_from": 32, "apart_tags": ["ally"], "apart_speed": 20},
         "sneak_detection": 0.5,
         "vault": {"probe": 3, "speed_ratio": 0.75, "time": 0.4, "lift": 4},
         "hit_flash": {"color": [255, 255, 255, 235], "duration": 0.08},

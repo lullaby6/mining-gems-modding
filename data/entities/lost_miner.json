@@ -66,7 +66,10 @@
         "strike_interval": 0.28,
         "path_cost": 2.5,
         "walk_detour": 2.2,
-        "max_block_time": 6
+        "max_block_time": 6,
+        "spare_players": true,
+        "spare_liquids": true,
+        "drop_tags": ["ore"]
     },
     "tool": {
         "item": "iron_pickaxe",
@@ -86,6 +89,8 @@
         "melee_cooldown": 0.65,
         "melee_knockback": [150, 120],
         "swing_time": 0.22,
+        "vein": {"tags": ["ore"], "max_tiles": 40, "leave": 14, "repick": 0.5},
+        "co_mining": {"per_miner": 1.0},
         "combat": {"keep_distance": 2.6, "hold_margin": 0.8, "danger_range": 2.2, "same_level": 1.5, "max_drop": 2},
         "teleport_distance": 26,
         "teleport_ring": [11, 18],
@@ -96,6 +101,7 @@
         "idle_mine_chance": 0.5,
         "max_wild": 1,
         "max_hired": 4,
+        "test_spawn_radius": 6,
         "spawn": {
             "interval": 25,
             "cooldown": 100,

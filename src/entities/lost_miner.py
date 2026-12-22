@@ -9,6 +9,17 @@ from src.ui.widgets import pixel_bar
 BAR = config.load_data('ui/hud.json')['player_bar']
 
 
+class Spot:
+    # a tile to walk to, shaped like what Chaser follows (goal() stands on the floor under it)
+    tags, dead, destroyed = (), False, False
+
+    def __init__(self, world, tile):
+        self.tile = tile
+        self.center_x, self.center_y = world.tile_center(*tile)
+        self.y, self.height = self.center_y - config.TILE / 2, config.TILE
+        self.outer_rect = (self.center_x - config.TILE / 2, self.y, config.TILE, config.TILE)
+
+
 class LostMiner(Miner):
     """Friendly cave miner found wandering or mining underground. Can be hired with coins to follow
     the player (walking, climbing, or mining through walls), teleport off-screen when left behind,
@@ -32,6 +43,7 @@ class LostMiner(Miner):
         self.idle_mine_t = random.uniform(*self.hire_cfg['idle_mine_interval'])
         self.idle_dig = None
         self._goal_entity = None
+        self.vein, self.help, self.help_timer = None, None, 0.0
 
     def should_collide(self, other, arbiter):
         return not ({'player', 'item_drop', 'enemy', 'npc', 'ally', 'dynamite'} & set(other.tags))
@@ -276,10 +288,15 @@ class LostMiner(Miner):
                         if self.teleport_near_owner(owner, force_inside=self.world.fight_arena):
                             dist_owner = self.distance_to(owner)
                     enemy = self.nearest_enemy(owner)
+                    spot = None if enemy is not None else self.update_vein(owner, dist_owner, dt)
                     if enemy is not None:
+                        self.vein = self.help = None
                         self._goal_entity = enemy
                         self.digs = True
                         self._try_melee(enemy)
+                    elif spot is not None:
+                        self._goal_entity = spot
+                        self.digs = True
                     elif dist_owner > self.hire_cfg['follow_distance']:
                         self._goal_entity = owner
                         self.digs = True
@@ -311,6 +328,85 @@ class LostMiner(Miner):
         super(Miner, self).update()
         if self.dying is None and not self.destroyed and not self.in_harm():
             self.update_dig(dt)
+
+    def update_vein(self, owner, dist_owner, dt):
+        # the owner mining an ore of a vein (hire.vein.tags): he joins in on the other blocks of that same vein,
+        # from a spot beside each one, until it's gone or the owner walks off (hire.vein.leave)
+        cfg, world = self.hire_cfg['vein'], self.world
+        tile = getattr(owner, 'mining', None) or getattr(owner, 'mining_tile', None)
+        block = world.block_at(*tile) if tile else None
+        if block is not None and any(block.has_tag(tag) for tag in cfg['tags']) \
+                and (self.vein is None or self.vein[0] != block.num or tuple(tile) not in self.vein[1]):
+            self.vein, self.help = (block.num, self.flood(tuple(tile), block.num, cfg['max_tiles'])), None
+        if self.vein is None:
+            return None
+        if dist_owner > cfg['leave']:
+            self.vein = self.help = None
+            return None
+        self.help_timer -= dt
+        if self.help is not None and (world.grid[self.help[0][1] * world.cols + self.help[0][0]] != self.vein[0]
+                                      or not self.reach_spot(self.help[1])):
+            self.help = None
+        if self.help is None and self.help_timer <= 0:
+            self.help_timer = cfg['repick']
+            self.help = self.pick_vein(tuple(tile) if tile else None)
+            if self.help is None and not any(world.grid[y * world.cols + x] == self.vein[0] for x, y in self.vein[1]):
+                self.vein = None
+        return Spot(world, self.help[1]) if self.help is not None else None
+
+    def flood(self, start, num, limit):
+        world, seen, todo = self.world, {start}, [start]
+        while todo and len(seen) < limit:
+            x, y = todo.pop()
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    n = (x + dx, y + dy)
+                    if n not in seen and 0 <= n[0] < world.cols and 0 <= n[1] < world.rows \
+                            and world.grid[n[1] * world.cols + n[0]] == num:
+                        seen.add(n)
+                        todo.append(n)
+        return seen
+
+    @staticmethod
+    def stands(tile):
+        # where he can mine a block from: beside it, with it at his feet or at his head
+        tx, ty = tile
+        return (tx - 1, ty), (tx + 1, ty), (tx - 1, ty + 1), (tx + 1, ty + 1)
+
+    def reach_spot(self, tile):
+        # free floor to stand on, or rock he can dig out with floor under it (he tunnels there)
+        return self.standable(*tile) or (self.diggable(*tile) and self.world.is_solid(tile[0], tile[1] + 1)
+                                         and not self.spared(tile))
+
+    def pick_vein(self, owner_tile):
+        # a block of the vein for him: first one nobody else is on (even if he has to dig his way to it), then one
+        # another miner is on (they mine it together, faster), and last the one the owner is mining. Among those,
+        # one he can reach without digging, from a spot nobody else uses, the closest
+        world, (num, tiles) = self.world, self.vein
+        cx, cy = self.cell()
+        taken = [o.help for o in self.scene.spatial('ally').near(self.center_x, self.center_y,
+                                                                  self.hire_cfg['vein']['leave'] * config.TILE)
+                 if o is not self and getattr(o, 'help', None) is not None]
+        blocks, spots = {h[0] for h in taken}, {h[1] for h in taken}
+        best, best_key = None, None
+        for tx, ty in tiles:
+            if world.grid[ty * world.cols + tx] != num or not self.diggable(tx, ty) or self.spared((tx, ty)):
+                continue
+            shared = 2 if (tx, ty) == owner_tile else 1 if (tx, ty) in blocks else 0
+            for stand in self.stands((tx, ty)):
+                dig = 0 if self.standable(*stand) else 1 if self.reach_spot(stand) else None
+                if dig is None:
+                    continue
+                key = (shared, dig, stand in spots, abs(stand[0] - cx) + abs(stand[1] - cy))
+                if best_key is None or key < best_key:
+                    best, best_key = ((tx, ty), stand), key
+        return best
+
+    def goal(self, target):
+        # a spot beside a vein block is the goal itself, even rock he still has to dig out
+        if isinstance(target, Spot):
+            return target.tile
+        return super().goal(target)
 
     def chase(self, dt):
         target = self._goal_entity
@@ -348,8 +444,13 @@ class LostMiner(Miner):
         else:
             goal = self._goal_entity
             self.tunnel = goal if (goal is not None and self.digs and self.path is None) else None
-            if goal is not None and self.digs and self.on_ground and self.melee_anim <= 0:
+            if isinstance(goal, Spot) and self.help is not None and self.on_ground \
+                    and self.cell() in self.stands(self.help[0]):
+                target = self.help[0]  # at the spot beside the vein block: mine it
+            elif goal is not None and self.digs and self.on_ground and self.melee_anim <= 0:
                 target = self.dig_target(goal)
+        if target is not None and self.spared(target):
+            target = None
         if target != self.dig:
             self.dig, self.dig_time, self.chip_timer = target, 0.0, mine['strike_interval'] / 2
         if target is None:
@@ -360,17 +461,32 @@ class LostMiner(Miner):
             return
         cx = self.cell()[0]
         self.face(1 if target[0] > cx else -1 if target[0] < cx else self.facing)
-        self.dig_time += dt
+        # miners and players on the same block share how far it is and mine it faster together
+        # (co_mining.per_miner each); a player's progress is a fraction of the block, a miner's is seconds
+        need = block.mine_time * mine['time_factor']
+        mates = [o for o in self.scene.spatial('ally').near(self.center_x, self.center_y, 3 * config.TILE)
+                 if o is not self and getattr(o, 'dig', None) == target and not o.destroyed]
+        players = [p for p in self.scene.all_players(alive_only=True)
+                   if (getattr(p, 'mining', None) or getattr(p, 'mining_tile', None)) == target]
+        for o in mates:
+            self.dig_time = max(self.dig_time, o.dig_time)
+        for p in players:
+            self.dig_time = max(self.dig_time, p.mine_progress * need)
+        self.dig_time += dt * (1 + self.hire_cfg['co_mining']['per_miner'] * (len(mates) + len(players)))
         self.chip_timer -= dt
         x, y = self.world.tile_center(*target)
         if self.chip_timer <= 0:
             self.chip_timer = mine['strike_interval']
             audio.play_for(block, 'mine', x, y)
             self.scene.particles.play(block.get('mine_particles'), x, y, color=block.get('particle_color'))
-        if self.dig_time >= block.mine_time * mine['time_factor']:
-            self.world.break_block(*target, quiet=True, drops=False)
+        if self.dig_time >= need:
+            # what he digs on his way is just rubble; ores (mine.drop_tags) drop their items
+            drops = any(block.has_tag(tag) for tag in mine.get('drop_tags', ()))
+            self.world.break_block(*target, quiet=True, drops=drops)
             if hasattr(self.scene, 'net_tile_changed'):
                 self.scene.net_tile_changed(*target, quiet=True)
+            if self.help is not None and target == self.help[0]:
+                self.help = None
             self.dig = self.idle_dig = None
             self.repath = 0
 
