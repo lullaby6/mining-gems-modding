@@ -14,7 +14,7 @@
     "gravity_scale": 0,
     "track_radius": 4,
 
-    "health": 3,
+    "health": 2,
     "damage": 1,
     "contact_knockback": [120, 100],
     "invulnerability": 0.3,

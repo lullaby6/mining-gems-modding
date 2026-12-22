@@ -1,0 +1,19 @@
+{
+    "id": "resistance",
+    "name": "effects.resistance",
+    "tags": [
+        "potion",
+        "timed"
+    ],
+    "description": "effects.resistance.description",
+    "color": [
+        138,
+        140,
+        158
+    ],
+    "duration": 90,
+    "modifiers": {
+        "damage_taken": 0.5
+    },
+    "resist_particles": "effect_resist"
+}

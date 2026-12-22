@@ -1,0 +1,18 @@
+{
+    "id": "water_breathing",
+    "name": "effects.water_breathing",
+    "tags": [
+        "potion",
+        "timed"
+    ],
+    "description": "effects.water_breathing.description",
+    "color": [
+        40,
+        92,
+        220
+    ],
+    "duration": 120,
+    "grants": [
+        "no_drown"
+    ]
+}

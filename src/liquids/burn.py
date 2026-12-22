@@ -2,7 +2,7 @@ from src import audio
 
 
 def on_entity_touch(liquid, entity, dt):
-    if liquid.get('damage') and entity.damage(liquid.damage):
+    if liquid.get('damage') and not entity.immune_to(liquid.tags) and entity.damage(liquid.damage):
         audio.play_for(liquid, 'burn', entity.center_x, entity.center_y)
 
 

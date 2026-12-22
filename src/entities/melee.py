@@ -20,6 +20,16 @@ def in_cone(x, y, angle, reach, half, rect):
     return False
 
 
+def allied(a, b):
+    # two creatures of one band (a tag of combat.allied_tags, like the goblins) never hurt each other: their
+    # blows and arrows go past their friends
+    if a is None or b is None:
+        return False
+    tags = getattr(a, 'tags', ())
+    other = getattr(b, 'tags', ())
+    return any(t in tags and t in other for t in config.COMBAT.get('allied_tags', ()))
+
+
 def swing(attacker, item, angle, targets, crit_chance=0.0, crit=None, damage=None, knockback=None, reach_mult=1.0):
     attack, world = item.attack, attacker.world
     x, y = attacker.center_x, attacker.center_y
@@ -29,7 +39,7 @@ def swing(attacker, item, angle, targets, crit_chance=0.0, crit=None, damage=Non
     amount = (item.damage if damage is None else damage) * (crit['multiplier'] if is_crit else 1)
     hits = []
     for o in targets:
-        if o is attacker or o.destroyed or getattr(o, 'dead', False):
+        if o is attacker or o.destroyed or getattr(o, 'dead', False) or allied(attacker, o):
             continue
         if not in_cone(x, y, angle, reach, half, o.outer_rect):
             continue

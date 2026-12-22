@@ -1,0 +1,27 @@
+{
+    "id": "potion_resistance",
+    "name": "items.potion_resistance",
+    "tags": [
+        "potion",
+        "rare",
+        "usable"
+    ],
+    "category": "potion",
+    "rarity": "rare",
+    "image": [
+        [
+            "item/potion_content.png",
+            "effect"
+        ],
+        "item/potion.png"
+    ],
+    "effect": "resistance",
+    "stack": 16,
+    "cooldown": "potion_cooldown",
+    "held_scale": 1.25,
+    "sounds": {
+        "pickup": "pickup_bottle",
+        "use": "drink"
+    },
+    "script": "potion"
+}

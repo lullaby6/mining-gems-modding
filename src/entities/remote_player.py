@@ -1,6 +1,7 @@
 import math, random
 from engine import Sprite, gfx
 from src import art, config, content, pixel_fx
+from src.effects import Swirl
 from src.entities.entity import entity_image
 from src.ui import fonts
 from src.ui.widgets import pixel_bar
@@ -154,6 +155,8 @@ class RemotePlayer(Sprite):
         self.inventory_save = None
         self.charms_save = None
         self.charms = []
+        self.effect_ids = []
+        self.swirl = Swirl()
         self._charm_gathering = None
         self._charm_max_hp = 0
         self.depth = 0
@@ -308,6 +311,7 @@ class RemotePlayer(Sprite):
         mt = st.get('mt')
         self.mining_tile = tuple(mt) if mt else None
         self.mine_progress = float(st.get('mp', 0.0))
+        self.effect_ids = list(st.get('fx') or ())
         if 'ch' in st:
             self.charms = [cid for cid in (st.get('ch') or ()) if cid]
             self._charm_gathering = None
@@ -343,6 +347,7 @@ class RemotePlayer(Sprite):
 
     def update(self):
         dt = self.dt
+        self.swirl.update(self, [] if self.dead else self.effect_ids, dt)
         if self._revive_grace > 0:
             self._revive_grace = max(0.0, self._revive_grace - dt)
         k = min(1.0, dt / max(0.001, NET['interp_delay']))

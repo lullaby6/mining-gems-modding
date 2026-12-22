@@ -6,7 +6,7 @@ from src.entities import melee
 from src.entities.living import Living, enemy_hit
 from src.entities.grapple import Grapple
 from src.entities.remote_player import apply_corpse_visuals, draw_revive_fx
-from src.effects import ActiveEffects
+from src.effects import ActiveEffects, Swirl
 from src.inventory import Inventory
 
 C = config.CONTROLS
@@ -54,6 +54,7 @@ class Player(Living, PlatformerBody):
         self.wheel = None
         self.cooldowns = {}
         self.effects = ActiveEffects()
+        self.swirl = Swirl()
         self.held_images = {}
         self.held_fire, self.held_fire_t = None, 0.0
         self.target = None
@@ -265,6 +266,7 @@ class Player(Living, PlatformerBody):
     def update_hotbar(self, dt):
         inp = self.game.input
         self.effects.update(dt)
+        self.swirl.update(self, [] if self.dead else self.effects.ids(), dt)
         for group in list(self.cooldowns):
             self.cooldowns[group] -= dt
             if self.cooldowns[group] <= 0:
@@ -629,6 +631,8 @@ class Player(Living, PlatformerBody):
         tapped = self.update_double_tap(dt, inp)
         factor *= self.update_stamina(dt, free and not self.sneaking and (inp.key(C['sprint']) or tapped))
         self.run_speed = self.base_run_speed * factor * self.effects.factor('run_speed')
+        self.jump_height = d.jump_height * config.TILE * self.effects.factor('jump_height')
+        self.max_fall = d.max_fall * self.effects.factor('max_fall')
         self.autojump_timer = max(0.0, self.autojump_timer - dt)
         if self.sneaking and self.velocity[1] > -d.sneak['max_rise']:
             # not only on_ground: stepping past a block's corner bumps the body up for a frame, and that frame
@@ -1053,6 +1057,7 @@ class Player(Living, PlatformerBody):
             'mp': round(self.mine_progress, 2) if self.mining else 0.0,
             'g': bool(self.on_ground), 'sq': [round(v, 3) for v in self.squash],
             'ch': self.inventory.charms_to_save(),
+            'fx': self.effects.ids(),
             'rev': [self.reviving['pid'], round(self.reviving['progress'], 2)] if self.reviving else None,
         }
 
@@ -1099,6 +1104,7 @@ class Player(Living, PlatformerBody):
             if emitter is not None and effect:
                 x, y, w, h = self.outer_rect
                 emitter.play(effect, x + w / 2, y + h - 1, count=round(emitter.presets[effect]['count'] * amount))
+        self.effects.call('on_effect_land', self, height)
         hooks.emit('player_land', self, height)
 
     def on_fall_damage(self, amount):
@@ -1134,7 +1140,8 @@ class Player(Living, PlatformerBody):
     def crit_chance(self):
         crit = self.definition.crit
         falling = not self.on_ground and self.liquid is None and self.velocity[1] >= crit['fall_speed']
-        return hooks.modify('player_stat', crit['chance'] * (crit['fall_multiplier'] if falling else 1), self, 'crit_chance')
+        chance = crit['chance'] * (crit['fall_multiplier'] if falling else 1) * self.effects.factor('crit_chance')
+        return hooks.modify('player_stat', chance, self, 'crit_chance')
 
     def update_attack(self, dt):
         self.attack_timer -= dt
@@ -1285,7 +1292,7 @@ class Player(Living, PlatformerBody):
         b = self.definition.breath
         liquid = self.head_liquid()
         self.update_bubbles(dt, liquid)
-        if liquid is None or not liquid.get('drown'):
+        if liquid is None or not liquid.get('drown') or self.effects.grants('no_drown'):
             if self.holding_breath and self.breath < b['seconds'] * b['gasp_below']:
                 self.sound('gasp')
             self.holding_breath = False
@@ -1336,6 +1343,13 @@ class Player(Living, PlatformerBody):
 
     def damage(self, amount, source_x=None, knockback=None, ignore_invulnerability=False, crit=False, attacker=None):
         amount = enemy_hit(amount, attacker)
+        taken = self.effects.factor('damage_taken')
+        if taken != 1.0 and amount > 0 and not self.dead:
+            scaled = amount * taken
+            amount = math.floor(scaled) + (random.random() < scaled - math.floor(scaled))
+            if amount <= 0:
+                self.on_resisted()
+                return False
         # melee parry (experimental, combat.melee_parry): an enemy's blow from close up waits `window` seconds
         # before it hurts; swinging back at that enemy in that time cancels both (Player.parry_blows)
         if self.holds_blow(attacker, ignore_invulnerability):
@@ -1343,6 +1357,20 @@ class Player(Living, PlatformerBody):
                 self.held_blows.append([melee.MELEE_PARRY['window'], attacker, amount, source_x, knockback, crit])
             return True
         return super().damage(amount, source_x, knockback, ignore_invulnerability, crit, attacker)
+
+    def on_resisted(self):
+        # a hit that an effect's damage_taken turned into 0 (resistance): the color of that effect bursts out
+        emitter = getattr(self.scene, 'particles', None)
+        resist = next((e for e in self.effects.defs() if e.get('modifiers', {}).get('damage_taken', 1) < 1), None)
+        if emitter is not None and resist is not None and resist.get('resist_particles'):
+            emitter.play(resist.resist_particles, self.center_x, self.center_y, color=resist.color)
+        self.invulnerable = max(self.invulnerable, self.definition.invulnerability * self.invulnerability_factor())
+
+    def fall_immune(self):
+        return self.effects.grants('no_fall_damage')
+
+    def immune_to(self, tags):
+        return self.effects.immune(tags)
 
     def holds_blow(self, attacker, ignore_invulnerability):
         p = melee.MELEE_PARRY
@@ -1389,6 +1417,7 @@ class Player(Living, PlatformerBody):
         cam.flash(**flash)
         for item in self._equipped_charms:
             item.call('on_charm_damaged', self, amount)
+        self.effects.call('on_effect_damaged', self, amount)
         hooks.emit('player_hurt', self, amount)
         if config.INVENTORY['close_on_damage']:
             for ov in ('inventory', 'loot'):

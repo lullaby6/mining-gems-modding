@@ -3,7 +3,7 @@
     "class": "Swordsman",
     "script": "swordsman",
     "name": "entities.skeleton_axe",
-    "tags": ["enemy", "walker", "undead", "melee"],
+    "tags": ["enemy", "walker", "undead", "melee", "armed"],
     "image": "entity/skeleton.png",
     "image_offset": [
         -4,
@@ -37,7 +37,7 @@
     "walk_particle_min_speed": 0.5,
     "jump_particles": "player_jump",
     "health": 4,
-    "damage": 2,
+    "damage": 3,
     "contact_knockback": [
         170,
         160

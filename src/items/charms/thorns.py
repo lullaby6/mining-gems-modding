@@ -3,9 +3,14 @@ from src import audio, config, fx
 
 
 def on_charm_damaged(item, player, amount):
+    retaliate(player, amount, item.charm['thorns'])
+
+
+def retaliate(player, amount, th):
+    # hurts the enemies around `player` after it took damage (the thorns charm and the thorns potion):
+    # th = {radius, damage, knockback, particles, sound, shake}
     if amount <= 0 or player.scene is None:
         return
-    th = item.charm['thorns']
     r = th['radius'] * config.TILE
     dmg, kb = th['damage'], th['knockback']
     cx, cy = player.center_x, player.center_y

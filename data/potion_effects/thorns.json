@@ -1,0 +1,31 @@
+{
+    "id": "thorns",
+    "name": "effects.thorns",
+    "tags": [
+        "potion",
+        "timed"
+    ],
+    "description": "effects.thorns.description",
+    "color": [
+        40,
+        128,
+        60
+    ],
+    "duration": 90,
+    "script": "thorns",
+    "thorns": {
+        "radius": 2.5,
+        "damage": 1,
+        "knockback": [
+            170,
+            120
+        ],
+        "particles": "charm_thorns",
+        "sound": "hit",
+        "shake": {
+            "intensity": 1.5,
+            "duration": 0.12,
+            "decay": true
+        }
+    }
+}

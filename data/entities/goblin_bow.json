@@ -1,0 +1,165 @@
+{
+    "id": "goblin_bow",
+    "class": "GoblinArcher",
+    "name": "entities.goblin_bow",
+    "script": "goblin",
+    "tags": [
+        "enemy",
+        "walker",
+        "goblin",
+        "ranged"
+    ],
+    "image": "entity/goblin.png",
+    "image_offset": [
+        -4,
+        -6
+    ],
+    "size": [
+        8,
+        9
+    ],
+    "corner_radius": 1,
+    "mass": 1,
+    "track_radius": 4,
+    "run_speed": 66,
+    "ground_accel": 1500,
+    "air_accel": 850,
+    "jump_height": 2,
+    "jump_margin": 6,
+    "max_fall": 720,
+    "coyote_time": 0.08,
+    "jump_buffer": 0.1,
+    "jump_cooldown": 0.15,
+    "wall_probe_inset": 2,
+    "head_offset": 2,
+    "walk_min_speed": 10,
+    "walk_bob": {
+        "pixels": 1,
+        "speed": 18
+    },
+    "walk_particles": "player_walk",
+    "walk_particle_interval": 0.12,
+    "walk_particle_min_speed": 0.5,
+    "jump_particles": "player_jump",
+    "health": 2,
+    "damage": 1,
+    "contact_damage": false,
+    "contact_knockback": [
+        170,
+        160
+    ],
+    "invulnerability": 0.35,
+    "knockback_stun": 0.3,
+    "hurt_blink": {
+        "color": [
+            255,
+            40,
+            40,
+            170
+        ],
+        "speed": 10
+    },
+    "hit_color": [
+        110,
+        160,
+        70
+    ],
+    "blood": {
+        "color": [
+            62,
+            104,
+            36
+        ],
+        "stains": [
+            1,
+            2
+        ]
+    },
+    "hit_particles": "hit",
+    "death_particles": "creature_burst",
+    "surface_steps": true,
+    "step_gain": 0.6,
+    "sounds": {
+        "hurt": "rat_squeak",
+        "death": "rat_death",
+        "step": "step",
+        "land": "land",
+        "attack": "zombie_attack"
+    },
+    "step_interval": 0.32,
+    "death_animation": {
+        "duration": 0.55,
+        "spin": 50,
+        "hop": 110,
+        "flash": [
+            255,
+            255,
+            255,
+            200
+        ]
+    },
+    "fall_damage": {
+        "min_height": 6,
+        "per_block": 0.25
+    },
+    "drops": [
+        {"item": "coin", "chance": 0.25, "count": [1, 1]}
+    ],
+    "ai": {
+        "follow_range": 16,
+        "stop_follow_range": 30,
+        "repath_interval": 0.4,
+        "max_nodes": 700,
+        "jump_tiles": 2,
+        "max_drop": 5,
+        "safe_falls": true,
+        "lunge_range": 1.9,
+        "arrive": 2,
+        "attack_cooldown": 0.8,
+        "swims": true,
+        "swim_up": 0.5,
+        "wander": {
+            "walk": [
+                1.0,
+                3.0
+            ],
+            "idle": [
+                1.5,
+                4.0
+            ]
+        },
+        "telegraph": {
+            "lunge": 0.6
+        }
+    },
+    "hive_role": "archer",
+    "bow": {
+        "item": "bow",
+        "arrow": "arrow",
+        "range": 15,
+        "keep_distance": 5,
+        "sight_memory": 0.5,
+        "draw_time": 0.7,
+        "cooldown": [
+            1.8,
+            2.6
+        ],
+        "speed": 260,
+        "spread": 4,
+        "scale": 1.5,
+        "image_angle": 135,
+        "hand_offset": [
+            6,
+            -1
+        ],
+        "idle_angle": 30,
+        "sound": "arrow_shoot"
+    },
+    "perch": {
+        "radius": 9,
+        "min_rise": 2,
+        "max_range": 0.85,
+        "repick": 1.2,
+        "arrive": 0.6
+    }
+}

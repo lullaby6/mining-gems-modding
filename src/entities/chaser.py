@@ -142,11 +142,15 @@ class Chaser:
         ox, oy, ow, oh = other.outer_rect
         return x < ox + ow and ox < x + w and y < oy + oh and oy < y + h
 
+    def foe(self):
+        # who it goes after: the nearest player or hired miner (goblins pick theirs as a group)
+        scene = self.scene
+        return (scene.nearest_target(self.center_x, self.center_y) if hasattr(scene, 'nearest_target')
+                else getattr(scene, 'player', None))
+
     def chase(self, dt):
         self.update_voice(dt)
-        scene = self.scene
-        player = (scene.nearest_target(self.center_x, self.center_y) if hasattr(scene, 'nearest_target')
-                  else getattr(scene, 'player', None))
+        player = self.foe()
         if player is None or player.dead:
             self.path, self.aware = None, False
             self.update_telegraph(dt, None, 0.0)

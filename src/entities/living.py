@@ -155,6 +155,13 @@ class Living:
     def invulnerability_factor(self):
         return 1.0
 
+    def fall_immune(self):
+        return False
+
+    def immune_to(self, tags):
+        # whether something with these tags can't hurt it (the player's effects: fire resistance)
+        return False
+
     def knockback_stun_factor(self):
         return 1.0
 
@@ -244,7 +251,7 @@ class Living:
             fall = self.definition.get('fall_damage')
             safe, self.safe_fall = self.safe_fall, False
             fall_dmg = (math.ceil((height - fall['min_height']) * fall['per_block'])
-                        if (fall and not safe and height > fall['min_height']) else 0)
+                        if (fall and not safe and height > fall['min_height'] and not self.fall_immune()) else 0)
             land_dmg, land_hit = 0, None
             if not safe:
                 hit = self._contact_block('top', 'on_land_hit')

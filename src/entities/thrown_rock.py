@@ -1,6 +1,7 @@
 import math
 from engine import Sprite
 from src import art, audio, config
+from src.entities import melee
 
 
 class ThrownRock(Sprite):
@@ -46,7 +47,7 @@ class ThrownRock(Sprite):
     def hit_target(self):
         x, y, w, h = self.x, self.y, self.width, self.height
         for o in self.targets():
-            if o is self.owner or o.dead or o.destroyed or getattr(o, 'burrowed', False):
+            if o is self.owner or o.dead or o.destroyed or getattr(o, 'burrowed', False) or melee.allied(self.owner, o):
                 continue
             ox, oy, ow, oh = o.outer_rect
             if x < ox + ow and ox < x + w and y < oy + oh and oy < y + h:

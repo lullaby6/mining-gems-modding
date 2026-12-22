@@ -1,0 +1,30 @@
+{
+    "id": "bouncy",
+    "name": "effects.bouncy",
+    "tags": [
+        "potion",
+        "timed"
+    ],
+    "description": "effects.bouncy.description",
+    "color": [
+        255,
+        150,
+        200
+    ],
+    "duration": 90,
+    "grants": [
+        "no_fall_damage"
+    ],
+    "script": "bounce",
+    "bounce": {
+        "min_height": 1.5,
+        "restitution": 0.7,
+        "max_height": 8,
+        "squash": [
+            1.25,
+            0.75
+        ],
+        "particles": "slime_hop",
+        "sound": "slime_step"
+    }
+}

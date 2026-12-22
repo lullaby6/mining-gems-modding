@@ -9,6 +9,7 @@ class Miner(Walker):
         super().__init__(definition, x, y, world=world)
         self.dig = None
         self.tunnel = None
+        self.stair_dir = None
         self.digs = False
         self.searched = False
         self.dig_time = 0.0
@@ -22,9 +23,7 @@ class Miner(Walker):
                 self._dig_ok[b.num] = True
 
     def update(self):
-        scene = self.scene
-        player = (scene.nearest_target(self.center_x, self.center_y) if hasattr(scene, 'nearest_target')
-                  else getattr(scene, 'player', None))
+        player = self.foe()
         self.digs = (player is not None and not player.dead and self.aware and
                      math.hypot(player.center_x - self.center_x, player.center_y - self.center_y)
                      <= self.definition.mine['range'] * config.TILE)
@@ -96,7 +95,12 @@ class Miner(Walker):
         px, py = world.to_tile(player.center_x, player.center_y)
         dx, dy = px - cx, py - cy
         side = (1 if dx > 0 else -1) if dx else 0
-        if abs(dy) > abs(dx):
+        if self.stair_dir and dy < 0:
+            # mine.stairs: up a staircase he can walk (headroom, then the step beside it), not a shaft; with no
+            # wall in front yet he just walks on to it
+            d = self.stair_dir
+            order = [(cx, cy - 1), (cx + d, cy - 1)] if world.is_solid(cx + d, cy) else []
+        elif abs(dy) > abs(dx):
             order = [(cx, cy - 1)] if dy < 0 else [(cx, cy + 1)]
         else:
             # sideways only: when the next tile is free he walks (and falls) there instead of digging the floor
@@ -134,11 +138,11 @@ class Miner(Walker):
 
     def update_dig(self, dt):
         mine = self.definition.mine
-        scene = self.scene
-        player = (scene.nearest_target(self.center_x, self.center_y) if hasattr(scene, 'nearest_target')
-                  else getattr(scene, 'player', None))
+        player = self.foe()
         target = None
         self.tunnel = player if self.digs and self.path is None else None
+        if self.tunnel is None:
+            self.stair_dir = None
         if self.digs and self.on_ground:
             target = self.dig_target(player)
         if target is not None and self.spared(target):
@@ -172,11 +176,42 @@ class Miner(Walker):
         if player is None and self.tunnel is not None and getattr(self, 'stunned', 0.0) <= 0:
             dx = self.tunnel.center_x - self.center_x
             direction = 0 if abs(dx) <= self.ai['arrive'] else 1 if dx > 0 else -1
+            dy = self.tunnel.center_y - self.center_y
+            stairs = self.definition.mine.get('stairs')
+            if stairs and self.stair_dir is None and dy < 0 and -dy > abs(dx):
+                # mostly above: first to the nearest wall where a staircase can start (open air overhead has
+                # nothing to dig), then up it until he's as high as the player
+                self.stair_dir = self.wall_side()
+            elif self.stair_dir is not None and (not stairs or dy >= -config.TILE / 2):
+                self.stair_dir = None
+            if self.stair_dir is not None:
+                direction = self.stair_dir  # 0: no wall he can reach to start one, he waits
+                if direction and self.ai.get('safe_falls') and not self.safe_column(self.cell()[0] + direction,
+                                                                                    self.cell()[1]):
+                    direction = 0
             jump = (self.on_ground and direction != 0 and self.touching_wall(direction)
                     and self.ledge(*self.cell(), direction) is not None)
             self.move(dt, direction, jump)
             return
         super().update_walk(dt, player, distance)
+
+    def wall_side(self):
+        # the side with the nearest wall he can dig (two tiles high at his feet), as far as mine.stairs_scan tiles;
+        # a side that runs into something he can't dig first (their treasure room's bricks) doesn't count
+        cx, cy = self.cell()
+        solid = self.world.is_solid
+        best = None
+        for side in (self.facing, -self.facing):
+            for k in range(1, self.definition.mine.get('stairs_scan', 24) + 1):
+                x = cx + side * k
+                if solid(x, cy):
+                    if self.diggable(x, cy) and (self.diggable(x, cy - 1) or not solid(x, cy - 1)):
+                        if best is None or k < best[0]:
+                            best = (k, side)
+                    break
+                if not solid(x, cy + 1):
+                    break  # only along the same floor: never off a ledge to look for a wall
+        return best[1] if best else 0
 
     def draw(self):
         if self.dying is not None or self.destroyed:

@@ -131,7 +131,7 @@ class Arrow(Sprite):
     def hit_target(self):
         x, y, w, h = self.x, self.y, self.width, self.height
         for o in self.targets():
-            if o is self.owner or o.dead or o.destroyed:
+            if o is self.owner or o.dead or o.destroyed or melee.allied(self.owner, o):
                 continue
             ox, oy, ow, oh = o.outer_rect
             if x < ox + ow and ox < x + w and y < oy + oh and oy < y + h:

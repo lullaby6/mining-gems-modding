@@ -1,0 +1,18 @@
+{
+    "id": "fire_resistance",
+    "name": "effects.fire_resistance",
+    "tags": [
+        "potion",
+        "timed"
+    ],
+    "description": "effects.fire_resistance.description",
+    "color": [
+        240,
+        128,
+        32
+    ],
+    "duration": 120,
+    "immune": [
+        "hot"
+    ]
+}

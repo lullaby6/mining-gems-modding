@@ -1,0 +1,61 @@
+{
+    "id": "goblin_settlement",
+    "tags": ["structure", "zone", "goblin"],
+    "script": "src.world.goblin_settlement",
+    "order": 35,
+    "stage": "after_arena",
+    "rng_salt": 333,
+    "biome_key": "goblin_settlements",
+    "protect_walls": ["wood"],
+    "avoid_pad": 8,
+    "wall_pad": 2,
+    "zone": {"mask": true},
+    "count": [2, 3],
+    "min_depth": 45,
+    "spacing": 110,
+    "tries": 80,
+    "margin_x": 30,
+    "floor_margin": 30,
+    "blocks": {
+        "wood": "wood",
+        "brick": "brick",
+        "ladder": "ladder",
+        "chest": "goblin_chest",
+        "torch": "torch"
+    },
+    "cave": {"length": [34, 44], "height": [6, 8], "end_height": 3, "floor_bumps": 1, "wobble": 1, "change": 0.3, "flat_ends": 3},
+    "entrance": {"length": [5, 8], "height": 1, "arch_spacing": 2, "max_tunnel": 30},
+    "tower": {"height": [3, 4], "margin": 8},
+    "treasure": {"width": [6, 8], "height": [2, 3], "shell": 2, "door_height": 1, "chests": [3, 5]},
+    "shell": {"min": 2, "extra": 0.5},
+    "pillars": {"spacing": [6, 8], "beam_width": 3, "end_gap": 3},
+    "lichen": {"block": "goblin_lichen", "ceiling": 0.5, "walls": 0.3},
+    "decor": {
+        "torches": [6, 8],
+        "floor": {"pot": [2, 4], "rock": [1, 3]},
+        "treasure_torches": 1
+    },
+    "goblins": {
+        "total": [6, 8],
+        "miners": {"count": [1, 2], "weights": [4, 1]},
+        "melee": ["goblin_sword", "goblin_axe", "goblin_dagger", "goblin_spear"],
+        "archer": "goblin_bow",
+        "miner": "goblin_miner",
+        "extra_weights": {"melee": 3, "archer": 2}
+    },
+    "hive": {
+        "activate_radius": 48,
+        "deactivate_radius": 64,
+        "home_radius": 10,
+        "leash": 16,
+        "revenge_leash": 45,
+        "lose_range": 42,
+        "give_up": 4.0,
+        "take_turns": false,
+        "turn_time": 2.4,
+        "keep_distance": 3.2,
+        "hold_margin": 1.2,
+        "retreat_time": 0.9,
+        "notice_interval": 0.25
+    }
+}

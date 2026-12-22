@@ -1,0 +1,18 @@
+{
+    "id": "jump_boost",
+    "name": "effects.jump_boost",
+    "tags": [
+        "potion",
+        "timed"
+    ],
+    "description": "effects.jump_boost.description",
+    "color": [
+        120,
+        230,
+        90
+    ],
+    "duration": 90,
+    "modifiers": {
+        "jump_height": 1.75
+    }
+}

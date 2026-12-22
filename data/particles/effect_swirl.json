@@ -1,0 +1,17 @@
+{
+    "id": "effect_swirl",
+    "tags": ["player", "sparkle"],
+    "count": 1,
+    "shape": "square",
+    "size": [1, 1],
+    "colors": [[255, 255, 255]],
+    "shades": [1.0, 0.8, 1.15],
+    "speed": [6, 16],
+    "angle": [250, 290],
+    "gravity": -18,
+    "drag": 0.6,
+    "life": [0.6, 1.0],
+    "shrink": false,
+    "fade": true,
+    "spread": 1
+}

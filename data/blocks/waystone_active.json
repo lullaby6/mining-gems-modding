@@ -12,11 +12,14 @@
     "sparkle": {"particles": "ore_sparkle", "rate": 0.45, "tint_chance": 0.6},
     "spark": {"particles": "gem_spark", "rate": 0.2},
     "light": {"radius": 30, "color": [190, 90, 255], "intensity": 0.7},
+    "glow": {"radius": 64, "color": [190, 90, 255], "alpha": 190, "falloff": 1.4, "flicker": 0.05, "flicker_speed": 3.0,
+             "bloom": {"radius": 42, "color": [46, 16, 72], "falloff": 1.8}},
     "waystone": {
         "active": true,
         "travel": {"particles": "waystone_burst", "sound": "waystone_teleport",
                    "shake": {"intensity": 1.2, "duration": 0.12, "decay": true}}
     },
+    "prompt": {"text": "waystone.travel_prompt", "icon": "map", "color": [214, 160, 255]},
     "sounds": {"step": "step_stone"},
     "script": "waystone"
 }

@@ -1,0 +1,36 @@
+{
+    "id": "goblin_lichen",
+    "name": "blocks.glow_lichen",
+    "tags": [
+        "plant",
+        "goblin",
+        "light"
+    ],
+    "image": "block/glow_lichen.png",
+    "solid": false,
+    "breakable": true,
+    "breaks_in_liquid": true,
+    "mine_time": 0.1,
+    "particle_color": [
+        120,
+        160,
+        110
+    ],
+    "break_particles": "debris",
+    "mine_particles": "mining_chips",
+    "mine_particle_interval": 0.07,
+    "light": {
+        "radius": 64,
+        "color": [
+            150,
+            235,
+            180
+        ],
+        "intensity": 0.32,
+        "falloff": 1.5
+    },
+    "sounds": {
+        "break": "break_plant"
+    },
+    "script": null
+}

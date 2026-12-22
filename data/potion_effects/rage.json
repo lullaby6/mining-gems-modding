@@ -1,0 +1,18 @@
+{
+    "id": "rage",
+    "name": "effects.rage",
+    "tags": [
+        "potion",
+        "timed"
+    ],
+    "description": "effects.rage.description",
+    "color": [
+        204,
+        40,
+        160
+    ],
+    "duration": 60,
+    "modifiers": {
+        "crit_chance": 2.5
+    }
+}

@@ -1,0 +1,16 @@
+{
+    "id": "effect_resist",
+    "tags": ["player", "combat"],
+    "count": 12,
+    "shape": "square",
+    "size": [1, 2],
+    "colors": [[255, 255, 255]],
+    "shades": [1.0, 0.75, 1.25],
+    "speed": [50, 110],
+    "angle": [0, 360],
+    "gravity": 120,
+    "drag": 1.5,
+    "life": [0.25, 0.5],
+    "shrink": true,
+    "spread": 3
+}

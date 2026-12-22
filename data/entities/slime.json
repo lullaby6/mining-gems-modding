@@ -13,7 +13,7 @@
     "friction": 0.9,
     "track_radius": 4,
 
-    "health": 3,
+    "health": 2,
     "damage": 1,
     "contact_knockback": [150, 150],
     "invulnerability": 0.35,

@@ -37,6 +37,7 @@ mods/
       blocks/
       entities/
       liquids/
+      potion_effects/
     assets/
       images/
       sounds/
@@ -65,7 +66,7 @@ Players can drop a `.zip` file straight into `mods/` without extracting it — J
     "name": "Bloody Dagger",
     "author": "YourName",
     "version": "1.0.0",
-    "game_version": "0.0.17",
+    "game_version": "0.0.18",
     "description": "Adds a crimson dagger that can make enemies bleed."
 }
 ```
@@ -192,8 +193,15 @@ If you want to see how any vanilla item, block, liquid, structure, or enemy work
   - `on_tick`, `on_mined`, `on_placed`, `on_overlap`, `on_ceiling_hit`, `on_land_hit`, `on_land_damage`, `mine_rate`.
   - `on_interact(block, player, tx, ty)` -> right click on the block within reach (return `True` to consume the click). In LAN a client's click is sent to the host (`block_interact`), which runs the hook with the remote player; change tiles with `world.set` so the change is broadcast. See `src/blocks/waystone.py`.
   - `on_travel(block, player, tx, ty)` -> used by the waystone travel map: teleport `player` next to this block (return `False` if there is no room).
+- **Structures** (`data/structures/`, scripts in `src/world/`):
+  - `place(d, ctx, rng, count)` -> carve the structure into the biome arrays and return the placed instances; `shift(d, item, offset)` and `spawn_tile(d, world, liquids, item)`.
+  - `on_tick(d, scene, dt)` -> runs every frame during play, on the host only (a structure that keeps creatures or state, like the goblin settlements' hives). Keep that state in `scene.structure_runtime[d.id]`.
+  - `on_save(d, scene)` -> return JSON data to store with the save; on load it comes back in `scene.structure_saves[d.id]`. See `src/world/goblin_settlement.py` and `src/entities/goblin.py`.
 - **Liquids**:
   - `on_entity_touch(liquid, entity, dt)`, `on_item_touch(liquid, drop)`, `on_wet_block(liquid, world, tx, ty, block)`, `on_contact(liquid, liquids, tx, ty, ox, oy, other)`.
+- **Potion effects** (`data/potion_effects/`, scripts in `src/potion_effects/`):
+  - `on_effect_damaged(effect, player, amount)` -> the player who has the effect took damage (see `src/potion_effects/thorns.py`).
+  - `on_effect_land(effect, player, height)` -> the player landed after falling `height` blocks (see `src/potion_effects/bounce.py`).
 
 ### Global event hooks (`src/mod.py` + `src.hooks`)
 
@@ -240,6 +248,31 @@ Items and charms do not need Python just to show numbers in their description or
 ```
 
 Supported value specs: a dot-path string (e.g. `"charm.max_health"`), `["pct", path]` (`round((v - 1) * 100)`), `["chance_pct", path]` (`v * 100`), or `["keys", action1, ...]`.
+
+### Potion effects
+
+A potion is an item with `"effect": "<id>"` and `"script": "potion"`; its bottle is tinted with the effect's `color` (`"image": [["item/potion_content.png", "effect"], "item/potion.png"]`). The effect itself is `data/potion_effects/<id>.json`:
+
+```json
+{
+    "id": "bouncy",
+    "name": "effects.bouncy",
+    "tags": ["potion", "timed"],
+    "description": "effects.bouncy.description",
+    "color": [255, 150, 200],
+    "duration": 90,
+    "grants": ["no_fall_damage"],
+    "script": "bounce",
+    "bounce": {"min_height": 1.5, "restitution": 0.7, "max_height": 8, "squash": [1.25, 0.75]}
+}
+```
+
+- `color`: the bottle, the HUD and the particles that rise from whoever has the effect (each effect on adds its color; teammates see them too).
+- `duration` in seconds (0 = instant, like `heal`).
+- `modifiers` multiply player stats: `mining_speed`, `damage`, `run_speed`, `light_radius`, `light_intensity`, `jump_height`, `max_fall`, `crit_chance`, `damage_taken` (0.5 = every 1-damage hit has a 50% chance to be ignored).
+- `grants`: `no_fall_damage`, `no_drown`.
+- `immune`: tags of what can't hurt (`["hot"]` = lava and any liquid tagged `hot`).
+- Anything else goes in a script with the effect hooks above. `{percent}` in the description is the first modifier as a percentage.
 
 ### Status effects on creatures
 

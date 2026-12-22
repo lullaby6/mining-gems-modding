@@ -22,8 +22,7 @@ class Swordsman(Walker):
         scene = self.scene
         targets = scene.all_combat_targets() if hasattr(scene, 'all_combat_targets') else (
             [scene.player] if getattr(scene, 'player', None) is not None else [])
-        player = (scene.nearest_target(self.center_x, self.center_y) if hasattr(scene, 'nearest_target')
-                  else getattr(scene, 'player', None))
+        player = self.foe()
         if player is None or player.dead or self.dying is not None:
             return
         self.face(1 if player.center_x >= self.center_x else -1)

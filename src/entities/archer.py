@@ -42,9 +42,7 @@ class Archer(Walker):
 
     def update_shoot(self, dt):
         bow = self.definition.bow
-        scene = self.scene
-        player = (scene.nearest_target(self.center_x, self.center_y) if hasattr(scene, 'nearest_target')
-                  else getattr(scene, 'player', None))
+        player = self.foe()
         self.shot_timer -= dt
         if player is None or player.dead or not self.aware or getattr(self, 'stunned', 0.0) > 0:
             self.draw_timer = None
@@ -78,9 +76,7 @@ class Archer(Walker):
 
     def update_walk(self, dt, player, distance):
         bow = self.definition.bow
-        scene = self.scene
-        target = (scene.nearest_target(self.center_x, self.center_y) if hasattr(scene, 'nearest_target')
-                  else getattr(scene, 'player', None))
+        target = self.foe()
         if target is not None and not target.dead and self.aware and getattr(self, 'stunned', 0.0) <= 0:
             visible, dist = self.in_range(target)
             # a moment of memory: losing sight for a frame (a ledge corner) doesn't send it walking again

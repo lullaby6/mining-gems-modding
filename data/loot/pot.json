@@ -21,6 +21,14 @@
         {"item": "potion_glowing", "weight": 0.3, "count": [1, 1]},
         {"item": "potion_strength", "weight": 0.3, "count": [1, 1]},
         {"item": "potion_speed", "weight": 0.3, "count": [1, 1]},
+        {"item": "potion_slow_falling", "weight": 0.15, "count": [1, 1]},
+        {"item": "potion_resistance", "weight": 0.15, "count": [1, 1]},
+        {"item": "potion_fire_resistance", "weight": 0.15, "count": [1, 1]},
+        {"item": "potion_water_breathing", "weight": 0.15, "count": [1, 1]},
+        {"item": "potion_jump_boost", "weight": 0.15, "count": [1, 1]},
+        {"item": "potion_rage", "weight": 0.15, "count": [1, 1]},
+        {"item": "potion_thorns", "weight": 0.15, "count": [1, 1]},
+        {"item": "potion_bouncy", "weight": 0.15, "count": [1, 1]},
         {"item": "coin", "weight": 3, "count": [1, 1], "max": 1}
     ]
 }

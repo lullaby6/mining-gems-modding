@@ -1,5 +1,5 @@
 {
-    "version": "0.0.17",
+    "version": "0.0.18",
     "user_folder": "Mining Gems",
     "window": {
         "width": 1280,
@@ -73,6 +73,9 @@
         "reveal_radius": 13,
         "reveal_interval": 0.3,
         "close_on_damage": true
+    },
+    "effects": {
+        "particles": {"preset": "effect_swirl", "interval": 0.3, "max_colors": 3, "from": 0.2}
     },
     "items": {
         "rarities": ["common", "uncommon", "rare", "epic"],
@@ -214,7 +217,8 @@
     "jumps": {"reach": 4, "air_speed": 125, "cost": 1.5, "sim_step": 0.008, "trigger": 3, "climb_up_cost": 1.2, "climb_ignore": 0.3, "safe_fall_margin": 0.5},
     "combat": {
         "enemy_damage_cap": 1,
-        "enemy_damage_cap_exempt": ["boss"],
+        "enemy_damage_cap_exempt": ["boss", "armed"],
+        "allied_tags": ["goblin"],
         "separation": {"allow": 2, "strength": 40, "inset": 2, "grid_from": 32, "apart_tags": ["ally"], "apart_speed": 20},
         "sneak_detection": 0.5,
         "vault": {"probe": 3, "speed_ratio": 0.75, "time": 0.4, "lift": 4},

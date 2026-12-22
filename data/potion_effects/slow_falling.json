@@ -1,0 +1,21 @@
+{
+    "id": "slow_falling",
+    "name": "effects.slow_falling",
+    "tags": [
+        "potion",
+        "timed"
+    ],
+    "description": "effects.slow_falling.description",
+    "color": [
+        196,
+        214,
+        255
+    ],
+    "duration": 90,
+    "modifiers": {
+        "max_fall": 0.15
+    },
+    "grants": [
+        "no_fall_damage"
+    ]
+}
