@@ -25,6 +25,8 @@
         ]
     },
     "falls": {
+        "damage": 1,
+        "min_drop": 1,
         "break_in": []
     },
     "particle_color": [

@@ -12,6 +12,7 @@ class FallingBlock(Sprite):
                          tags=['falling_block'])
         self.world, self.block, self.tx = world, block, tx
         self.start_row = ty
+        self.start_y = self.y   # where it began to fall (falls.min_drop)
         self.vy = 0.0
         self.damage_amount = damage
         world.falling.append(self)
@@ -67,19 +68,28 @@ class FallingBlock(Sprite):
             return False
         if fixed is None and self.vy < rules['min_speed']:
             return False
+        # with min_drop (rock, pot) it only hurts after falling more than that many blocks
+        drop = self.block.falls.get('min_drop')
+        if drop is not None and self.y - self.start_y <= drop * config.TILE:
+            return False
+        # every creature it lands on takes the same damage (players, enemies, hired miners: falling_blocks.damage.tags)
         spatial, area = self.scene.spatial, (self.x, self.y, self.width, self.height)
-        for o in spatial('player').query(*area) + spatial('enemy').query(*area):
-            if (o.destroyed or 'proxy' in o.tags
-                    or getattr(o, 'dead', True) or not callable(getattr(o, 'damage', None))):
-                continue
-            x, y, w, h = o.outer_rect
-            if x < self.x + self.width and self.x < x + w and y < self.y + self.height and self.y < y + h:
-                lo, hi = rules['range']
-                amount = fixed if fixed is not None else clamp(round(self.vy * rules['per_speed']), lo, hi)
-                o.damage(amount, self.center_x, rules['knockback'])
-                self.shatter(self.row)
-                return True
-        return False
+        lo, hi = rules['range']
+        amount = fixed if fixed is not None else clamp(round(self.vy * rules['per_speed']), lo, hi)
+        hit, seen = False, set()
+        for tag in rules['tags']:
+            for o in spatial(tag).query(*area):
+                if (id(o) in seen or o.destroyed or 'proxy' in o.tags
+                        or getattr(o, 'dead', True) or not callable(getattr(o, 'damage', None))):
+                    continue
+                seen.add(id(o))
+                x, y, w, h = o.outer_rect
+                if x < self.x + self.width and self.x < x + w and y < self.y + self.height and self.y < y + h:
+                    o.damage(amount, self.center_x, rules['knockback'])
+                    hit = True
+        if hit:
+            self.shatter(self.row)
+        return hit
 
     def land(self, row):
         rules, world = self.block.falls, self.world

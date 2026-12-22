@@ -4,7 +4,7 @@
     "script": "lost_miner",
     "name": "entities.lost_miner",
     "tags": ["npc", "ally", "miner", "walker", "digger"],
-    "image": "entity/player.png",
+    "image": "entity/lost_miner.png",
     "image_offset": [-4, -5],
     "size": [8, 10],
     "corner_radius": 1,

@@ -65,7 +65,7 @@ Players can drop a `.zip` file straight into `mods/` without extracting it — J
     "name": "Bloody Dagger",
     "author": "YourName",
     "version": "1.0.0",
-    "game_version": "0.0.16",
+    "game_version": "0.0.17",
     "description": "Adds a crimson dagger that can make enemies bleed."
 }
 ```

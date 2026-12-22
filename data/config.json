@@ -1,5 +1,5 @@
 {
-    "version": "0.0.16",
+    "version": "0.0.17",
     "user_folder": "Mining Gems",
     "window": {
         "width": 1280,
@@ -197,7 +197,8 @@
     "falling_blocks": {
         "z": 4,
         "max_speed": 600,
-        "damage": {"min_speed": 140, "per_speed": 0.008, "range": [1, 4], "knockback": [90, 120]}
+        "damage": {"min_speed": 140, "per_speed": 0.008, "range": [1, 4], "knockback": [90, 120],
+                   "tags": ["player", "enemy", "ally"]}
     },
     "spawning": {
         "radius": 60,
@@ -260,6 +261,7 @@
     },
     "seller": {
         "entity": "seller",
+        "visits": [1, 125, 250, 375],
         "surface": {"span": 4, "max_depth": 4},
         "cave_spawn": {"span": 4, "rows": 4, "wet_below": 6},
         "offscreen_margin": 1,

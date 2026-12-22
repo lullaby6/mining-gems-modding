@@ -8,6 +8,8 @@
     "mine_time": 0.15,
     "loot": "pot",
     "falls": {
+        "damage": 1,
+        "min_drop": 1,
         "break_height": 4,
         "break_in": [
             "lava"

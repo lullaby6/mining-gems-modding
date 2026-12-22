@@ -2,6 +2,6 @@
     "name": "Greed Charm",
     "author": "lullaby6",
     "version": "1.0.0",
-    "game_version": "0.0.16",
+    "game_version": "0.0.17",
     "description": "Adds the Greed Charm. While equipped, defeated enemies have a 1% (1/100) chance to drop an extra coin. Found in chests, mimics, and cave merchants."
 }
