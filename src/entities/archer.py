@@ -22,6 +22,7 @@ class Archer(Walker):
         self.draw_timer = None
         self.aim = math.radians(bow['idle_angle'])
         self.sight_left = 0.0
+        self.clear, self.clear_left = True, 0.0
 
     def can_lunge(self, player, distance):
         return False
@@ -36,6 +37,34 @@ class Archer(Walker):
         distance = math.hypot(player.center_x - self.center_x, player.center_y - self.center_y) / config.TILE
         return distance <= bow['range'] and self.sees(player), distance
 
+    def clear_shot(self, target, x=None, y=None):
+        # the arrow's flight from (x, y) (its own centre by default), as it would shoot it (bow.check_step,
+        # bow.check_time): False if it runs into a block before reaching the target
+        bow, world = self.definition.bow, self.world
+        sx = self.center_x if x is None else x
+        sy = self.center_y if y is None else y
+        f = 1 if target.center_x >= sx else -1
+        hx, hy = bow['hand_offset']
+        px, py = sx + hx * f, sy + hy
+        dx, dy = target.center_x - px, target.center_y - py
+        speed, gravity = bow['speed'], self.arrow_gravity()
+        angle = launch_angle(dx, dy, speed, gravity)
+        vx, vy = math.cos(angle) * speed * f, -math.sin(angle) * speed
+        tx, ty, tw, th = target.outer_rect
+        step, t = bow.get('check_step', 1 / 60), 0.0
+        while t < bow.get('check_time', 2.5):
+            px += vx * step
+            vy += gravity * step
+            py += vy * step
+            t += step
+            if tx <= px <= tx + tw and ty <= py <= ty + th:
+                return True
+            if world.is_solid(*world.to_tile(px, py)):
+                return False
+            if (px - sx) * f > abs(dx) + config.TILE:
+                return True  # past the target (a miss), not into a wall
+        return True
+
     def arrow_gravity(self):
         arrow = content.entities[self.definition.bow['arrow']]
         return self.scene.space.gravity[1] * arrow.gravity_scale
@@ -48,6 +77,12 @@ class Archer(Walker):
             self.draw_timer = None
             return
         visible, _ = self.in_range(player)
+        # only a shot that gets there: with a block in the way of its arrow it walks somewhere else (update_walk)
+        self.clear_left -= dt
+        if visible and self.clear_left <= 0:
+            self.clear_left = bow.get('check_interval', 0.2)
+            self.clear = self.clear_shot(player)
+        visible = visible and self.clear
         dx, dy = player.center_x - self.center_x, player.center_y - self.center_y
         if visible:
             self.face(1 if dx >= 0 else -1)
@@ -79,6 +114,7 @@ class Archer(Walker):
         target = self.foe()
         if target is not None and not target.dead and self.aware and getattr(self, 'stunned', 0.0) <= 0:
             visible, dist = self.in_range(target)
+            visible = visible and self.clear
             # a moment of memory: losing sight for a frame (a ledge corner) doesn't send it walking again
             self.sight_left = bow['sight_memory'] if visible else max(0.0, self.sight_left - dt)
             # in the air it finishes the jump it started: stopping there drops it back under the ledge, where it

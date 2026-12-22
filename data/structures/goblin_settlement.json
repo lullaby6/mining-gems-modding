@@ -52,6 +52,7 @@
         "lose_range": 42,
         "give_up": 4.0,
         "take_turns": false,
+        "guard_time": 12,
         "turn_time": 2.4,
         "keep_distance": 3.2,
         "hold_margin": 1.2,

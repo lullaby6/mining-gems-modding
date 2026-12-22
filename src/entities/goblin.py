@@ -61,6 +61,11 @@ class Hive:
         self.turn, self.turn_left = None, 0.0
         self.blocked = 0.0
         self.notice = 0.0
+        self.treasure = tuple(item['treasure'])
+        self.door = tuple(item['door'])
+        self.vault = tuple(item['vault']) if item.get('vault') else None
+        self.tower = tuple(item['tower']) if item.get('tower') else None
+        self.guard_left = 0.0
 
     # -- members
     def members(self):
@@ -168,12 +173,43 @@ class Hive:
             self.provoke(min(players, key=lambda p: (p.center_x - cx) ** 2 + (p.center_y - cy) ** 2, default=None),
                          revenge=True)
         self.chests_left = left
+        self.update_breach(dt, players)
         self.update_notice(dt, players)
         self.update_target(dt, players)
         self.update_turn(dt)
         fighters = self.fighters()
         stuck = self.state != 'calm' and any(getattr(f, 'no_way', False) for f in fighters)
         self.blocked = self.blocked + dt if stuck else 0.0
+
+    def update_breach(self, dt, players):
+        # someone digging at the treasure room's walls: alert, and all of them (but the lookout on the tower) go
+        # and guard the room for hive.guard_time seconds
+        self.guard_left = max(0.0, self.guard_left - dt)
+        if self.vault is None:
+            return
+        x0, y0, x1, y1 = self.vault
+        for p in players:
+            tile = getattr(p, 'mining', None) or getattr(p, 'mining_tile', None)
+            if tile and x0 <= tile[0] <= x1 and y0 <= tile[1] <= y1:
+                self.provoke(p)
+                self.guard_left = self.cfg['guard_time']
+                return
+
+    def guards(self, e):
+        return self.guard_left > 0 and (self.tower is None or e.slot is None or e.slot['home'] != self.tower)
+
+    def in_vault(self, e):
+        x0, y0, x1, y1 = self.treasure
+        cx, cy = e.cell()
+        return (x0 <= cx <= x1 and y0 <= cy <= y1) or (cx, cy) == self.door
+
+    def guard_spot(self):
+        # a free floor tile of the treasure room, the closest to its door (the chests take some), or the door
+        x0, y0, x1, y1 = self.treasure
+        free = [x for x in range(x0, x1 + 1) if self.world.get(x, y1) == self.world.EMPTY]
+        if not free:
+            return Spot(self.world, self.door)
+        return Spot(self.world, (min(free, key=lambda x: abs(x - self.door[0])), y1))
 
     def update_notice(self, dt, players):
         self.notice -= dt
@@ -278,7 +314,9 @@ class Goblin:
         return tiles_between((hx, hy), (self.center_x, self.center_y))
 
     def walk_target(self, foe):
-        # where to walk: the foe, or home when calm and too far from it
+        # where to walk: their treasure room when someone digs at it, the foe, or home when calm and too far from it
+        if self.hive.guards(self) and not self.hive.in_vault(self):
+            return self.hive.guard_spot()
         if foe is not None:
             return foe
         radius = 1.0 if self.role() == 'archer' else self.hive.cfg['home_radius']
@@ -303,7 +341,12 @@ class Goblin:
             self.update_wander(dt)
             return None, 0.0
         distance = tiles_between((self.center_x, self.center_y), (target.center_x, target.center_y))
-        self.update_telegraph(dt, foe if (foe is not None and target is foe) else None, distance)
+        if foe is not None and target is not foe and self.role() == 'miner':
+            # the miner keeps behind, but still swings at a player who comes into its reach
+            near = tiles_between((self.center_x, self.center_y), (foe.center_x, foe.center_y))
+            self.update_telegraph(dt, foe if near <= self.ai['lunge_range'] else None, near)
+        else:
+            self.update_telegraph(dt, foe if (foe is not None and target is foe) else None, distance)
         self.repath -= dt
         start = self.cell()
         if self.repath <= 0 and self.standable(*start):
@@ -311,7 +354,7 @@ class Goblin:
             self.walking_to = target
             self.path = self.plan(start, self.goal(target))
             self.no_way = self.path is None and target is foe
-            if self.no_way:
+            if self.no_way and not self.hive.guards(self):
                 # no way to the player: after the miner, who digs one
                 guide = self.hive.guide()
                 if guide is not None and guide is not self:
@@ -405,7 +448,7 @@ class GoblinArcher(Goblin, Archer):
             self.perch = self.pick_perch(foe)
         super().update()
 
-    def good_perch(self, tile, foe):
+    def perch_spot(self, tile, foe):
         P, bow, world = self.definition.perch, self.definition.bow, self.world
         fx, fy = world.to_tile(foe.center_x, foe.center_y)
         tx, ty = tile
@@ -435,9 +478,15 @@ class GoblinArcher(Goblin, Archer):
         return Spot(self.world, best) if best is not None else None
 
     def walk_target(self, foe):
-        if foe is not None and self.perch is not None:
+        if foe is not None and self.perch is not None and not self.hive.guards(self):
             return self.perch
         return super().walk_target(foe)
+
+    def good_perch(self, tile, foe):
+        if not self.perch_spot(tile, foe):
+            return False
+        cx, cy = self.world.tile_center(*tile)
+        return self.clear_shot(foe, cx, cy)  # its arrows have to get there from up there
 
     def chase(self, dt):
         player, distance = super().chase(dt)
@@ -453,15 +502,18 @@ class GoblinArcher(Goblin, Archer):
 
 
 class GoblinMiner(Goblin, Miner):
-    """Doesn't fight: it digs a way to the player when the others have none, and otherwise stays behind them all.
-    The last one alive of its settlement fights with its pickaxe."""
+    """Digs a way to the player when the others have none, and otherwise stays behind them all: it doesn't go after
+    the player, but strikes with its pickaxe when the player comes close and then backs off. The last one alive of
+    its settlement goes after the player too."""
 
     def __init__(self, definition, x, y, world=None):
         super().__init__(definition, x, y, world=world)
         self.setup_goblin()
         self.pick = content.items[definition.tool['item']]
+        self.retreat = 0.0
 
     def update(self):
+        self.retreat = max(0.0, self.retreat - self.dt)
         if self.hive is None:
             super().update()
             return
@@ -504,9 +556,18 @@ class GoblinMiner(Goblin, Miner):
         return None
 
     def can_lunge(self, player, distance):
-        if self.hive is not None and not self.hive.last_alive(self):
+        if self.retreat > 0 or self.dig is not None:
             return False
         return Chaser.can_lunge(self, player, distance)
+
+    def update_walk(self, dt, player, distance):
+        foe = self.foe() if self.hive is not None else None
+        if foe is not None and self.retreat > 0 and self.on_ground and self.dig is None and self.windup is None:
+            away = -1 if foe.center_x >= self.center_x else 1
+            self.move(dt, away if self.step_away(away) else 0)
+            self.face(-away)
+            return
+        super().update_walk(dt, player, distance)
 
     def on_lunge(self):
         foe = self.foe()
@@ -517,3 +578,5 @@ class GoblinMiner(Goblin, Miner):
         self.face(1 if foe.center_x >= self.center_x else -1)
         angle = math.atan2(foe.center_y - self.center_y, foe.center_x - self.center_x)
         melee.swing(self, self.pick, angle, targets, damage=self.definition.damage)
+        if self.hive is not None:
+            self.retreat = self.hive.cfg['retreat_time']

@@ -233,7 +233,8 @@ def carve(G, ctx, p, rng):
     center = ((cx0 + cx1) // 2, stand[(cx0 + cx1) // 2])
     return dict(rects=rects, outer=(x_lo, y_lo, x_hi, y_hi), interior=(cx0, fy - p['height'], cx1, fy),
                 chests=[list(c) for c in chests], door=list(door), home=list(center), entrance=[outer_x, fy],
-                goblins=homes, treasure=(rx0, fy - th + 1, rx1, fy))
+                goblins=homes, treasure=(rx0, fy - th + 1, rx1, fy), tower=list(tower_spot),
+                vault=(sx0, fy - th - shell + 1, sx1, fy + shell))
 
 
 def seal(G, ctx, own, rng, box):
@@ -344,8 +345,12 @@ def place(d, ctx, rng, count=None):
 
 def shift(d, item, offset):
     out = shift_default(item, offset)
-    for key in ('door', 'home', 'entrance'):
-        out[key] = [item[key][0], item[key][1] + offset]
+    for key in ('door', 'home', 'entrance', 'tower'):
+        if key in item:
+            out[key] = [item[key][0], item[key][1] + offset]
+    if 'vault' in item:
+        v = item['vault']
+        out['vault'] = (v[0], v[1] + offset, v[2], v[3] + offset)
     out['chests'] = [[x, y + offset] for x, y in item['chests']]
     out['goblins'] = [[kind, [x, y + offset]] for kind, (x, y) in item['goblins']]
     t = item['treasure']
