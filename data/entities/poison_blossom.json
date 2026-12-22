@@ -1,0 +1,91 @@
+{
+    "id": "poison_blossom",
+    "class": "PoisonBlossom",
+    "script": "plant",
+    "name": "entities.poison_blossom",
+    "tags": ["enemy", "plant", "ranged"],
+    "image": "entity/poison_blossom.png",
+    "size": [14, 14],
+    "corner_radius": 0,
+    "mass": 50,
+    "friction": 0,
+    "gravity_scale": 0.0,
+    "sensor": true,
+    "track_radius": 1,
+    "invulnerability": 0.3,
+    "knockback_taken": 0,
+    "knockback_stun": 0,
+    "hurt_blink": {
+        "color": [255, 40, 40, 170],
+        "speed": 10
+    },
+    "death_animation": {
+        "duration": 0.45,
+        "spin": 0,
+        "hop": 0,
+        "flash": [255, 255, 255, 200]
+    },
+    "health": 2,
+    "damage": 0,
+    "hit_color": [150, 90, 160],
+    "hit_particles": "hit",
+    "death_particles": "plant_burst",
+    "light": {
+        "radius": 22,
+        "color": [150, 240, 90],
+        "intensity": 0.22,
+        "falloff": 1.8
+    },
+    "sounds": {
+        "hurt": "plant_hurt",
+        "death": "plant_death",
+        "attack": "plant_rustle"
+    },
+    "plant": {
+        "mounts": [
+            [0, -1],
+            [-1, 0],
+            [1, 0]
+        ],
+        "first_cooldown": [0.5, 1.5],
+        "pose_rate": 12,
+        "idle": {
+            "speed": 0.35,
+            "stretch": 0.06,
+            "lean": 0
+        },
+        "shoot": {
+            "range": 9,
+            "windup": 0.55,
+            "shrink": [0.32, 0.2],
+            "shake": 0.6,
+            "stretch": [1.35, 0.8],
+            "stretch_time": 0.08,
+            "recover": 0.35,
+            "cooldown": [1.8, 2.6],
+            "entity": "poison_shot",
+            "speed": 260,
+            "particles": "poison_burst",
+            "sound": "poison_spit"
+        },
+        "wilt": {
+            "stretch": 0.55,
+            "widen": 0.2
+        }
+    },
+    "spawn": {
+        "on": ["ceiling", "side"],
+        "biomes": ["lush"],
+        "persistent": true,
+        "spacing": 8,
+        "count_radius": 40,
+        "interval": 1.5,
+        "max_alive": 10,
+        "min_distance": 10,
+        "max_distance": 30,
+        "min_depth": 6,
+        "attempts": 60,
+        "despawn_distance": 60,
+        "room": false
+    }
+}

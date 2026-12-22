@@ -1,7 +1,11 @@
 {
     "id": "deepslate_hearth",
     "name": "blocks.hearth",
-    "tags": ["ore", "deepslate", "light"],
+    "tags": [
+        "ore",
+        "deepslate",
+        "light"
+    ],
     "image": "block/deepslate.png",
     "flip": "none",
     "overlay": "block/hearth.png",
@@ -51,8 +55,8 @@
         ],
         "spacing": 24,
         "depth": [
-            500,
-            1000
+            0,
+            500
         ],
         "max_depth": 2,
         "replace": [

@@ -1,0 +1,57 @@
+{
+    "id": "poison_shot",
+    "class": "WebShot",
+    "script": "web_shot",
+    "name": "entities.poison_shot",
+    "tags": [
+        "projectile",
+        "no_flip",
+        "deflectable"
+    ],
+    "size": [
+        5,
+        5
+    ],
+    "z": 6,
+    "radius": 3,
+    "color": [
+        130,
+        232,
+        70
+    ],
+    "outline": [
+        40,
+        120,
+        32
+    ],
+    "gravity_scale": 0.0,
+    "max_fall": 1000,
+    "life": 2.5,
+    "hit_tags": [
+        "enemy",
+        "ally"
+    ],
+    "light": {
+        "radius": 18,
+        "color": [
+            140,
+            255,
+            90
+        ],
+        "intensity": 0.35
+    },
+    "trail": {
+        "particles": "poison_trail",
+        "interval": 0.03
+    },
+    "hit": {
+        "particles": "poison_splash",
+        "sound": "poison_splat",
+        "damage": 0,
+        "parried_damage": 1,
+        "effect": "poison"
+    },
+    "ignore_tags": [
+        "plant"
+    ]
+}

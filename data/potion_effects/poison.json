@@ -1,0 +1,28 @@
+{
+    "id": "poison",
+    "name": "effects.poison",
+    "tags": [
+        "timed",
+        "harmful"
+    ],
+    "description": "effects.poison.description",
+    "color": [
+        110,
+        200,
+        70
+    ],
+    "tint": [
+        90,
+        210,
+        60,
+        120
+    ],
+    "duration": 6,
+    "script": "poison",
+    "status": {
+        "interval": 1.5,
+        "damage": 1,
+        "min_health": 1,
+        "particles": "poison_tick"
+    }
+}

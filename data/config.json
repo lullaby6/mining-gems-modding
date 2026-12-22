@@ -1,5 +1,5 @@
 {
-    "version": "0.0.18",
+    "version": "0.0.19",
     "user_folder": "Mining Gems",
     "window": {
         "width": 1280,
@@ -23,6 +23,7 @@
     },
     "icon_grid": {"size": 24, "half_below": 0.75, "round_up": 0.75},
     "settings": {
+        "renamed_controls": {"dash": "charm_activate"},
         "file": "save/settings.json",
         "defaults": {
             "language": "en",
@@ -30,7 +31,6 @@
             "lan_port": "",
             "disabled_mods": [],
             "fullscreen": false,
-            "lighting": true,
             "fog": true,
             "screen_shake": true,
             "speed_zoom": false,
@@ -55,7 +55,7 @@
         "particle_levels": {"off": 0, "low": 0.35, "medium": 0.7, "high": 1.0},
         "key_scopes": {"inventory_toss": "inventory", "player_list": "lan", "skip_tutorial": "solo", "inventory": "all", "pause": "all", "hotbar_1": "all", "hotbar_2": "all", "hotbar_3": "all", "hotbar_4": "all", "hotbar_5": "all", "hotbar_6": "all", "hotbar_7": "all", "hotbar_8": "all", "hotbar_9": "all"},
         "scope_parents": {"lan": "game", "solo": "game"},
-        "rebindable": ["left", "right", "jump", "down", "sneak", "sprint", "dash", "inventory", "interact", "chat", "player_list", "cycle_item", "inventory_toss", "pause", "skip_tutorial", "screenshot", "fullscreen", "debug", "hotbar_1", "hotbar_2", "hotbar_3", "hotbar_4", "hotbar_5", "hotbar_6", "hotbar_7", "hotbar_8", "hotbar_9"]
+        "rebindable": ["left", "right", "jump", "down", "sneak", "sprint", "charm_activate", "inventory", "interact", "chat", "player_list", "cycle_item", "inventory_toss", "pause", "skip_tutorial", "screenshot", "fullscreen", "debug", "hotbar_1", "hotbar_2", "hotbar_3", "hotbar_4", "hotbar_5", "hotbar_6", "hotbar_7", "hotbar_8", "hotbar_9"]
     },
     "inventory": {
         "size": 36,
@@ -104,6 +104,7 @@
     "generation": {
         "base_block": "stone",
         "surface_layers": [["grass", 1], ["dirt", 3]],
+        "biome_order_salt": 4211,
         "surface_y": 60,
         "surface_amplitude": 10,
         "surface_noise": [[60, 0.6], [20, 0.3], [7, 0.1]],
@@ -168,7 +169,7 @@
         "track_radius": 2,
         "pickup_range": 4,
         "pickup_particles": "item_pickup",
-        "magnet": {"range": 1.2, "speed": 190, "accel": 1600},
+        "magnet": {"range": 1.2, "speed": 150, "accel": 1600},
         "merge": {"threshold": 5, "radius": 18, "interval": 0.2, "copies": 3, "step_x": -2, "step_y": -1, "shades": [0.68, 0.84, 1.0]},
         "picker": {"min_drops": 4, "min_unique_items": 4, "hover_radius": 14, "keep_radius": 22, "link_radius": 18, "max_radius": 32, "scroll_sound": "hotbar_select"},
         "full_warning": 3.0,
@@ -218,7 +219,7 @@
     "combat": {
         "enemy_damage_cap": 1,
         "enemy_damage_cap_exempt": ["boss", "armed"],
-        "allied_tags": ["goblin"],
+        "allied_tags": ["goblin", "mummy"],
         "separation": {"allow": 2, "strength": 40, "inset": 2, "grid_from": 32, "apart_tags": ["ally"], "apart_speed": 20},
         "sneak_detection": 0.5,
         "vault": {"probe": 3, "speed_ratio": 0.75, "time": 0.4, "lift": 4},
@@ -228,6 +229,7 @@
         "telegraph": {"windup": 0.45, "lunge": 1.2, "color": [255, 226, 120, 150], "pulse": 16, "shake": 1},
         "projectile_parry": {"enabled": true, "tag": "deflectable", "window": 0.12, "aim_margin": 8, "speed": 1.2, "min_speed": 260, "particles": "crit", "particle_count": 6, "sound": "hit", "hit_stop": 0.05, "net_reach": 4},
         "melee_parry": {"enabled": true, "window": 0.12, "reach": 3.0, "cone_margin": 25, "particles": "parry_spark", "sound": "parry", "hit_stop": 0.14, "shake": {"intensity": 2.5, "duration": 0.18, "decay": true}, "ring": {"radius": [3, 11], "width": 1, "time": 0.24, "colors": [[255, 255, 255], [255, 226, 120]], "z": 8}, "light": {"radius": 48, "color": [255, 240, 200], "intensity": 0.9, "falloff": 1.5}},
+        "crit_fx": {"rays": 8, "inner": [1, 6], "outer": [4, 12], "short": 0.6, "time": 0.22, "colors": [[255, 255, 255], [255, 226, 90], [255, 150, 40]], "z": 8, "light": {"radius": 40, "color": [255, 210, 120], "intensity": 0.8, "falloff": 1.5}, "sound": "crit_hit", "hit_stop": 0.05, "shake": {"intensity": 1.5, "duration": 0.12, "decay": true}},
         "damage_numbers": {
             "font_size": 20,
             "enemy_color": [255, 70, 60],
@@ -376,6 +378,7 @@
         "particle_shades": [1.0, 0.7, 1.25]
     },
     "net": {
+        "creature_fx": {"sound_margin": 2, "shake_range": 16, "particle_range": 40},
         "sync_tags": ["enemy", "boss", "npc", "item_drop", "falling_block", "projectile", "thrown"],
         "hit_tags": ["projectile"],
         "remote_knockback": [140, 100],
@@ -496,7 +499,7 @@
         "down": ["s"],
         "sneak": ["left shift"],
         "sprint": ["left ctrl"],
-        "dash": ["c"],
+        "charm_activate": ["c"],
         "pause": ["p", "escape"],
         "inventory": ["e"],
         "interact": ["f"],

@@ -1,7 +1,11 @@
 {
     "id": "grass_1",
     "name": "blocks.grass_1",
-    "tags": ["plant", "trample", "decoration"],
+    "tags": [
+        "plant",
+        "trample",
+        "decoration"
+    ],
     "image": "block/grass_1.png",
     "solid": false,
     "breakable": true,
@@ -18,7 +22,10 @@
     "needs_support": "below",
     "decoration": {
         "spawn": "surface",
-        "on": "grass",
+        "on": [
+            "grass",
+            "moss"
+        ],
         "chance": 0.45
     },
     "sounds": {

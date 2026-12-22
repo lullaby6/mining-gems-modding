@@ -1,7 +1,12 @@
 {
     "id": "deepslate_diamond",
     "name": "blocks.diamond",
-    "tags": ["ore", "deepslate", "gem", "light"],
+    "tags": [
+        "ore",
+        "deepslate",
+        "gem",
+        "light"
+    ],
     "image": "block/deepslate.png",
     "flip": "none",
     "overlay": "block/diamond.png",
@@ -50,8 +55,8 @@
             3
         ],
         "depth": [
-            600,
-            1000
+            100,
+            500
         ],
         "max_depth": 2,
         "replace": [

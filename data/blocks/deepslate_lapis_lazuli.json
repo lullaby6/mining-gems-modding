@@ -1,7 +1,12 @@
 {
     "id": "deepslate_lapis_lazuli",
     "name": "blocks.lapis_lazuli",
-    "tags": ["ore", "deepslate", "gem", "light"],
+    "tags": [
+        "ore",
+        "deepslate",
+        "gem",
+        "light"
+    ],
     "image": "block/deepslate.png",
     "flip": "none",
     "overlay": "block/lapis_lazuli.png",
@@ -50,8 +55,8 @@
             6
         ],
         "depth": [
-            450,
-            1000
+            0,
+            500
         ],
         "max_depth": 3,
         "replace": [

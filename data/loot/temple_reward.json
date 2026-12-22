@@ -28,6 +28,6 @@
         {"item": "coin", "weight": 10, "count": [2, 5], "max": 8}
     ],
     "bonus": [
-        {"tag": "charm", "chance": 0.75, "count": [1, 1]}
+        {"tag": "charm", "chance": 1.0, "count": [1, 1]}
     ]
 }

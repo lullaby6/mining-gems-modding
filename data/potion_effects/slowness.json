@@ -1,0 +1,25 @@
+{
+    "id": "slowness",
+    "name": "effects.slowness",
+    "tags": [
+        "timed",
+        "harmful"
+    ],
+    "description": "effects.slowness.description",
+    "color": [
+        96,
+        112,
+        140
+    ],
+    "tint": [
+        110,
+        130,
+        170,
+        90
+    ],
+    "duration": 4,
+    "modifiers": {
+        "run_speed": 0.55
+    },
+    "script": null
+}

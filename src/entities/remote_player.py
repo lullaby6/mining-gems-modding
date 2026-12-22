@@ -1,7 +1,7 @@
 import math, random
 from engine import Sprite, gfx
 from src import art, config, content, pixel_fx
-from src.effects import Swirl
+from src.effects import Swirl, tint_of
 from src.entities.entity import entity_image
 from src.ui import fonts
 from src.ui.widgets import pixel_bar
@@ -312,6 +312,8 @@ class RemotePlayer(Sprite):
         self.mining_tile = tuple(mt) if mt else None
         self.mine_progress = float(st.get('mp', 0.0))
         self.effect_ids = list(st.get('fx') or ())
+        if not self.dead:
+            self.tint = tint_of(self.effect_ids)     # poisoned: green
         if 'ch' in st:
             self.charms = [cid for cid in (st.get('ch') or ()) if cid]
             self._charm_gathering = None

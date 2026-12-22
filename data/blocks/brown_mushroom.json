@@ -32,7 +32,9 @@
         "on": [
             "stone",
             "deepslate",
-            "dirt"
+            "dirt",
+            "sandstone",
+            "moss"
         ]
     },
     "sounds": {

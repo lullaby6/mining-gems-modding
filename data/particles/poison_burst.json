@@ -1,0 +1,45 @@
+{
+    "id": "poison_burst",
+    "tags": [
+        "creature"
+    ],
+    "count": 14,
+    "shape": "square",
+    "size": [
+        1,
+        2
+    ],
+    "colors": [
+        [
+            170,
+            250,
+            100
+        ],
+        [
+            110,
+            210,
+            70
+        ],
+        [
+            60,
+            150,
+            50
+        ]
+    ],
+    "speed": [
+        40,
+        110
+    ],
+    "angle": [
+        0,
+        360
+    ],
+    "gravity": 30,
+    "drag": 0.85,
+    "life": [
+        0.2,
+        0.45
+    ],
+    "shrink": true,
+    "spread": 2
+}

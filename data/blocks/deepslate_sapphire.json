@@ -1,7 +1,12 @@
 {
     "id": "deepslate_sapphire",
     "name": "blocks.sapphire",
-    "tags": ["ore", "deepslate", "gem", "light"],
+    "tags": [
+        "ore",
+        "deepslate",
+        "gem",
+        "light"
+    ],
     "image": "block/deepslate.png",
     "flip": "none",
     "overlay": "block/sapphire.png",
@@ -50,8 +55,8 @@
             4
         ],
         "depth": [
-            460,
-            1000
+            0,
+            500
         ],
         "max_depth": 2,
         "replace": [

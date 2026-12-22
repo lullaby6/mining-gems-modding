@@ -1,0 +1,153 @@
+{
+    "id": "pyramid_treasure",
+    "tags": ["container", "pyramid"],
+    "rolls": [5, 7],
+    "entries": [
+        {
+            "empty": true,
+            "weight": 4
+        },
+        {
+            "item": "coal",
+            "weight": 7,
+            "count": [3, 8]
+        },
+        {
+            "item": "copper",
+            "weight": 7,
+            "count": [2, 6]
+        },
+        {
+            "item": "iron",
+            "weight": 7,
+            "count": [2, 5]
+        },
+        {
+            "item": "quartz",
+            "weight": 12,
+            "count": [2, 5]
+        },
+        {
+            "item": "silver",
+            "weight": 17,
+            "count": [1, 4]
+        },
+        {
+            "item": "gold",
+            "weight": 16,
+            "count": [1, 4]
+        },
+        {
+            "item": "amethyst",
+            "weight": 8,
+            "count": [1, 3]
+        },
+        {
+            "item": "lapis_lazuli",
+            "weight": 9,
+            "count": [1, 3]
+        },
+        {
+            "item": "ruby",
+            "weight": 8,
+            "count": [1, 2]
+        },
+        {
+            "item": "sapphire",
+            "weight": 8,
+            "count": [1, 2]
+        },
+        {
+            "item": "emerald",
+            "weight": 6,
+            "count": [1, 2]
+        },
+        {
+            "item": "diamond",
+            "weight": 5,
+            "count": [1, 2]
+        },
+        {
+            "item": "potion_health",
+            "weight": 2,
+            "count": [1, 1]
+        },
+        {
+            "item": "potion_haste",
+            "weight": 2,
+            "count": [1, 1]
+        },
+        {
+            "item": "potion_glowing",
+            "weight": 2,
+            "count": [1, 1]
+        },
+        {
+            "item": "potion_strength",
+            "weight": 2,
+            "count": [1, 1]
+        },
+        {
+            "item": "potion_speed",
+            "weight": 2,
+            "count": [1, 1]
+        },
+        {
+            "item": "potion_slow_falling",
+            "weight": 1,
+            "count": [1, 1]
+        },
+        {
+            "item": "potion_resistance",
+            "weight": 1,
+            "count": [1, 1]
+        },
+        {
+            "item": "potion_fire_resistance",
+            "weight": 1,
+            "count": [1, 1]
+        },
+        {
+            "item": "potion_water_breathing",
+            "weight": 1,
+            "count": [1, 1]
+        },
+        {
+            "item": "potion_jump_boost",
+            "weight": 1,
+            "count": [1, 1]
+        },
+        {
+            "item": "potion_rage",
+            "weight": 1,
+            "count": [1, 1]
+        },
+        {
+            "item": "potion_thorns",
+            "weight": 1,
+            "count": [1, 1]
+        },
+        {
+            "item": "potion_bouncy",
+            "weight": 1,
+            "count": [1, 1]
+        },
+        {
+            "item": "dynamite",
+            "weight": 4,
+            "count": [1, 3]
+        },
+        {
+            "item": "coin",
+            "weight": 12,
+            "count": [4, 10],
+            "max": 20
+        },
+        {
+            "tag": "charm",
+            "weight": 5,
+            "count": [1, 1],
+            "max": 1
+        }
+    ]
+}

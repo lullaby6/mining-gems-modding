@@ -1,14 +1,26 @@
 {
     "id": "waystone",
     "name": "blocks.waystone",
-    "tags": ["waystone", "decoration", "unbreakable"],
+    "tags": [
+        "waystone",
+        "decoration",
+        "unbreakable"
+    ],
     "image": "block/waystone.png",
     "flip": "none",
     "solid": true,
     "breakable": false,
     "needs_support": "below",
-    "particle_color": [150, 80, 220],
-    "map_color": [120, 96, 150],
+    "particle_color": [
+        150,
+        80,
+        220
+    ],
+    "map_color": [
+        120,
+        96,
+        150
+    ],
     "decoration": {
         "spawn": "floor",
         "per_1000": 50,
@@ -17,15 +29,43 @@
         "spacing": 40,
         "dry": true,
         "open_sides": true,
-        "on": ["stone", "deepslate"],
-        "body": {"block": "waystone_base", "count": [1, 1]}
+        "on": [
+            "stone",
+            "deepslate",
+            "sandstone",
+            "moss"
+        ],
+        "body": {
+            "block": "waystone_base",
+            "count": [
+                1,
+                1
+            ]
+        }
     },
     "waystone": {
         "becomes": "waystone_active",
-        "activate": {"particles": "waystone_burst", "sound": "waystone_activate",
-                     "shake": {"intensity": 1.6, "duration": 0.15, "decay": true}}
+        "activate": {
+            "particles": "waystone_burst",
+            "sound": "waystone_activate",
+            "shake": {
+                "intensity": 1.6,
+                "duration": 0.15,
+                "decay": true
+            }
+        }
     },
-    "prompt": {"text": "waystone.activate_prompt", "icon": "bolt", "color": [214, 160, 255]},
-    "sounds": {"step": "step_stone"},
+    "prompt": {
+        "text": "waystone.activate_prompt",
+        "icon": "bolt",
+        "color": [
+            214,
+            160,
+            255
+        ]
+    },
+    "sounds": {
+        "step": "step_stone"
+    },
     "script": "waystone"
 }

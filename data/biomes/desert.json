@@ -1,0 +1,53 @@
+{
+    "id": "desert",
+    "name": "biomes.desert",
+    "tags": [
+        "cave",
+        "tier_1"
+    ],
+    "order": 1,
+    "height": 500,
+    "base_block": "sandstone",
+    "cave_layers": [
+        [
+            4,
+            0.57,
+            0.5
+        ],
+        [
+            2,
+            0.6,
+            0.55
+        ],
+        [
+            1,
+            0.62,
+            0.6
+        ]
+    ],
+    "tunnels": 70,
+    "structures": {
+        "dungeon": [
+            6,
+            8
+        ],
+        "temple": [
+            2,
+            3
+        ],
+        "mineshaft": [
+            3,
+            5
+        ]
+    },
+    "boss": "giant_wall_spider",
+    "fog": {
+        "color": [
+            112,
+            92,
+            64
+        ]
+    },
+    "seal": 8,
+    "block_swap": {"stone_brick": "sandstone_brick", "arena_brick": "sandstone_arena_brick"}
+}

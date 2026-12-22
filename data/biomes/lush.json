@@ -1,0 +1,95 @@
+{
+    "id": "lush",
+    "name": "biomes.lush",
+    "tags": [
+        "cave",
+        "tier_1"
+    ],
+    "order": 2,
+    "height": 500,
+    "base_block": "stone",
+    "cave_layers": [
+        [
+            4,
+            0.57,
+            0.5
+        ],
+        [
+            2,
+            0.6,
+            0.55
+        ],
+        [
+            1,
+            0.62,
+            0.6
+        ]
+    ],
+    "tunnels": 70,
+    "structures": {
+        "dungeon": [
+            6,
+            8
+        ],
+        "temple": [
+            2,
+            3
+        ],
+        "mineshaft": [
+            3,
+            5
+        ]
+    },
+    "boss": "giant_wall_spider",
+    "fog": {
+        "color": [
+            62,
+            96,
+            66
+        ]
+    },
+    "seal": 8,
+    "cave_surface": {
+        "block": "moss",
+        "thickness": 3,
+        "replace": {
+            "glow_lichen_stone": "glow_lichen_moss"
+        }
+    },
+    "cave_pools": {
+        "liquid": "water",
+        "rim": "clay",
+        "per_1000_floor": 250,
+        "width": [
+            2,
+            6
+        ],
+        "depth": [
+            1,
+            2
+        ],
+        "margin": 2
+    },
+    "decorations": {
+        "rose": {
+            "chance": 0.35
+        },
+        "vine": {
+            "per_1000": 180,
+            "full_chance": 0.5,
+            "length": [
+                3,
+                12
+            ]
+        },
+        "glow_lichen": {
+            "per_1000_surface": 30,
+            "per_1000_open": 5
+        }
+    },
+    "veins": {
+        "glow_lichen_stone": {
+            "per_1000_exposed": 40
+        }
+    }
+}

@@ -1,52 +1,165 @@
 {
     "id": "mineshaft",
-    "tags": ["structure", "zone"],
+    "tags": [
+        "structure",
+        "zone"
+    ],
     "script": "src.world.mineshaft",
     "order": 30,
     "stage": "after_arena",
     "rng_salt": 555,
     "biome_key": "mineshafts",
-    "protect_walls": ["wood"],
+    "protect_walls": [
+        "wood"
+    ],
     "avoid_pad": 8,
     "self_pad": 3,
     "wall_pad": 2,
-    "zone": {"mask": true},
-    "count": [3, 5],
+    "zone": {
+        "mask": true
+    },
+    "count": [
+        3,
+        5
+    ],
     "min_depth": 65,
     "spacing": 125,
     "tries": 60,
     "margin_x": 35,
     "floor_margin": 36,
-    "levels": [3, 5],
-    "corridor_height": [3, 4],
-    "branch_length": [14, 32],
-    "level_gap": [8, 11],
+    "levels": [
+        3,
+        5
+    ],
+    "corridor_height": [
+        3,
+        4
+    ],
+    "branch_length": [
+        14,
+        32
+    ],
+    "level_gap": [
+        8,
+        11
+    ],
     "shaft_width": 3,
-    "side_shafts": [2, 4],
-    "side_shaft_levels": [1, 3],
-    "connect_shafts": [1, 3],
+    "side_shafts": [
+        2,
+        4
+    ],
+    "side_shaft_levels": [
+        1,
+        3
+    ],
+    "connect_shafts": [
+        1,
+        3
+    ],
     "side_shaft_margin": 6,
     "shaft_spacing": 10,
     "beam_spacing": 5,
     "exit_max_tunnel": 35,
-    "blocks": {"wood": "wood", "ladder": "ladder", "chest": "chest"},
-    "chest": {"count": [2, 5], "min_spacing": 9},
+    "blocks": {
+        "wood": "wood",
+        "ladder": "ladder",
+        "chest": "chest"
+    },
+    "chest": {
+        "count": [
+            2,
+            5
+        ],
+        "min_spacing": 9
+    },
     "decor": {
-        "floor": {"pot": [1, 3], "rock": [2, 5]},
-        "cobweb": {"clusters": [4, 7], "size": [1, 3], "ceiling_chance": 0.78},
-        "wall": {"glow_lichen": [1, 2]}
+        "floor": {
+            "pot": [
+                1,
+                3
+            ],
+            "rock": [
+                2,
+                5
+            ]
+        },
+        "cobweb": {
+            "clusters": [
+                4,
+                7
+            ],
+            "size": [
+                1,
+                3
+            ],
+            "ceiling_chance": 0.78
+        },
+        "wall": {
+            "glow_lichen": [
+                1,
+                2
+            ]
+        }
     },
     "spawning": {
         "max_enemies": 14,
-        "local": {"radius": 8, "max": 6, "per_kind": 3},
-        "defaults": {"min_distance": 9, "max_distance": 28, "min_depth": 0, "attempts": 60, "despawn_distance": 60},
+        "local": {
+            "radius": 8,
+            "max": 6,
+            "per_kind": 3
+        },
+        "defaults": {
+            "min_distance": 9,
+            "max_distance": 28,
+            "min_depth": 0,
+            "attempts": 60,
+            "despawn_distance": 60
+        },
         "enemies": {
-            "spider": {"chance": 0.9, "interval": 3.5, "max_alive": 6},
-            "wall_spider": {"chance": 0.75, "interval": 4.5, "max_alive": 4, "min_distance": 10, "attempts": 45},
-            "skeleton": {"interval": 4.5, "max_alive": 4},
-            "skeleton_bow": {"interval": 7, "max_alive": 3, "min_distance": 10},
-            "zombie": {"interval": 5, "max_alive": 4},
-            "zombie_miner": {"interval": 8, "max_alive": 2, "min_distance": 10}
+            "spider": {
+                "chance": 0.9,
+                "interval": 3.5,
+                "max_alive": 6
+            },
+            "wall_spider": {
+                "chance": 0.75,
+                "interval": 4.5,
+                "max_alive": 4,
+                "min_distance": 10,
+                "attempts": 45
+            },
+            "skeleton": {
+                "interval": 4.5,
+                "max_alive": 4
+            },
+            "skeleton_bow": {
+                "interval": 7,
+                "max_alive": 3,
+                "min_distance": 10
+            },
+            "zombie": {
+                "interval": 5,
+                "max_alive": 4
+            },
+            "zombie_miner": {
+                "interval": 8,
+                "max_alive": 2,
+                "min_distance": 10
+            },
+            "mummy": {
+                "interval": 4.5,
+                "max_alive": 4
+            },
+            "mummy_sword": {
+                "interval": 6,
+                "max_alive": 2,
+                "min_distance": 10
+            },
+            "mummy_bow": {
+                "interval": 7,
+                "max_alive": 2,
+                "min_distance": 10
+            }
         }
     }
 }

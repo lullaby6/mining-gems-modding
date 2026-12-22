@@ -49,6 +49,7 @@ def swing(attacker, item, angle, targets, crit_chance=0.0, crit=None, damage=Non
             hits.append(o)
             if is_crit and crit:
                 attacker.scene.particles.play(crit['particles'], o.center_x, o.center_y)
+                crit_fx(attacker.scene, o.center_x, o.center_y, local=attacker.has_tag('player'))
             item.call('on_hit', attacker, o, amount, is_crit)
             hooks.emit('melee_hit', attacker, item, o, amount, is_crit)
     audio.play_for(item, 'swing', x, y)
@@ -87,6 +88,20 @@ def parry_fx(scene, x, y):
     if particles is not None:
         particles.play(PROJECTILE_PARRY['particles'], x, y, count=PROJECTILE_PARRY['particle_count'])
     audio.play(PROJECTILE_PARRY['sound'], x, y)
+
+
+def crit_fx(scene, x, y, local=True, exclude=None):
+    # a critical hit: a star of rays with light (fx.CritFlash), the hit sound higher pitched (crit_hit) and, for whoever
+    # struck it, a beat of hit-stop and shake (combat.crit_fx)
+    if hasattr(scene, 'net_broadcast'):  # LAN: everyone sees it (exclude = the client that struck, it already did)
+        scene.net_broadcast({'t': 'fx', 'k': 'crit', 'x': round(x, 1), 'y': round(y, 1)}, exclude=exclude)
+    c = config.COMBAT['crit_fx']
+    scene.add(fx.CritFlash(x, y))
+    audio.play(c['sound'], x, y)
+    game = getattr(scene, 'game', None)
+    if local and game is not None and getattr(game, 'camera', None) is not None:
+        fx.hit_stop(game, c['hit_stop'])
+        fx.shake(game.camera, **c['shake'])
 
 
 def faces(attacker, angle, half, target):

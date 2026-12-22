@@ -1,18 +1,26 @@
 {
     "id": "temple",
-    "tags": ["structure", "raid"],
+    "tags": [
+        "structure",
+        "raid"
+    ],
     "script": "src.world.temple",
     "order": 20,
     "stage": "after_arena",
     "rng_salt": 777,
     "biome_key": "temples",
-    "protect_walls": ["arena_brick"],
+    "protect_walls": [
+        "arena_brick"
+    ],
     "avoid_pad": 8,
     "arena_pad": 12,
     "wall_pad": 0,
     "block": "arena_brick",
     "chest": "temple_chest",
-    "count": [2, 3],
+    "count": [
+        2,
+        3
+    ],
     "min_depth": 55,
     "bottom_margin": 42,
     "margin_x": 24,
@@ -24,9 +32,43 @@
     "dome": 5,
     "door_height": 3,
     "corridor": 5,
-    "tunnel": {"length": [26, 52], "radius": [1.0, 1.5], "rise": 0.35, "flatten": 0.8},
-    "platforms": {"rows": [3, 7], "length": [[5, 7], [4, 5]], "vine": "vine", "torch": false},
-    "center_platform": {"row": 6, "length": [6, 8]},
+    "tunnel": {
+        "length": [
+            26,
+            52
+        ],
+        "radius": [
+            1.0,
+            1.5
+        ],
+        "rise": 0.35,
+        "flatten": 0.8
+    },
+    "platforms": {
+        "rows": [
+            3,
+            7
+        ],
+        "length": [
+            [
+                5,
+                7
+            ],
+            [
+                4,
+                5
+            ]
+        ],
+        "vine": "vine",
+        "torch": false
+    },
+    "center_platform": {
+        "row": 6,
+        "length": [
+            6,
+            8
+        ]
+    },
     "chest_torches": 0,
     "torch": "torch",
     "lichen": {
@@ -35,29 +77,199 @@
         "under_platforms": 0.65,
         "walls": 10,
         "floor": 6,
-        "back_wall": {"spacing": 3.5, "cluster": [2, 3]}
+        "back_wall": {
+            "spacing": 3.5,
+            "cluster": [
+                2,
+                3
+            ]
+        }
     },
-    "decor": {"floor": {"block": "rock", "count": 4}, "corner": {"block": "cobweb", "count": 8}},
+    "decor": {
+        "floor": {
+            "block": "rock",
+            "count": 4
+        },
+        "corner": {
+            "block": "cobweb",
+            "count": 8
+        }
+    },
     "raid": {
-        "waves": [3, 5],
+        "waves": [
+            3,
+            5
+        ],
         "trap_delay": 0.55,
         "telegraph": 0.95,
         "between_waves": 1.5,
         "victory_delay": 0.85,
         "min_player_dist": 4.0,
-        "base_count": [3, 4],
+        "base_count": [
+            3,
+            4
+        ],
         "per_wave": 1,
         "max_per_wave": 9,
-        "player_scale": {"1": 1.0, "2": 1.35, "3": 1.65, "4": 2.0},
+        "player_scale": {
+            "1": 1.0,
+            "2": 1.35,
+            "3": 1.65,
+            "4": 2.0
+        },
         "chest_locked": "temple_chest_locked",
         "chest_opened": "chest_opened",
         "wave_loot": "temple_wave",
         "reward_loot": "temple_reward",
-        "wall_enemies": ["wall_spider"],
+        "wall_enemies": [
+            "wall_spider"
+        ],
         "pools": [
-            [["zombie", 3], ["skeleton", 3], ["spider", 3], ["wall_spider", 2], ["slime", 3]],
-            [["zombie", 3], ["skeleton", 2], ["skeleton_sword", 2], ["skeleton_bow", 2], ["spider", 3], ["wall_spider", 3], ["slime", 2]],
-            [["zombie", 2], ["skeleton_sword", 3], ["skeleton_axe", 2], ["skeleton_bow", 3], ["spider", 3], ["wall_spider", 3], ["slime", 2]]
+            [
+                [
+                    "zombie",
+                    3
+                ],
+                [
+                    "skeleton",
+                    3
+                ],
+                [
+                    "spider",
+                    3
+                ],
+                [
+                    "wall_spider",
+                    2
+                ],
+                [
+                    "slime",
+                    3
+                ],
+                [
+                    "mummy",
+                    3,
+                    {
+                        "biomes": [
+                            "desert"
+                        ]
+                    }
+                ]
+            ],
+            [
+                [
+                    "zombie",
+                    3
+                ],
+                [
+                    "skeleton",
+                    2
+                ],
+                [
+                    "skeleton_sword",
+                    2
+                ],
+                [
+                    "skeleton_bow",
+                    2
+                ],
+                [
+                    "spider",
+                    3
+                ],
+                [
+                    "wall_spider",
+                    3
+                ],
+                [
+                    "slime",
+                    2
+                ],
+                [
+                    "mummy",
+                    2,
+                    {
+                        "biomes": [
+                            "desert"
+                        ]
+                    }
+                ],
+                [
+                    "mummy_sword",
+                    2,
+                    {
+                        "biomes": [
+                            "desert"
+                        ]
+                    }
+                ],
+                [
+                    "mummy_bow",
+                    2,
+                    {
+                        "biomes": [
+                            "desert"
+                        ]
+                    }
+                ]
+            ],
+            [
+                [
+                    "zombie",
+                    2
+                ],
+                [
+                    "skeleton_sword",
+                    3
+                ],
+                [
+                    "skeleton_axe",
+                    2
+                ],
+                [
+                    "skeleton_bow",
+                    3
+                ],
+                [
+                    "spider",
+                    3
+                ],
+                [
+                    "wall_spider",
+                    3
+                ],
+                [
+                    "slime",
+                    2
+                ],
+                [
+                    "mummy_sword",
+                    3,
+                    {
+                        "biomes": [
+                            "desert"
+                        ]
+                    }
+                ],
+                [
+                    "mummy_axe",
+                    2,
+                    {
+                        "biomes": [
+                            "desert"
+                        ]
+                    }
+                ],
+                [
+                    "mummy_bow",
+                    3,
+                    {
+                        "biomes": [
+                            "desert"
+                        ]
+                    }
+                ]
+            ]
         ],
         "sounds": {
             "trap_close": "rock_collapse",
@@ -77,16 +289,36 @@
             "victory": "temple_victory"
         },
         "shakes": {
-            "trap": {"intensity": 3.2, "duration": 0.75, "decay": true},
-            "wave": {"intensity": 1.8, "duration": 0.35, "decay": true},
-            "victory": {"intensity": 2.8, "duration": 0.6, "decay": true}
+            "trap": {
+                "intensity": 3.2,
+                "duration": 0.75,
+                "decay": true
+            },
+            "wave": {
+                "intensity": 1.8,
+                "duration": 0.35,
+                "decay": true
+            },
+            "victory": {
+                "intensity": 2.8,
+                "duration": 0.6,
+                "decay": true
+            }
         },
         "sigil": {
             "z": 7,
             "radius": 11,
             "beam_height": 26,
-            "color": [242, 74, 96],
-            "core_color": [255, 224, 150],
+            "color": [
+                242,
+                74,
+                96
+            ],
+            "core_color": [
+                255,
+                224,
+                150
+            ],
             "pulse_speed": 10.0,
             "beam_fade": 3,
             "beam_scroll": 12.0,

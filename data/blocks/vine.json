@@ -2,6 +2,8 @@
     "id": "vine",
     "name": "blocks.vine",
     "tags": ["plant", "climbable", "decoration"],
+    "needs_support": "above",
+    "support_prune": false,
     "image": "block/vine.png",
     "solid": false,
     "breakable": true,

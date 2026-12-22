@@ -1,6 +1,7 @@
 # Modding Mining Gems
 
 Mods live in the `mods/` folder next to the game executable (or in the project root when running from source). Each mod can be either:
+
 - a **folder** containing a `mod.json` file (e.g. `mods/bloody_dagger/mod.json`), or
 - a **`.zip` archive** containing `mod.json` (e.g. `mods/bloody_dagger.zip`).
 
@@ -63,11 +64,11 @@ Players can drop a `.zip` file straight into `mods/` without extracting it — J
 
 ```json
 {
-    "name": "Bloody Dagger",
-    "author": "YourName",
-    "version": "1.0.0",
-    "game_version": "0.0.18",
-    "description": "Adds a crimson dagger that can make enemies bleed."
+  "name": "Bloody Dagger",
+  "author": "YourName",
+  "version": "1.0.0",
+  "game_version": "0.0.19",
+  "description": "Adds a crimson dagger that can make enemies bleed."
 }
 ```
 
@@ -79,6 +80,7 @@ If a mod's `game_version` does not match the current game version, it is forced 
 ## Enabling mods
 
 When at least one mod is installed in `mods/`:
+
 - **Main Menu -> Mods** lets you browse installed mods, search/filter/sort them, and inspect their details and compatibility.
 - **Saves -> Mods** (per slot) lets you enable or disable gameplay mods per world. Editing mods on an already-created world shows a warning since missing blocks, items, or entities can break an existing save.
 - **Language packs** (mods that add a new `data/languages/<code>.json` with a `"language"` key) are automatically added to **Options -> Language** as long as their `game_version` matches.
@@ -91,29 +93,29 @@ Example item (`mods/my_mod/data/items/ruby_blade.json`):
 
 ```json
 {
-    "id": "ruby_blade",
-    "name": "items.ruby_blade",
-    "description": "items.ruby_blade.description",
-    "tags": ["weapon", "rare", "melee"],
-    "image": "item/iron_sword.png",
-    "category": "weapon",
-    "rarity": "rare",
-    "stack": 1,
-    "held_scale": 1.6,
-    "tool": "sword",
-    "mining_speed": 0.4,
-    "damage": 4,
-    "knockback": [180, 120],
-    "attack_cooldown": 0.35,
-    "swing_time": 0.18,
-    "attack": {
-        "reach": 2.9,
-        "cone": 45,
-        "slash": "particle/slash.png",
-        "slash_angle": 0,
-        "slash_life": 0.16
-    },
-    "sounds": {"swing": "swing", "hit": "hit", "pickup": "pickup"}
+  "id": "ruby_blade",
+  "name": "items.ruby_blade",
+  "description": "items.ruby_blade.description",
+  "tags": ["weapon", "rare", "melee"],
+  "image": "item/iron_sword.png",
+  "category": "weapon",
+  "rarity": "rare",
+  "stack": 1,
+  "held_scale": 1.6,
+  "tool": "sword",
+  "mining_speed": 0.4,
+  "damage": 4,
+  "knockback": [180, 120],
+  "attack_cooldown": 0.35,
+  "swing_time": 0.18,
+  "attack": {
+    "reach": 2.9,
+    "cone": 45,
+    "slash": "particle/slash.png",
+    "slash_angle": 0,
+    "slash_life": 0.16
+  },
+  "sounds": { "swing": "swing", "hit": "hit", "pickup": "pickup" }
 }
 ```
 
@@ -121,10 +123,10 @@ Add its text under `data/languages/en.json` (and any other language code you wan
 
 ```json
 {
-    "items": {
-        "ruby_blade": "Ruby Blade",
-        "ruby_blade.description": "A heavy blade cut from cave ruby."
-    }
+  "items": {
+    "ruby_blade": "Ruby Blade",
+    "ruby_blade.description": "A heavy blade cut from cave ruby."
+  }
 }
 ```
 
@@ -135,6 +137,7 @@ Add its text under `data/languages/en.json` (and any other language code you wan
 If you want to add something to an existing definition without copying the whole file, put a partial JSON under `data/patches/<kind>/<id>.json`.
 
 Merge rules:
+
 - Objects are merged recursively.
 - Lists are appended to the existing list.
 - Strings, numbers, and booleans replace the existing value.
@@ -143,20 +146,25 @@ For example, adding a weapon to the cave merchant (`data/patches/entities/seller
 
 ```json
 {
-    "trade": {
-        "stock": {
-            "cave": {
-                "random": [
-                    {
-                        "weight": 2,
-                        "offers": [
-                            {"item": "bloody_dagger", "count": 1, "price": [14, 20], "max": 1}
-                        ]
-                    }
-                ]
-            }
-        }
+  "trade": {
+    "stock": {
+      "cave": {
+        "random": [
+          {
+            "weight": 2,
+            "offers": [
+              {
+                "item": "bloody_dagger",
+                "count": 1,
+                "price": [14, 20],
+                "max": 1
+              }
+            ]
+          }
+        ]
+      }
     }
+  }
 }
 ```
 
@@ -185,6 +193,8 @@ If you want to see how any vanilla item, block, liquid, structure, or enemy work
   - `on_hit(item, attacker, target, damage, crit)` -> runs when a melee hit lands.
   - `on_use(item, player)` / `on_primary(item, player)` / `on_select(item, player, slot)` / `trajectory_spec(item, player)`.
   - `on_charm_update(item, player, dt)` / `on_charm_damaged(item, player, amount)` / `charm_overlay(item, player)`.
+  - `on_charm_activate(item, player)`: the charm key (`charm_activate`, C by default) was pressed; every equipped charm gets it (the Dashmaster dashes).
+  - `on_charm_event(item, player, event)`: something happened to the player that a charm may react to; today `'pogo'` (the Dashmaster gives the midair dash back).
   - `desc_values(item)` / `tooltip_stats(item)` -> dynamic tooltip placeholders or extra stat lines (or use declarative `"desc_vars"` and `"tooltip_stats"` directly in item JSON).
 - **Entities & projectiles**:
   - `on_image(entity_def, surface)` -> modify the entity sprite in code.
@@ -202,6 +212,8 @@ If you want to see how any vanilla item, block, liquid, structure, or enemy work
 - **Potion effects** (`data/potion_effects/`, scripts in `src/potion_effects/`):
   - `on_effect_damaged(effect, player, amount)` -> the player who has the effect took damage (see `src/potion_effects/thorns.py`).
   - `on_effect_land(effect, player, height)` -> the player landed after falling `height` blocks (see `src/potion_effects/bounce.py`).
+  - `on_effect_update(effect, player, dt)` -> every frame while the player has the effect (see `src/potion_effects/poison.py`).
+  - `on_status_tick(effect, creature, dt)` -> a creature that isn't the player got the effect from `src.effects.inflict(target, effect_id, scene)` (a projectile's `hit.effect`): it runs as a status every `status.interval` seconds, tinted with the effect's `tint`.
 
 ### Global event hooks (`src/mod.py` + `src.hooks`)
 
@@ -226,13 +238,14 @@ def on_load(mod):
 All registered listeners are cleared automatically when switching worlds or returning to the menu.
 
 Available global hooks:
+
 - **World & scene**: `world_generated(world, seed)` (always on the main thread, even when the world was generated on a worker thread while the screen faded out; structure scripts, `place` / `shift`, can run on that thread, so they should only work on the arrays they're given), `game_start(scene)`, `game_update(scene, dt)`, `entity_spawned(scene, entity)`, `lan_chat(scene, pid, name, text)`
 - **Blocks**: `block_mined(scene, block, tx, ty, player)`, `block_placed(scene, block, tx, ty, player)`
-- **Combat & entities**: `before_damage(ctx, victim)` *(modify)*, `after_damage(victim, amount, source_x, crit)`, `entity_killed(victim, scene)`, `melee_hit(attacker, item, target, amount, crit)`, `projectile_hit(proj, target, amount, crit)`, `player_parry(player, attacker, scene)` (experimental melee parry: a swing toward an enemy cancelled its blow), `projectile_parried(attacker, projectile, scene)` (a player's swing knocked an enemy arrow away)
-- **Player**: `player_update(player, dt)`, `player_jump(player)`, `player_land(player, height)`, `player_hurt(player, amount)`, `player_kill(player, victim, scene)`, `player_death(player)`, `player_revived(player, reviver)`, `player_pickup(player, item_id, count)`, `player_stat(value, player, stat)` *(modify: `'damage'`, `'mining_speed'`, `'crit_chance'`, `'invulnerability'`, `'knockback_stun'`)*
-- **Loot & economy**: `loot_rolled(items, table, depth)` *(modify)*, `shop_stock(offers, seller)` *(modify)*, `shop_buy(player, seller, offer)`, `shop_sell(player, seller, item_id, count, earned)`
+- **Combat & entities**: `before_damage(ctx, victim)` _(modify)_, `after_damage(victim, amount, source_x, crit)`, `entity_killed(victim, scene)`, `melee_hit(attacker, item, target, amount, crit)`, `projectile_hit(proj, target, amount, crit)`, `player_parry(player, attacker, scene)` (experimental melee parry: a swing toward an enemy cancelled its blow), `projectile_parried(attacker, projectile, scene)` (a player's swing knocked an enemy arrow away)
+- **Player**: `player_update(player, dt)`, `player_jump(player)`, `player_land(player, height)`, `player_pogo(player)`, `player_hurt(player, amount)`, `player_kill(player, victim, scene)`, `player_death(player)`, `player_revived(player, reviver)`, `player_pickup(player, item_id, count)`, `player_stat(value, player, stat)` _(modify: `'damage'`, `'mining_speed'`, `'crit_chance'`, `'invulnerability'`, `'knockback_stun'`, `'recoil'`)_
+- **Loot & economy**: `loot_rolled(items, table, depth)` _(modify)_, `shop_stock(offers, seller)` _(modify)_, `shop_buy(player, seller, offer)`, `shop_sell(player, seller, item_id, count, earned)`
 - **Bosses & temples**: `boss_start(scene, boss, biome)`, `boss_defeated(scene, boss, biome)`, `temple_start(scene, raid)`, `temple_cleared(scene, raid)`
-- **Tooltips**: `item_desc_values(vals, item)` *(modify)*, `item_tooltip(lines, item)` *(modify)*
+- **Tooltips**: `item_desc_values(vals, item)` _(modify)_, `item_tooltip(lines, item)` _(modify)_
 
 ### Declarative tooltips in item JSON
 
@@ -255,15 +268,20 @@ A potion is an item with `"effect": "<id>"` and `"script": "potion"`; its bottle
 
 ```json
 {
-    "id": "bouncy",
-    "name": "effects.bouncy",
-    "tags": ["potion", "timed"],
-    "description": "effects.bouncy.description",
-    "color": [255, 150, 200],
-    "duration": 90,
-    "grants": ["no_fall_damage"],
-    "script": "bounce",
-    "bounce": {"min_height": 1.5, "restitution": 0.7, "max_height": 8, "squash": [1.25, 0.75]}
+  "id": "bouncy",
+  "name": "effects.bouncy",
+  "tags": ["potion", "timed"],
+  "description": "effects.bouncy.description",
+  "color": [255, 150, 200],
+  "duration": 90,
+  "grants": ["no_fall_damage"],
+  "script": "bounce",
+  "bounce": {
+    "min_height": 1.5,
+    "restitution": 0.7,
+    "max_height": 8,
+    "squash": [1.25, 0.75]
+  }
 }
 ```
 

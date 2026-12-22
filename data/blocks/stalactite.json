@@ -1,7 +1,12 @@
 {
     "id": "stalactite",
     "name": "blocks.stalactite",
-    "tags": ["falls", "decoration", "stalactite", "hazard"],
+    "tags": [
+        "falls",
+        "decoration",
+        "stalactite",
+        "hazard"
+    ],
     "image": "block/stalactite.png",
     "flip": "none",
     "solid": true,
@@ -36,7 +41,9 @@
             "andesite",
             "granite",
             "diorite",
-            "obsidian"
+            "obsidian",
+            "sandstone",
+            "moss"
         ],
         "body": {
             "block": "stalactite_body",
@@ -68,6 +75,9 @@
         "side": "bottom",
         "min_speed": 60,
         "damage": 1,
-        "knockback": [90, -80]
+        "knockback": [
+            90,
+            -80
+        ]
     }
 }

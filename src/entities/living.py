@@ -1,6 +1,6 @@
 import math, random
 from engine import move_towards
-from src import art, audio, config, content, fx, hooks, loot
+from src import art, audio, config, content, effects, fx, hooks, loot
 from src.world.liquids import apply_physics, dominant
 
 HIT_FLASH = config.COMBAT['hit_flash']
@@ -40,7 +40,17 @@ class Living:
         art.blit_rotated(self.scene, surface, scale, x, y, angle, flip, rest[0] if rest else None)
 
     def sound(self, key):
-        audio.play_for(self.definition, key, self.center_x, self.center_y)
+        sid = (self.definition.get('sounds') or {}).get(key)
+        if sid:
+            self.loud_sound(sid)
+
+    def loud_sound(self, sound_id, gain=1.0):
+        # a creature's sound reaches the LAN clients in earshot (the host simulates it); a player's own sounds don't
+        # (each PC plays its teammates' from their state)
+        if not self.has_tag('player') and hasattr(self.scene, 'play_near'):
+            self.scene.play_near(sound_id, self.center_x, self.center_y, gain)
+        else:
+            audio.play(sound_id, self.center_x, self.center_y, gain)
 
     def update_voice(self, dt):
         voice = self.definition.get('voice')
@@ -51,7 +61,7 @@ class Living:
         self.voice_timer -= dt
         if self.voice_timer <= 0:
             self.voice_timer = random.uniform(*voice['interval'])
-            audio.play(voice['sound'], self.center_x, self.center_y)
+            self.loud_sound(voice['sound'])
 
     def setup_health(self, d):
         self.max_health = d.health
@@ -147,6 +157,8 @@ class Living:
         self.bleed()
         self.sound('death' if self.dead else 'hurt')
         self.on_damaged(amount)
+        if attacker is not None and not self.dead:
+            effects.strike(self, attacker, self.scene)
         hooks.emit('after_damage', self, amount, source_x, crit)
         if self.dead:
             self.die()
@@ -190,13 +202,20 @@ class Living:
             self.tint = tuple(HIT_FLASH['color'])
             return
         if self.invulnerable <= 0:
-            self.tint = None
+            self.tint = self.status_tint()
             return
         self.invulnerable -= dt
         self.hurt_time += dt
         blink = self.definition.hurt_blink
         on = math.sin(self.hurt_time * blink['speed'] * math.tau) > -0.3
-        self.tint = tuple(blink['color']) if on and self.invulnerable > 0 else None
+        self.tint = tuple(blink['color']) if on and self.invulnerable > 0 else self.status_tint()
+
+    def status_tint(self):
+        # a status with a `tint` (poisoned: green) colors the creature while it lasts
+        for st in (getattr(self, 'statuses', None) or {}).values():
+            if st.get('tint'):
+                return tuple(st['tint'])
+        return None
 
     def update_liquid(self, dt):
         x, y, w, h = self.outer_rect
@@ -341,7 +360,7 @@ class Living:
             self.step_timer = self.definition.get('step_interval', 0)
             surface = self.surface_step()
             if surface:
-                audio.play(surface, self.center_x, self.center_y, self.definition.get('step_gain', 1.0))
+                self.loud_sound(surface, self.definition.get('step_gain', 1.0))
             else:
                 self.sound('step')
 

@@ -1,0 +1,45 @@
+{
+    "id": "plant_bite",
+    "tags": [
+        "creature"
+    ],
+    "count": 8,
+    "shape": "square",
+    "size": [
+        1,
+        2
+    ],
+    "colors": [
+        [
+            90,
+            170,
+            60
+        ],
+        [
+            60,
+            130,
+            40
+        ],
+        [
+            200,
+            60,
+            70
+        ]
+    ],
+    "speed": [
+        40,
+        100
+    ],
+    "angle": [
+        200,
+        340
+    ],
+    "gravity": 260,
+    "drag": 0.85,
+    "life": [
+        0.25,
+        0.45
+    ],
+    "shrink": false,
+    "spread": 3
+}

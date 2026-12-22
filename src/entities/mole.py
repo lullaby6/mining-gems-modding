@@ -1,6 +1,6 @@
 import math, random
 from engine import move_towards
-from src import audio, config
+from src import art, audio, config, fx
 from src.entities.free_mover import FreeMover
 
 
@@ -18,6 +18,8 @@ class Mole(FreeMover):
         self.out_time = 0.0
         self.trail_timer = 0.0
         self.dig_sound_timer = 0.0
+        self.full_image, self.full_offset_y = self.image, self.image_offset_y
+        self.peek, self.peek_time = None, 0.0
 
     # --- the floor layer it moves through ---
 
@@ -90,6 +92,7 @@ class Mole(FreeMover):
         self.home = None
         self.shape.sensor = on
         self.visible = not on
+        self.show_peek(None)
         self.tint = None  # the wind-up pulse
         self.velocity = (0.0, 0.0)
         self.fall_start = None
@@ -126,9 +129,11 @@ class Mole(FreeMover):
         block = self.world.block_at(tx, ty)
         x, y = self.world.tile_center(tx, ty)
         if block is not None:
-            self.scene.particles.play(self.burrow['burst_particles'], x, ty * config.TILE,
-                                      color=block.get('particle_color'))
-            audio.play_for(block, 'break', x, y)
+            fx.world_particles(self.scene, self.burrow['burst_particles'], x, ty * config.TILE,
+                               color=block.get('particle_color'))
+            sid = (block.get('sounds') or {}).get('break')
+            if sid:
+                fx.world_sound(self.scene, sid, x, y)
 
     def look(self, direction):
         self.facing = direction
@@ -160,6 +165,36 @@ class Mole(FreeMover):
             target = self.wander_target()
         self.steer(dt, target)
         self.update_trail(dt)
+        self.update_peek(dt)
+
+    def update_peek(self, dt):
+        # burrow.peek: while it moves underground (or always, with "when": "always"; and while it winds up) the top
+        # `fraction` of the sprite shows above the floor, bobbing `bob` px, like its back sticking out of the dirt
+        p = self.burrow.get('peek')
+        moving = abs(self.velocity[0]) + abs(self.velocity[1]) > self.motion['turn_speed']
+        if not p or not (moving or self.windup is not None or p.get('when') == 'always'):
+            self.show_peek(None)
+            return
+        self.peek_time += dt
+        top = art.opaque_top(self.full_image)      # `fraction` of the drawn body, not of the empty canvas above it
+        rows = top + max(1, round((self.full_image.get_height() - top) * p['fraction']))
+        _, ty = self.top_cell()
+        bob = p['bob'] if moving and int(self.peek_time * p['bob_speed']) % 2 else 0
+        self.show_peek([rows, round(ty * config.TILE - rows + bob - self.y, 1)])
+
+    def show_peek(self, peek):
+        # peek = [rows, image offset y] or None; out of the ground the whole sprite is back (LAN: ProxyEntity)
+        self.peek = peek
+        if peek is None:
+            if self.image is not self.full_image:
+                self.set_image(self.full_image)
+                self.image_offset_y = self.full_offset_y
+            if self.burrowed:
+                self.visible = False
+            return
+        self.set_image(art.top_rows(self.full_image, peek[0]))
+        self.image_offset_y = peek[1]
+        self.visible = True
 
     def dig_target(self, player):
         here, path = self.cell(), self.path
@@ -200,8 +235,8 @@ class Mole(FreeMover):
                 trail['move_interval'] if moving else trail['idle_interval']
             tx, ty = self.top_cell()
             block = self.world.block_at(tx, ty)
-            self.scene.particles.play(trail['particles'], self.center_x, ty * config.TILE,
-                                      color=block.get('particle_color') if block is not None else None)
+            fx.world_particles(self.scene, trail['particles'], self.center_x, ty * config.TILE,
+                               color=block.get('particle_color') if block is not None else None)
         self.dig_sound_timer -= dt
         if busy and self.dig_sound_timer <= 0:
             self.dig_sound_timer = trail['sound_interval']

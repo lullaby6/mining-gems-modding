@@ -61,8 +61,9 @@ def shift_default(item, offset):
     for key in ('outer', 'interior'):
         if key in out and out[key] is not None:
             out[key] = shift_rect(out[key], offset)
-    if 'rects' in out:
-        out['rects'] = [shift_rect(r, offset) for r in out['rects']]
+    for key in ('rects', 'spawn_rects'):
+        if key in out:
+            out[key] = [shift_rect(r, offset) for r in out[key]]
     for key in ('doors', 'gate'):
         if key in out:
             out[key] = [(x, y + offset) for x, y in out[key]]

@@ -166,6 +166,7 @@
             "lan_revive": {"icon": "heart", "color": [146, 232, 162], "sound": "chest_open"},
             "lan_revive_by": {"icon": "heart", "color": [146, 232, 162], "sound": "heart_up"},
             "revive_low_hp": {"icon": "heart", "color": [255, 130, 110], "sound": "ui_failure"},
+            "pyramid_curse": {"icon": "skull", "color": [200, 220, 255], "sound": "ui_warning"},
             "temple_cleared": {"icon": "gem", "color": [255, 214, 72], "sound": "chest_open"},
             "lan_temple_tp": {"icon": "warning", "color": [255, 130, 100], "sound": "ui_warning"},
             "miner_died": {"icon": "skull", "color": [255, 120, 110], "sound": "player_death"},

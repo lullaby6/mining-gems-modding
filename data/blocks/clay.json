@@ -1,0 +1,27 @@
+{
+    "id": "clay",
+    "name": "blocks.clay",
+    "tags": [
+        "soil",
+        "natural",
+        "clay"
+    ],
+    "image": "block/clay.png",
+    "flip": "h",
+    "solid": true,
+    "breakable": true,
+    "mine_time": 0.4,
+    "particle_color": [
+        160,
+        166,
+        178
+    ],
+    "break_particles": "debris",
+    "mine_particles": "mining_chips",
+    "mine_particle_interval": 0.07,
+    "sounds": {
+        "step": "step_dirt",
+        "break": "break_dirt"
+    },
+    "script": null
+}

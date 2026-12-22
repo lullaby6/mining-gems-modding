@@ -1,0 +1,40 @@
+{
+    "id": "poison_splash",
+    "tags": [
+        "creature"
+    ],
+    "count": 12,
+    "shape": "square",
+    "size": [
+        1,
+        2
+    ],
+    "colors": [
+        [
+            150,
+            240,
+            90
+        ],
+        [
+            90,
+            190,
+            60
+        ]
+    ],
+    "speed": [
+        30,
+        90
+    ],
+    "angle": [
+        0,
+        360
+    ],
+    "gravity": 220,
+    "drag": 0.85,
+    "life": [
+        0.25,
+        0.5
+    ],
+    "shrink": false,
+    "spread": 2
+}

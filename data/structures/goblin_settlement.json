@@ -18,7 +18,7 @@
     "floor_margin": 30,
     "blocks": {
         "wood": "wood",
-        "brick": "brick",
+        "brick": "stone_brick",
         "ladder": "ladder",
         "chest": "goblin_chest",
         "torch": "torch"
@@ -27,6 +27,7 @@
     "entrance": {"length": [5, 8], "height": 1, "arch_spacing": 2, "max_tunnel": 30},
     "tower": {"height": [3, 4], "margin": 8},
     "treasure": {"width": [6, 8], "height": [2, 3], "shell": 2, "door_height": 1, "chests": [3, 5]},
+    "guaranteed_loot": [{"tag": "charm", "count": [1, 1]}],
     "shell": {"min": 2, "extra": 0.5},
     "pillars": {"spacing": [6, 8], "beam_width": 3, "end_gap": 3},
     "lichen": {"block": "goblin_lichen", "ceiling": 0.5, "walls": 0.3},

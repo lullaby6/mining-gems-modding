@@ -143,18 +143,35 @@ class Dynamite(Sprite):
         if self.fuse <= 0:
             self.explode()
 
-    def push(self, o, cx, cy):
+    def push_velocity(self, o, cx, cy):
         p, t = self.definition.push, config.TILE
         dx, dy = o.center_x - cx, o.center_y - cy
         dist = math.hypot(dx, dy)
         k = 1 - dist / (p['range'] * t)
         if k <= 0 or getattr(o, 'anchor', None) is not None:
-            return  # a stuck sticky dynamite stays put
+            return None  # a stuck sticky dynamite stays put
         nx, ny = (dx / dist, dy / dist) if dist > 1e-3 else (0.0, -1.0)
         speed = p['speed'][0] + (p['speed'][1] - p['speed'][0]) * k
         if isinstance(o, Living):
             speed *= o.definition.get('knockback_taken', 1)
-        o.velocity = (nx * speed, ny * speed - p['lift'] * k)
+        return nx * speed, ny * speed - p['lift'] * k
+
+    def blast_teammate(self, o, cx, cy):
+        # LAN host: a teammate (RemotePlayer) simulates their own body, so the blast is sent to them: at most
+        # player_damage, the same push and (player_safe_fall) a landing that doesn't hurt; a dynamite jump works too
+        d, net = self.definition, self.scene.net
+        if o.dead or math.hypot(o.center_x - cx, o.center_y - cy) > d.radius * config.TILE + max(o.width, o.height) / 2:
+            return
+        v = self.push_velocity(o, cx, cy)
+        net.server.send(o.pid, {'t': 'blast', 'dmg': int(min(d.damage, d.get('player_damage', d.damage))),
+                                'sx': round(cx, 1), 'v': None if v is None else [round(v[0], 1), round(v[1], 1)],
+                                'sf': bool(d.get('player_safe_fall'))})
+
+    def push(self, o, cx, cy):
+        v = self.push_velocity(o, cx, cy)
+        if v is None:
+            return
+        o.velocity = v
         if isinstance(o, Dynamite):
             o.last_velocity = o.velocity
 
@@ -177,9 +194,17 @@ class Dynamite(Sprite):
                 continue
             reach = max(o.width, o.height) / 2
             if isinstance(o, Living) and not o.dead and math.hypot(o.center_x - cx, o.center_y - cy) <= r * t + reach:
-                o.damage(d.damage, cx, tuple(d.knockback), ignore_invulnerability=True, attacker=self.owner)
+                player = o.has_tag('player')
+                # a player takes at most player_damage (a dynamite jump costs 1 heart) and, with player_safe_fall,
+                # the landing after the blast doesn't hurt
+                o.damage(min(d.damage, d.get('player_damage', d.damage)) if player else d.damage, cx, tuple(d.knockback),
+                         ignore_invulnerability=True, attacker=self.owner)
+                if player and d.get('player_safe_fall'):
+                    o.safe_fall = True
             if isinstance(o, (Living, ItemDrop, Dynamite)) and not getattr(o, 'dead', False):
                 self.push(o, cx, cy)
+            elif hasattr(o, 'pid') and o.has_tag('player') and scene.is_net_host() and scene.net.server is not None:
+                self.blast_teammate(o, cx, cy)
         scene.particles.play(d.particles, cx, cy)
         scene.add(Flash(cx, cy, d.flash))
         fx.shake(scene.game.camera, **d.shake)

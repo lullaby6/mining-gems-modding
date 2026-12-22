@@ -36,20 +36,31 @@ def on_charm_update(item, player, dt):
     if player.controls is None or not player.game.has_input(player.scene) or player.wheel_open():
         player.dash_tap_dir, player.dash_tap_timer = 0, 0.0
         return
-    dx = 0
-    if inp.key_pressed(C['dash']):
-        move = inp.axis(C['left'], C['right'])
-        dx = (1 if move > 0 else -1) if move else (player.facing or 1)
-        player.dash_tap_dir, player.dash_tap_timer = 0, 0.0
-    else:
-        for d_dir, key in ((-1, C['left']), (1, C['right'])):
-            if inp.key_pressed(key):
-                if player.dash_tap_dir == d_dir and player.dash_tap_timer > 0:
-                    dx = d_dir
-                    player.dash_tap_dir, player.dash_tap_timer = 0, 0.0
-                else:
-                    player.dash_tap_dir, player.dash_tap_timer = d_dir, spec['double_tap']
-    if not dx or player.dash_cd > 0 or (not player.on_ground and player.dash_air <= 0):
+    for d_dir, key in ((-1, C['left']), (1, C['right'])):
+        if inp.key_pressed(key):
+            if player.dash_tap_dir == d_dir and player.dash_tap_timer > 0:
+                player.dash_tap_dir, player.dash_tap_timer = 0, 0.0
+                start(item, player, d_dir)
+                return
+            player.dash_tap_dir, player.dash_tap_timer = d_dir, spec['double_tap']
+
+
+def on_charm_activate(item, player):
+    # the charm key (charm_activate) dashes towards the held direction, or where the player faces
+    move = player.game.input.axis(C['left'], C['right'])
+    player.dash_tap_dir, player.dash_tap_timer = 0, 0.0
+    start(item, player, (1 if move > 0 else -1) if move else (player.facing or 1))
+
+
+def on_charm_event(item, player, event):
+    # a pogo gives the midair dash back, like in Hollow Knight
+    if event == 'pogo':
+        player.dash_air = item.charm['dash']['air_uses']
+
+
+def start(item, player, dx):
+    spec, dt = item.charm['dash'], player.dt
+    if player.dash_time > 0 or player.dash_cd > 0 or (not player.on_ground and player.dash_air <= 0):
         return
     if player.hang is not None:
         player.release_hang(jump=False, tired=False)

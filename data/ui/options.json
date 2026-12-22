@@ -81,10 +81,6 @@
                         "type": "toggle"
                     },
                     {
-                        "setting": "lighting",
-                        "type": "toggle"
-                    },
-                    {
                         "setting": "screen_shake",
                         "type": "toggle"
                     },

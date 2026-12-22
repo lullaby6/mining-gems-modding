@@ -436,6 +436,8 @@ class LostMiner(Miner):
         return target, distance
 
     def update_dig(self, dt):
+        if getattr(self, 'avoiding', False):
+            return
         mine = self.definition.mine
         target = None
         if not self.hired:

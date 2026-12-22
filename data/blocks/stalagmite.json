@@ -1,9 +1,17 @@
 {
     "id": "stalagmite",
     "name": "blocks.stalagmite",
-    "tags": ["decoration", "stalagmite", "natural"],
+    "tags": [
+        "decoration",
+        "stalagmite",
+        "natural",
+        "pogo"
+    ],
     "image": "block/stalactite.png",
-    "image_flip": [false, true],
+    "image_flip": [
+        false,
+        true
+    ],
     "flip": "none",
     "solid": true,
     "see_through": true,
@@ -33,7 +41,9 @@
             "andesite",
             "granite",
             "diorite",
-            "obsidian"
+            "obsidian",
+            "sandstone",
+            "moss"
         ],
         "body": {
             "block": "stalagmite_body",
@@ -55,6 +65,9 @@
         "damage": 1,
         "per_block": 0.4,
         "max_damage": 4,
-        "knockback": [110, 140]
+        "knockback": [
+            110,
+            140
+        ]
     }
 }

@@ -1,7 +1,11 @@
 {
     "id": "rose",
     "name": "blocks.rose",
-    "tags": ["plant", "trample", "decoration"],
+    "tags": [
+        "plant",
+        "trample",
+        "decoration"
+    ],
     "image": "block/rose.png",
     "solid": false,
     "breakable": true,
@@ -18,7 +22,10 @@
     "needs_support": "below",
     "decoration": {
         "spawn": "surface",
-        "on": "grass",
+        "on": [
+            "grass",
+            "moss"
+        ],
         "chance": 0.12
     },
     "sounds": {

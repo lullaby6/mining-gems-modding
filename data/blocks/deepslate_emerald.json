@@ -1,7 +1,12 @@
 {
     "id": "deepslate_emerald",
     "name": "blocks.emerald",
-    "tags": ["ore", "deepslate", "gem", "light"],
+    "tags": [
+        "ore",
+        "deepslate",
+        "gem",
+        "light"
+    ],
     "image": "block/deepslate.png",
     "flip": "none",
     "overlay": "block/emerald.png",
@@ -50,8 +55,8 @@
             3
         ],
         "depth": [
-            500,
-            1000
+            0,
+            500
         ],
         "max_depth": 2,
         "replace": [

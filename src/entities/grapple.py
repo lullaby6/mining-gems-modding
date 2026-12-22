@@ -135,9 +135,9 @@ class Grapple:
             if inp.key(c['down']):
                 self.length = min(self.max_length(), self.length + s['reel_speed'] * dt)
             elif inp.key(config.CONTROLS['sneak']):
-                self.length = max(self.min_length(), self.length - s['reel_speed'] * dt)
+                self.shorten(s['reel_speed'] * dt, dist)
             elif airborne and self.jump_climb and jump_held:
-                self.length = max(self.min_length(), self.length - s.get('climb_speed', s['reel_speed']) * dt)
+                self.shorten(s.get('climb_speed', s['reel_speed']) * dt, dist)
         else:
             self.jump_climb = False
         self.joint.max = self.length
@@ -148,6 +148,11 @@ class Grapple:
             p.fall_start = p.y
         # a swing isn't damped by the air control, which would brake it to a stop
         p.air_accel = s['air_accel'] if airborne else p.base_air_accel
+
+    def shorten(self, amount, dist):
+        # the rope is only pulled in up to climb_lead px ahead of where the player really is: if a block stops them,
+        # it stops shortening, instead of the joint dragging the body into the block
+        self.length = max(self.min_length(), dist - self.spec['climb_lead'], self.length - amount)
 
     def update_grip(self, dt, airborne):
         # hanging in the air spends the player's stamina (a full bar lasts grip.time seconds; on the ground it

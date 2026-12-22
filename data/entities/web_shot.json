@@ -3,16 +3,52 @@
     "class": "WebShot",
     "script": "web_shot",
     "name": "entities.web_shot",
-    "tags": ["projectile", "no_flip"],
-    "size": [6, 6],
+    "tags": [
+        "projectile",
+        "no_flip",
+        "deflectable"
+    ],
+    "size": [
+        6,
+        6
+    ],
     "z": 6,
     "radius": 3,
-    "color": [238, 238, 244],
-    "outline": [170, 170, 185],
+    "color": [
+        238,
+        238,
+        244
+    ],
+    "outline": [
+        170,
+        170,
+        185
+    ],
     "gravity_scale": 0.6,
     "max_fall": 420,
     "life": 3.0,
-    "light": {"radius": 20, "color": [220, 220, 255], "intensity": 0.3},
-    "trail": {"particles": "web_trail", "interval": 0.04},
-    "hit": {"particles": "web_burst", "sound": "break_cobweb", "cells": [3, 5], "radius": 1, "damage": 0}
+    "light": {
+        "radius": 20,
+        "color": [
+            220,
+            220,
+            255
+        ],
+        "intensity": 0.3
+    },
+    "trail": {
+        "particles": "web_trail",
+        "interval": 0.04
+    },
+    "hit": {
+        "particles": "web_burst",
+        "sound": "break_cobweb",
+        "cells": [
+            3,
+            5
+        ],
+        "radius": 1,
+        "damage": 0,
+        "parried_damage": 3
+    }
 }

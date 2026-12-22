@@ -7,6 +7,7 @@
     "solid": true,
     "breakable": true,
     "mine_time": 0.5,
+    "parry_break": true,
     "particle_color": [
         123,
         123,
@@ -27,9 +28,10 @@
         "range": 12,
         "cooldown": 2.0,
         "arrow": "arrow",
-        "speed": 420,
+        "speed": 330,
         "gravity_scale": 0.02,
-        "sound": "arrow_shoot"
+        "sound": "arrow_shoot",
+        "warn": {"delay": 0.6, "sound": "trap_click", "particles": "trap_warn", "interval": 0.07}
     },
     "sounds": {
         "step": "step_stone",

@@ -1,6 +1,6 @@
 import math, random
 from engine import PlatformerBody, gfx
-from src import art, audio, config, content, fx, hooks, settings
+from src import art, audio, config, content, effects, fx, hooks, settings
 from src.entities.entity import entity_image
 from src.entities import melee
 from src.entities.living import Living, enemy_hit
@@ -54,6 +54,7 @@ class Player(Living, PlatformerBody):
         self.wheel = None
         self.cooldowns = {}
         self.effects = ActiveEffects()
+        self.effect_ticks = {}     # effect id -> seconds to its next tick (poison, on_effect_update)
         self.swirl = Swirl()
         self.held_images = {}
         self.held_fire, self.held_fire_t = None, 0.0
@@ -105,6 +106,11 @@ class Player(Living, PlatformerBody):
         self.boomerang = None
         self.jumped_this_frame = False
         self.base_air_accel = self.air_accel
+        self.recoil_time, self.recoil_dir = 0.0, 0
+        self.stuck_time = 0.0
+        self.combo_count, self.combo_timer, self.riposte_time, self.crit_ready = 0, 0.0, 0.0, False
+        self.wall_sliding, self.wall_dust, self.wall_scrape = 0, 0.0, 0.0
+        self.long_jumping, self.long_jump_air, self.sprint_recent = False, False, 0.0
         self.dash_time = 0.0
         self.dash_cd = 0.0
         self.dash_dir = (0, 0)
@@ -138,6 +144,7 @@ class Player(Living, PlatformerBody):
         self._charm_mining_speed = 1.0
         self._charm_invuln = 1.0
         self._charm_stun = 1.0
+        self._charm_recoil = 1.0
         self._charm_max_hp = 0
         for s in self.inventory.charms:
             if s is None:
@@ -166,6 +173,7 @@ class Player(Living, PlatformerBody):
             self._charm_mining_speed *= c.get('mining_speed', 1.0)
             self._charm_invuln *= c.get('invulnerability', 1.0)
             self._charm_stun *= c.get('knockback_stun', 1.0)
+            self._charm_recoil *= c.get('recoil', 1.0)
             self._charm_max_hp += c.get('max_health', 0)
         old_max = self.max_health
         new_max = self.base_max_health + self.hearts + self._charm_max_hp
@@ -208,6 +216,197 @@ class Player(Living, PlatformerBody):
     def knockback_stun_factor(self):
         return hooks.modify('player_stat', self._charm_stun, self, 'knockback_stun')
 
+    def recoil_factor(self):
+        return hooks.modify('player_stat', self._charm_recoil, self, 'recoil')
+
+    def start_recoil(self, angle):
+        # Hollow Knight style: a melee hit pushes you back, away from where you struck, for a few frames at a fixed
+        # speed (controls ignored meanwhile). Only for strikes close to horizontal (recoil.max_angle); a charm with
+        # "recoil": 0 (or the player_stat hook) turns it off
+        r = self.definition.recoil
+        dx = math.cos(angle)
+        if abs(dx) < math.cos(math.radians(r['max_angle'])) or self.recoil_factor() <= 0:
+            return
+        if self.hang is not None or self.climbing or self.dash_time > 0 or self.grapple is not None:
+            return
+        self.recoil_dir = -1 if dx > 0 else 1
+        self.recoil_time = r['time']
+
+    def pogo(self, angle):
+        # Hollow Knight's pogo: a hit striking downwards (within pogo.max_angle of straight down) while in the air
+        # bounces you up pogo.height tiles, whatever you were falling at; it also resets the fall (no fall damage).
+        # Like in Hollow Knight, turning the recoil off (Steady Body) doesn't turn the pogo off
+        p = self.definition.pogo
+        if self.on_ground or math.sin(angle) < math.cos(math.radians(p['max_angle'])):
+            return False
+        if self.hang is not None or self.climbing or self.grapple is not None or self.liquid is not None:
+            return False
+        speed = math.sqrt(2 * self.gravity * p['height'] * config.TILE)
+        self.velocity = (self.velocity[0], -speed)
+        self.fall_start = None
+        self.recoil_time = 0.0
+        self.sound('pogo')
+        hooks.emit('player_pogo', self)
+        for item in self._equipped_charms:
+            item.call('on_charm_event', self, 'pogo')
+        return True
+
+    def pogo_tile(self, angle, reach):
+        # the first block along the strike that's tagged for pogo (pogo.block_tags: the stalagmite), within reach and
+        # with nothing solid in between
+        p, world = self.definition.pogo, self.world
+        cx, cy, ca, sa = self.center_x, self.center_y, math.cos(angle), math.sin(angle)
+        d = p['scan_step']
+        while d <= reach:
+            tile = world.to_tile(cx + ca * d, cy + sa * d)
+            block = world.block_at(*tile)
+            if block is not None and block.has_tag(*p['block_tags']):
+                return tile
+            if world.is_solid(*tile):
+                return None
+            d += p['scan_step']
+        return None
+
+    def pogo_swing(self):
+        # striking down at a pogo block in midair swings instead of mining it, and bounces off it (Player.pogo)
+        p = self.definition.pogo
+        if self.on_ground or self.tool is None or self.attack_timer > 0 or self.liquid is not None:
+            return False
+        angle = self.aim_angle()
+        if math.sin(angle) < math.cos(math.radians(p['max_angle'])) or not self.using_mouse():
+            return False
+        tile = self.pogo_tile(angle, self.tool.attack['reach'] * config.TILE * self._charm_attack_reach)
+        if tile is None:
+            return False
+        self.swing_at(pogo_tile=tile)
+        return True
+
+    def pogo_hit_fx(self, tile):
+        block = self.world.block_at(*tile)
+        if block is None:
+            return
+        x, y = self.world.tile_center(*tile)
+        audio.play_for(block, 'mine', x, y)
+        emitter = getattr(self.scene, 'particles', None)
+        if emitter is not None and block.get('mine_particles'):
+            emitter.play(block.get('mine_particles'), x, y, color=block.get('particle_color'))
+
+    def recoil(self, angle):
+        if not self.pogo(angle):
+            self.start_recoil(angle)
+
+    def update_unstuck(self, dt):
+        # if the body ends up inside solid blocks (more than unstuck.inset px deep) for unstuck.delay seconds, it's moved
+        # to the nearest spot where it fits (standing on the bottom of a free tile, up to unstuck.radius tiles away)
+        # and pushed that way at unstuck.push px/s
+        u = self.definition.unstuck
+        x, y, w, h = self.outer_rect
+        i = u['inset']
+        if self.hang is not None or not self.world.rect_hits_solid(x + i, y + i, w - 2 * i, h - 2 * i):
+            self.stuck_time = 0.0
+            return
+        self.stuck_time += dt
+        if self.stuck_time < u['delay']:
+            return
+        spot = self.free_spot(u['radius'])
+        if spot is None:
+            return
+        ox, oy = spot
+        dx, dy = ox - x, oy - y
+        d = math.hypot(dx, dy) or 1.0
+        self.x, self.y = self.x + dx, self.y + dy
+        self.velocity = (dx / d * u['push'], dy / d * u['push'])
+        self.fall_start = None
+        self.stuck_time = 0.0
+        g = self.grapple
+        if g is not None and g.state == 'stuck':
+            # a shorter rope would drag the body right back in
+            g.length = min(g.max_length(), max(g.length, math.hypot(g.x - self.center_x, g.y - self.center_y)))
+            if g.joint is not None:
+                g.joint.max = g.length
+
+    def free_spot(self, radius):
+        # top-left of the outer rect, centered on the closest tile where the whole body fits, with its feet on the
+        # bottom of the tile
+        world, t = self.world, config.TILE
+        x, y, w, h = self.outer_rect
+        cx, cy = x + w / 2, y + h / 2
+        ptx, pty = world.to_tile(cx, cy)
+        best, best_d = None, None
+        for ty in range(pty - radius, pty + radius + 1):
+            for tx in range(ptx - radius, ptx + radius + 1):
+                if world.is_solid(tx, ty):
+                    continue
+                left, top, _, _ = world.tile_rect(tx, ty)
+                ox, oy = left + (t - w) / 2, top + t - h
+                if world.rect_hits_solid(ox, oy, w, h):
+                    continue
+                d = math.hypot(ox + w / 2 - cx, oy + h / 2 - cy)
+                if best_d is None or d < best_d:
+                    best, best_d = (ox, oy), d
+        return best
+
+    def try_long_jump(self):
+        # long_jump: jumping with sneak held while running (or up to long_jump.grace s after) is a low, long jump that
+        # keeps its speed in the air (low air_accel) until landing
+        lj, c = self.definition.long_jump, self.controls
+        if (c is None or self.sprint_recent <= 0 or self.liquid is not None or self.climbing or self.grapple is not None
+                or not self.game.input.key(C['sneak'])):
+            return
+        self.long_jumping, self.long_jump_air, self.sneaking, self.sprint_recent = True, False, False, 0.0
+        self.air_accel = lj['air_accel']
+        self.velocity = (self.facing * lj['speed'], -math.sqrt(2 * self.gravity * lj['height'] * config.TILE))
+        self.squash = list(self.definition.squash['jump'])
+        self.sound('long_jump')
+
+    def end_long_jump(self):
+        if self.long_jumping:
+            self.long_jumping = False
+            if self.grapple is None:
+                self.air_accel = self.base_air_accel
+
+    def update_wall_slide(self, dt):
+        # wall_slide: falling in the air while holding towards a wall slides down it at wall_slide.max_fall, with dust;
+        # it isn't a fall (no fall damage builds up)
+        w, inp = self.definition.wall_slide, self.game.input
+        self.wall_sliding = 0
+        if (self.on_ground or self.velocity[1] <= 0 or self.liquid is not None or self.climbing or self.hang is not None
+                or self.grapple is not None or self.dash_time > 0 or self.controls is None
+                or not self.game.has_input(self.scene)):
+            return
+        move = inp.axis(C['left'], C['right'])
+        side = 1 if move > 0 else -1 if move < 0 else 0
+        if not side or not self.touching_wall(side):
+            return
+        self.wall_sliding = side
+        self.max_fall = min(self.max_fall, w['max_fall'])
+        if self.velocity[1] > w['max_fall']:
+            self.velocity = (self.velocity[0], w['max_fall'])
+        self.fall_start = self.y
+        self.wall_scrape -= dt
+        if self.wall_scrape <= 0 and w.get('sound_interval'):
+            self.wall_scrape = w['sound_interval']
+            self.sound('wall_slide')
+        self.wall_dust -= dt
+        emitter = getattr(self.scene, 'particles', None)
+        if self.wall_dust <= 0 and emitter is not None and w.get('particles'):
+            self.wall_dust = w['interval']
+            x, y, ww, h = self.outer_rect
+            emitter.play(w['particles'], x + ww if side > 0 else x, y + h / 2, count=1)
+
+    def update_recoil(self, dt):
+        if self.recoil_time <= 0:
+            return
+        self.recoil_time -= dt
+        if self.recoil_time <= 0 or self.touching_wall(self.recoil_dir) or self.hang is not None or self.climbing:
+            self.recoil_time = 0.0
+            self.stunned = 0.0
+            self.velocity = (0.0, self.velocity[1])
+            return
+        self.stunned = max(getattr(self, 'stunned', 0.0), dt * 2)
+        speed = self.definition.recoil['speed'] * self.recoil_factor()
+        self.velocity = (self.recoil_dir * speed, self.velocity[1])
+
     def charm_overlay(self, item_id):
         """HUD feedback for an equipped charm icon: (fraction 0..1, kind) or None."""
         item = content.items.get(item_id)
@@ -219,6 +418,11 @@ class Player(Living, PlatformerBody):
         if self._charm_dash is None:
             self.dash_time = 0.0
             self.dash_tap_dir, self.dash_tap_timer = 0, 0.0
+        inp = self.game.input
+        if (self.controls is not None and self.game.has_input(self.scene) and not self.wheel_open()
+                and inp.key_pressed(C['charm_activate'])):
+            for item in self._equipped_charms:
+                item.call('on_charm_activate', self)
         for item in self._equipped_charms:
             item.call('on_charm_update', self, dt)
 
@@ -266,6 +470,11 @@ class Player(Living, PlatformerBody):
     def update_hotbar(self, dt):
         inp = self.game.input
         self.effects.update(dt)
+        for gone in [e for e in self.effect_ticks if e not in self.effects.left]:
+            del self.effect_ticks[gone]
+        if not self.dead:
+            self.effects.call('on_effect_update', self, dt)
+            self.tint = effects.tint_of(self.effects.ids())    # poisoned: green
         self.swirl.update(self, [] if self.dead else self.effects.ids(), dt)
         for group in list(self.cooldowns):
             self.cooldowns[group] -= dt
@@ -595,7 +804,11 @@ class Player(Living, PlatformerBody):
         self.update_squash(dt)
         self.strike_time = max(0.0, self.strike_time - dt)
         self.update_revive(dt)
+        self.update_unstuck(dt)
+        self.update_combo(dt)
+        self.update_recoil(dt)
         self.update_moves(dt)
+        self.update_wall_slide(dt)
         if self.reviving is None:
             self.face_aim()
         self.update_hotbar(dt)
@@ -607,6 +820,10 @@ class Player(Living, PlatformerBody):
             self.target = None
             return
         if self.update_attack(dt):
+            self.stop_mining()
+            self.target = None
+            return
+        if self.holding_tool and self.pogo_swing():
             self.stop_mining()
             self.target = None
             return
@@ -622,7 +839,13 @@ class Player(Living, PlatformerBody):
     def update_moves(self, dt):
         d, inp = self.definition, self.game.input
         free = self.liquid is None and not self.climbing and self.controls is not None and self.hang is None and self.dash_time <= 0
-        self.sneaking = free and inp.key(C['sneak'])
+        if self.long_jumping:
+            # on_ground still reads True on the frame after the take-off: it ends on landing after being in the air
+            if not self.on_ground:
+                self.long_jump_air = True
+            elif self.long_jump_air or not free:
+                self.end_long_jump()
+        self.sneaking = free and inp.key(C['sneak']) and not self.long_jumping
         factor = d.mining_move_factor if self.mining is not None and self.on_ground else 1
         if self.reviving is not None:
             factor *= REV['move_factor']
@@ -631,6 +854,10 @@ class Player(Living, PlatformerBody):
         tapped = self.update_double_tap(dt, inp)
         factor *= self.update_stamina(dt, free and not self.sneaking and (inp.key(C['sprint']) or tapped))
         self.run_speed = self.base_run_speed * factor * self.effects.factor('run_speed')
+        lj = d.long_jump
+        self.sprint_recent = lj['grace'] if self.sprinting else max(0.0, self.sprint_recent - dt)
+        if self.long_jumping:
+            self.run_speed = max(self.run_speed, lj['speed'])
         self.jump_height = d.jump_height * config.TILE * self.effects.factor('jump_height')
         self.max_fall = d.max_fall * self.effects.factor('max_fall')
         self.autojump_timer = max(0.0, self.autojump_timer - dt)
@@ -899,6 +1126,10 @@ class Player(Living, PlatformerBody):
         self.parry_time, self.parried = 0.0, set()
         self.held_blows = []
         self.fall_start = None
+        self.recoil_time = 0.0
+        self.stuck_time = 0.0
+        self.wall_sliding = 0
+        self.end_long_jump()
         self.dash_time = 0.0
         self.dash_dir = (0, 0)
         self.dash_tap_dir = 0
@@ -1088,6 +1319,7 @@ class Player(Living, PlatformerBody):
     def on_jump(self):
         super().on_jump()
         self.jumped_this_frame = True
+        self.try_long_jump()
         self.squash = list(self.definition.squash['jump'])
         self.game.emit('player_jumped')
         hooks.emit('player_jump', self)
@@ -1138,10 +1370,34 @@ class Player(Living, PlatformerBody):
         return None
 
     def crit_chance(self):
+        # always a crit while falling (like Minecraft), on the last hit of a combo and on the riposte after a parry
         crit = self.definition.crit
         falling = not self.on_ground and self.liquid is None and self.velocity[1] >= crit['fall_speed']
-        chance = crit['chance'] * (crit['fall_multiplier'] if falling else 1) * self.effects.factor('crit_chance')
+        chance = 1.0 if falling or self.crit_ready else crit['chance'] * self.effects.factor('crit_chance')
         return hooks.modify('player_stat', chance, self, 'crit_chance')
+
+    def update_combo(self, dt):
+        self.riposte_time = max(0.0, self.riposte_time - dt)
+        if self.combo_count:
+            self.combo_timer -= dt
+            if self.combo_timer <= 0:
+                self.combo_count = 0
+
+    def after_strike(self, hits):
+        # crit.combo: every hit that lands within combo.window of the last one counts; the combo.hits-th is a crit and
+        # the count starts over. A riposte (crit.riposte, after a parry) is spent by the next hit that lands
+        if not hits:
+            return
+        c = self.definition.crit['combo']
+        if self.combo_count >= c['hits'] - 1:
+            self.combo_count = 0
+        else:
+            self.combo_count += 1
+            self.combo_timer = c['window']
+        self.riposte_time = 0.0
+
+    def start_riposte(self):
+        self.riposte_time = self.definition.crit['riposte']['window']
 
     def update_attack(self, dt):
         self.attack_timer -= dt
@@ -1190,13 +1446,16 @@ class Player(Living, PlatformerBody):
             eids = [o.net_id for o in shots if hasattr(o, 'net_id')]
             if eids:
                 self.scene.net_send({'t': 'parry', 'eids': eids, 'a': round(self.swing_angle, 3)})
+                if melee.PROJECTILE_PARRY['enabled']:
+                    self.start_riposte()
             return
         if any(melee.can_parry(self, o) and o.deflect(self, self.swing_angle) for o in shots):
+            self.start_riposte()
             fx.hit_stop(self.game, melee.PROJECTILE_PARRY['hit_stop'])
             if self.tool.get('hit_shake'):
                 fx.shake(self.game.camera, **self.tool.hit_shake)
 
-    def swing_at(self):
+    def swing_at(self, pogo_tile=None):
         if self.tool is None or not self.using_mouse() or self.attack_timer > 0:
             return
         tool = self.tool
@@ -1206,6 +1465,9 @@ class Player(Living, PlatformerBody):
         mx, my = self.game.input.mouse_world
         self.face(1 if mx >= self.center_x else -1)
         self.swing_angle = self.aim_angle()
+        # decided before this swing's own parry, so a riposte is the hit after the parry
+        self.crit_ready = (self.riposte_time > 0
+                           or self.combo_count >= self.definition.crit['combo']['hits'] - 1)
         self.parry_time, self.parried = melee.PROJECTILE_PARRY['window'] if melee.PROJECTILE_PARRY['enabled'] else 0.0, set()
         self.update_parry(0.0)
         parried = self.parry_blows(self.swing_angle, math.radians(tool.attack['cone']) / 2) if self.held_blows else ()
@@ -1232,19 +1494,31 @@ class Player(Living, PlatformerBody):
                     hits.append(o)
                     if crit:
                         self.scene.particles.play(self.definition.crit['particles'], o.center_x, o.center_y)
+                        melee.crit_fx(self.scene, o.center_x, o.center_y)
             audio.play_for(tool, 'swing', self.center_x, self.center_y)
             end = reach * attack.get('slash_at', 1.0)
             self.scene.add(fx.Slash(self.center_x + math.cos(self.swing_angle) * end,
                                     self.center_y + math.sin(self.swing_angle) * end,
                                     self.swing_angle, attack, tool.get('held_scale', 1) * reach_mult))
+            self.after_strike(hits)
+            if pogo_tile is not None:
+                self.pogo_hit_fx(pogo_tile)
+            if hits or parried or pogo_tile is not None:
+                self.recoil(self.swing_angle)
             if hits:
                 audio.play_for(tool, 'hit', hits[0].center_x, hits[0].center_y)
                 fx.hit_stop(self.game, tool.get('hit_stop'))
                 if tool.get('hit_shake'):
                     fx.shake(self.game.camera, **tool.hit_shake)
             return
-        if melee.swing(self, tool, self.swing_angle, enemies, self.crit_chance(), self.definition.crit, damage,
-                       self.hit_knockback(tool), reach_mult=self._charm_attack_reach):
+        hits = melee.swing(self, tool, self.swing_angle, enemies, self.crit_chance(), self.definition.crit, damage,
+                           self.hit_knockback(tool), reach_mult=self._charm_attack_reach)
+        self.after_strike(hits)
+        if pogo_tile is not None:
+            self.pogo_hit_fx(pogo_tile)
+        if hits or parried or pogo_tile is not None:
+            self.recoil(self.swing_angle)
+        if hits:
             fx.hit_stop(self.game, tool.get('hit_stop'))
             if tool.get('hit_shake'):
                 fx.shake(self.game.camera, **tool.hit_shake)
@@ -1406,6 +1680,8 @@ class Player(Living, PlatformerBody):
                 self.scene.net.server.broadcast({'t': 'fx', 'k': 'melee_parry', 'x': round(x, 1), 'y': round(y, 1)})
             self.game.emit('player_parried', attacker)
             hooks.emit('player_parry', self, attacker, self.scene)
+        if parried:
+            self.start_riposte()
         return parried
 
     def on_damaged(self, amount):

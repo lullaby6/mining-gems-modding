@@ -315,7 +315,7 @@ class GiantSpider(WallSpider):
             if math.hypot(p.center_x - self.center_x, p.center_y - self.center_y) <= reach:
                 self.hit(p, c['damage'], c['knockback'])
         self.scene.particles.play(c.get('particles'), self.center_x, self.center_y)
-        fx.shake(self.scene.game.camera, **c['shake'])
+        fx.world_shake(self.scene, self.center_x, self.center_y, c['shake'])
         self.play_sound(c.get('sound'))
         self.recover(c['recover'])
 

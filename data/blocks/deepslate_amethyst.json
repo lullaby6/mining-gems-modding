@@ -1,7 +1,12 @@
 {
     "id": "deepslate_amethyst",
     "name": "blocks.amethyst",
-    "tags": ["ore", "deepslate", "gem", "light"],
+    "tags": [
+        "ore",
+        "deepslate",
+        "gem",
+        "light"
+    ],
     "image": "block/deepslate.png",
     "flip": "none",
     "overlay": "block/amethyst.png",
@@ -50,8 +55,8 @@
             8
         ],
         "depth": [
-            440,
-            1000
+            0,
+            500
         ],
         "max_depth": 3,
         "replace": [

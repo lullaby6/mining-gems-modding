@@ -1,7 +1,11 @@
 {
     "id": "deepslate_gold",
     "name": "blocks.gold",
-    "tags": ["ore", "deepslate", "light"],
+    "tags": [
+        "ore",
+        "deepslate",
+        "light"
+    ],
     "image": "block/deepslate.png",
     "flip": "none",
     "overlay": "block/gold.png",
@@ -50,8 +54,8 @@
             7
         ],
         "depth": [
-            440,
-            1000
+            0,
+            500
         ],
         "max_depth": 3,
         "replace": [

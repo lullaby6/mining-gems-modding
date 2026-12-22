@@ -1,0 +1,39 @@
+{
+    "id": "poison_tick",
+    "tags": [
+        "creature"
+    ],
+    "count": 6,
+    "shape": "square",
+    "size": [
+        1,
+        1.5
+    ],
+    "colors": [
+        [
+            130,
+            230,
+            80
+        ],
+        [
+            80,
+            180,
+            60
+        ]
+    ],
+    "speed": [
+        10,
+        35
+    ],
+    "angle": [
+        240,
+        300
+    ],
+    "gravity": -30,
+    "life": [
+        0.35,
+        0.6
+    ],
+    "shrink": true,
+    "spread": 5
+}

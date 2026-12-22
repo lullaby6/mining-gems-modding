@@ -1,0 +1,30 @@
+{
+    "id": "emerge_dirt",
+    "tags": [
+        "block"
+    ],
+    "count": 14,
+    "shape": "square",
+    "size": [
+        1,
+        2
+    ],
+    "colors": "block",
+    "speed": [
+        40,
+        110
+    ],
+    "angle": [
+        220,
+        320
+    ],
+    "gravity": 420,
+    "drag": 0.9,
+    "life": [
+        0.3,
+        0.6
+    ],
+    "shrink": false,
+    "fade": true,
+    "spread": 5
+}

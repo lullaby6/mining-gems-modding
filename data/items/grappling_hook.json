@@ -19,6 +19,7 @@
         "retract_speed": 640,
         "reel_speed": 90,
         "climb_speed": 35,
+        "climb_lead": 3,
         "taut": 2,
         "air_accel": 140,
         "jump_boost": 1.0,

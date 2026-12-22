@@ -135,7 +135,7 @@ def drop_orphan_hangers(fg, rooms):
     blocks = content.blocks
     h, w = fg.shape
     for side, step in (('above', 1), ('below', -1)):
-        hangers = {b.num for b in blocks if b.get('needs_support') == side}
+        hangers = {b.num for b in blocks if b.get('needs_support') == side and b.get('support_prune', True)}
         if not hangers:
             continue
         held = {b.num for b in blocks if b.get('solid', True)} | hangers

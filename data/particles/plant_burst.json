@@ -1,0 +1,45 @@
+{
+    "id": "plant_burst",
+    "tags": [
+        "death"
+    ],
+    "count": 16,
+    "shape": "square",
+    "size": [
+        1,
+        2
+    ],
+    "colors": [
+        [
+            90,
+            170,
+            60
+        ],
+        [
+            60,
+            130,
+            40
+        ],
+        [
+            140,
+            200,
+            80
+        ]
+    ],
+    "speed": [
+        40,
+        120
+    ],
+    "angle": [
+        0,
+        360
+    ],
+    "gravity": 260,
+    "drag": 0.8,
+    "life": [
+        0.3,
+        0.6
+    ],
+    "shrink": false,
+    "spread": 4
+}

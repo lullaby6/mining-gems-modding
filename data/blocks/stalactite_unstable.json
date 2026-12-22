@@ -1,7 +1,12 @@
 {
     "id": "stalactite_unstable",
     "name": "blocks.stalactite",
-    "tags": ["falls", "decoration", "stalactite", "hazard"],
+    "tags": [
+        "falls",
+        "decoration",
+        "stalactite",
+        "hazard"
+    ],
     "image": "block/stalactite.png",
     "flip": "none",
     "solid": true,
@@ -36,7 +41,9 @@
             "andesite",
             "granite",
             "diorite",
-            "obsidian"
+            "obsidian",
+            "sandstone",
+            "moss"
         ],
         "body": {
             "block": "stalactite_body",
@@ -50,7 +57,10 @@
         "mine": "mine_rock",
         "break": "rock_collapse"
     },
-    "script": ["spike", "unstable_drop"],
+    "script": [
+        "spike",
+        "unstable_drop"
+    ],
     "falls": {
         "break_height": 0,
         "break_in": [
@@ -77,6 +87,9 @@
         "side": "bottom",
         "min_speed": 60,
         "damage": 1,
-        "knockback": [90, -80]
+        "knockback": [
+            90,
+            -80
+        ]
     }
 }

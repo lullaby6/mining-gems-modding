@@ -78,11 +78,45 @@ class Walker(Chaser, Living, PlatformerBody):
         self.update_liquid(dt)
         self.update_fall(self.on_ground)
         player, distance = self.chase(dt)
-        self.update_walk(dt, player, distance)
+        if not self.update_avoid(dt):
+            self.update_walk(dt, player, distance)
         if self.swimming():
             self.swim(dt, self.up, False)
         self.update_web()
         self.emit_steps(dt, self.update_bob(), self.run_speed)
+
+    def danger(self):
+        # ai.avoid: the nearest object with one of avoid.tags (a lit dynamite) within avoid.radius tiles
+        av = self.ai.get('avoid')
+        if not av or self.scene is None or not hasattr(self.scene, 'spatial'):
+            return None
+        cx, cy, r = self.center_x, self.center_y, av['radius'] * config.TILE
+        best, best_d = None, r
+        for tag in av['tags']:
+            for o in self.scene.spatial(tag).near(cx, cy, r):
+                d = math.hypot(o.center_x - cx, o.center_y - cy)
+                if not o.destroyed and d <= best_d:
+                    best, best_d = o, d
+        return best
+
+    def update_avoid(self, dt):
+        # runs away from danger() (avoid.speed times faster) before chasing, attacking or digging (self.avoiding);
+        # jumps up a step or a gap on the way, and stops at a ledge it can't drop from
+        threat = self.danger() if getattr(self, 'stunned', 0.0) <= 0 else None
+        self.avoiding = threat is not None
+        if threat is None:
+            return False
+        self.run_speed *= self.ai['avoid'].get('speed', 1.0)
+        dx = self.center_x - threat.center_x
+        direction = (1 if dx > 0 else -1) if abs(dx) > 1 else (self.facing or 1)
+        jump = False
+        if self.on_ground:
+            jump = ((self.touching_wall(direction) and self.ledge(*self.cell(), direction) is not None)
+                    or self.over_gap(direction))
+        if not jump and not self.safe_ahead(direction):
+            direction = 0
+        self.move(dt, direction, jump)
+        return True
 
     def leap_speed(self):
         # a jump move carries it forward at least at jumps.air_speed: walking speed alone barely clears one tile

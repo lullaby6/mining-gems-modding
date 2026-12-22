@@ -1,0 +1,19 @@
+{
+    "id": "curse_wisp",
+    "tags": ["creature", "sparkle"],
+    "count": 22,
+    "shape": "square",
+    "size": [1, 2],
+    "colors": [
+        [200, 220, 255],
+        [150, 170, 240],
+        [235, 240, 255]
+    ],
+    "speed": [20, 70],
+    "angle": [0, 360],
+    "gravity": -60,
+    "drag": 1.2,
+    "life": [0.6, 1.2],
+    "shrink": false,
+    "spread": 6
+}

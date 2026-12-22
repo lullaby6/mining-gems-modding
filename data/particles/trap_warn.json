@@ -1,0 +1,15 @@
+{
+    "id": "trap_warn",
+    "tags": ["block", "sparkle"],
+    "count": 2,
+    "shape": "square",
+    "size": [1, 1.5],
+    "colors": [[255, 196, 90], [255, 140, 60], [150, 146, 140], [120, 116, 112]],
+    "speed": [10, 35],
+    "angle": [0, 360],
+    "gravity": 160,
+    "life": [0.2, 0.45],
+    "shrink": false,
+    "fade": true,
+    "spread": 2
+}

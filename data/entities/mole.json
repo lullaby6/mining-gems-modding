@@ -49,6 +49,7 @@
         "avoid_tags": ["stalactite", "stalagmite"],
         "emerge_range": 1.2,
         "burst_particles": "debris",
+        "peek": {"fraction": 0.4, "when": "moving", "bob": 1, "bob_speed": 12},
         "trail": {
             "particles": "mole_dirt",
             "move_interval": 0.12,

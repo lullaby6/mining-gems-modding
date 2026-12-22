@@ -1,7 +1,10 @@
 {
     "id": "deepslate_quartz",
     "name": "blocks.quartz",
-    "tags": ["ore", "deepslate"],
+    "tags": [
+        "ore",
+        "deepslate"
+    ],
     "image": "block/deepslate.png",
     "flip": "none",
     "overlay": "block/quartz.png",
@@ -46,8 +49,8 @@
             8
         ],
         "depth": [
-            440,
-            1000
+            0,
+            500
         ],
         "max_depth": 3,
         "replace": [

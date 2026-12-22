@@ -1,0 +1,53 @@
+{
+    "id": "deep",
+    "name": "biomes.deep",
+    "tags": [
+        "cave",
+        "tier_2"
+    ],
+    "order": 3,
+    "height": 500,
+    "base_block": "deepslate",
+    "seal": 8,
+    "cave_layers": [
+        [
+            4,
+            0.56,
+            0.5
+        ],
+        [
+            2,
+            0.59,
+            0.54
+        ],
+        [
+            1,
+            0.61,
+            0.59
+        ]
+    ],
+    "tunnels": 70,
+    "structures": {
+        "dungeon": [
+            6,
+            8
+        ],
+        "temple": [
+            2,
+            3
+        ],
+        "mineshaft": [
+            3,
+            5
+        ]
+    },
+    "boss": "giant_wall_spider",
+    "fog": {
+        "color": [
+            70,
+            58,
+            96
+        ]
+    },
+    "block_swap": {"stone_brick": "deepslate_brick", "arena_brick": "deepslate_arena_brick"}
+}

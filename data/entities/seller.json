@@ -191,6 +191,7 @@
                         {"item": "charm_longnail", "count": 1, "price": [16, 24], "max": 1},
                         {"item": "charm_quick_slash", "count": 1, "price": [22, 30], "max": 1},
                         {"item": "charm_stalwart_shell", "count": 1, "price": [14, 22], "max": 1},
+                        {"item": "charm_steady_body", "count": 1, "price": [12, 18], "max": 1},
                         {"item": "charm_thorns_of_agony", "count": 1, "price": [16, 24], "max": 1}
                     ]}
                 ]

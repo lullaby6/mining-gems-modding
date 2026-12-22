@@ -1,7 +1,10 @@
 {
     "id": "deepslate_iron",
     "name": "blocks.iron",
-    "tags": ["ore", "deepslate"],
+    "tags": [
+        "ore",
+        "deepslate"
+    ],
     "image": "block/deepslate.png",
     "flip": "none",
     "overlay": "block/iron.png",
@@ -41,8 +44,8 @@
             10
         ],
         "depth": [
-            440,
-            1000
+            0,
+            500
         ],
         "max_depth": 4,
         "replace": [

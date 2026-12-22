@@ -1,0 +1,39 @@
+{
+    "id": "glow_lichen_moss",
+    "name": "blocks.glow_lichen_stone",
+    "tags": [
+        "natural",
+        "plant",
+        "light",
+        "moss"
+    ],
+    "image": "block/moss.png",
+    "flip": "h",
+    "overlay": "block/glow_lichen.png",
+    "solid": true,
+    "breakable": true,
+    "mine_time": 0.3,
+    "particle_color": [
+        96,
+        170,
+        96
+    ],
+    "break_particles": "debris",
+    "mine_particles": "mining_chips",
+    "mine_particle_interval": 0.07,
+    "light": {
+        "radius": 40,
+        "color": [
+            120,
+            230,
+            170
+        ],
+        "intensity": 0.18,
+        "falloff": 1.6
+    },
+    "sounds": {
+        "step": "step_grass",
+        "break": "break_dirt"
+    },
+    "script": null
+}

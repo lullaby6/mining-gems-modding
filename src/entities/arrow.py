@@ -25,6 +25,8 @@ class Arrow(Sprite):
         self.spent = False
         # one that bounced off a creature (`on_hit: "bounce"`, the dagger) doesn't hurt anymore but can be picked up
         self.harmless = False
+        # sent back with a parry: it breaks a block with `parry_break` (an arrow trap) when it hits one
+        self.parried = False
         # `spin` (the shuriken): it turns as it flies; with `spin` or the `hires` tag it's drawn rotated at window
         # resolution, so a bigger `size` than its image (the dagger, as big as in the hand) keeps its pixels
         self.angle = 0.0
@@ -98,6 +100,12 @@ class Arrow(Sprite):
         tx, ty = self.world.to_tile(*self.tip())
         if not self.world.is_solid(tx, ty):
             return False
+        block = self.world.block_at(tx, ty)
+        if self.parried and block is not None and block.get('parry_break') and self.world.can_break(tx, ty) \
+                and not getattr(self.scene, 'is_net_client', lambda: False)():
+            self.world.break_block(tx, ty)
+            self.destroy()
+            return True
         speed = math.hypot(self.vx, self.vy) or 1.0
         back = self.definition.tip - self.definition.embed
         x, y = self.tip()
@@ -109,8 +117,7 @@ class Arrow(Sprite):
         self.y -= self.vy / speed * (back - self.definition.embed)
         self.stuck, self.age = (tx, ty), 0.0
         audio.play_for(self.definition, 'stick', self.center_x, self.center_y)
-        block = self.world.block_at(tx, ty)
-        fx = getattr(self.scene, 'particles', None)
+        fx =getattr(self.scene, 'particles', None)
         if fx is not None and block is not None:
             fx.play(self.definition.get('stick_particles'), *self.tip(), count=2, color=block.get('particle_color'))
         return True
@@ -169,7 +176,7 @@ class Arrow(Sprite):
         p = config.COMBAT['projectile_parry']
         speed = max(p['min_speed'], math.hypot(self.vx, self.vy) * p['speed'])
         self.vx, self.vy = math.cos(angle) * speed, math.sin(angle) * speed
-        self.owner, self.age = attacker, 0.0
+        self.owner, self.age, self.parried = attacker, 0.0, True
         self.point()
         scene = self.scene
         melee.parry_fx(scene, self.center_x, self.center_y)

@@ -2,16 +2,12 @@
     "id": "arena_brick",
     "name": "blocks.arena_brick",
     "tags": ["arena", "unbreakable"],
-    "image": "block/brick.png",
+    "image": "block/stone_brick.png",
     "wall": true,
     "solid": true,
     "breakable": false,
     "mine_time": 15,
-    "particle_color": [
-        110,
-        96,
-        92
-    ],
+    "particle_color": [110, 96, 92],
     "break_particles": "debris",
     "mine_particles": "mining_chips",
     "mine_particle_interval": 0.07,

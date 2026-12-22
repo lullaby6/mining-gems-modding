@@ -137,6 +137,8 @@ class Miner(Walker):
         return self.under_player(tile) or self.holds_liquid(tile)
 
     def update_dig(self, dt):
+        if getattr(self, 'avoiding', False):
+            return
         mine = self.definition.mine
         player = self.foe()
         target = None

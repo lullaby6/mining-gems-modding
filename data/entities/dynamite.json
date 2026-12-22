@@ -18,6 +18,8 @@
     "fuse": 2.5,
     "radius": 2.6,
     "damage": 2,
+    "player_damage": 1,
+    "player_safe_fall": true,
     "knockback": [
         260,
         220

@@ -1,0 +1,173 @@
+{
+    "id": "pyramid",
+    "tags": ["structure", "zone", "pyramid"],
+    "script": "src.world.pyramid",
+    "order": 25,
+    "stage": "after_arena",
+    "rng_salt": 919,
+    "biomes": ["desert"],
+    "biome_key": "pyramids",
+    "protect_walls": ["sandstone_brick"],
+    "avoid_pad": 8,
+    "wall_pad": 2,
+    "zone": {
+        "mask": true
+    },
+    "count": [1, 1],
+    "min_depth": 60,
+    "floor_margin": 45,
+    "margin_x": 20,
+    "spacing": 140,
+    "tries": 60,
+    "blocks": {
+        "brick": "sandstone_brick",
+        "vine": "vine",
+        "chest": "pyramid_chest",
+        "torch": "torch",
+        "pot": "pot",
+        "rock": "rock",
+        "cobweb": "cobweb",
+        "arrow_trap": {
+            "right": "arrow_trap",
+            "left": "arrow_trap_left"
+        }
+    },
+    "size": {
+        "half": [28, 34],
+        "shell": 2
+    },
+    "chamber": {
+        "margin": 3
+    },
+    "seal": {
+        "min": 2,
+        "extra": 0.5
+    },
+    "exit": {
+        "height": 2,
+        "max_tunnel": 40
+    },
+    "maze": {
+        "corridor": 3,
+        "cell_width": [5, 8],
+        "min_last": 4,
+        "door_height": 2,
+        "loops": 0.12,
+        "min_width": 5
+    },
+    "entrances": {
+        "height": 2,
+        "levels": 0.5
+    },
+    "treasure": {
+        "width": [10, 12],
+        "height": [3, 4],
+        "shell": 3,
+        "chests": [3, 6]
+    },
+    "guaranteed_loot": [{"tag": "charm", "count": [1, 1]}],
+    "decor": {
+        "pot": 0.35,
+        "rock": 0.3,
+        "cobweb": 0.55,
+        "torch": 0.12,
+        "arrow_trap": 0.2
+    },
+    "curse": {
+        "ghost": "ghost",
+        "per_chest": [1, 2],
+        "delay": 0.8,
+        "particles": "curse_wisp",
+        "sound": "pyramid_curse",
+        "notice": "pyramid_curse",
+        "check_interval": 0.25,
+        "active_radius": 60,
+        "notice_radius": 45
+    },
+    "guards": {
+        "kinds": ["mummy", "mummy_sword", "mummy_axe", "mummy_bow"],
+        "count": [3, 4],
+        "activate_radius": 40,
+        "deactivate_radius": 55,
+        "check_interval": 0.5
+    },
+    "residents": {
+        "kinds": {"mummy": 6, "mummy_sword": 2, "mummy_axe": 2, "mummy_bow": 2, "skeleton": 1, "skeleton_sword": 1},
+        "count": [10, 14],
+        "spacing": 6,
+        "activate_radius": 60,
+        "deactivate_radius": 80,
+        "check_interval": 0.5
+    },
+    "spawning": {
+        "max_enemies": 16,
+        "local": {
+            "radius": 8,
+            "max": 7,
+            "per_kind": 4
+        },
+        "defaults": {
+            "min_distance": 8,
+            "max_distance": 26,
+            "min_depth": 0,
+            "attempts": 90,
+            "despawn_distance": 60
+        },
+        "enemies": {
+            "mummy": {
+                "interval": 1.5,
+                "max_alive": 8
+            },
+            "mummy_sword": {
+                "interval": 2.5,
+                "max_alive": 4
+            },
+            "mummy_axe": {
+                "interval": 2.5,
+                "max_alive": 4
+            },
+            "mummy_bow": {
+                "interval": 3,
+                "max_alive": 3,
+                "min_distance": 10
+            },
+            "skeleton": {
+                "interval": 10,
+                "max_alive": 1
+            },
+            "skeleton_sword": {
+                "interval": 12,
+                "max_alive": 1
+            },
+            "skeleton_axe": {
+                "interval": 12,
+                "max_alive": 1
+            },
+            "skeleton_bow": {
+                "interval": 12,
+                "max_alive": 1,
+                "min_distance": 10
+            },
+            "spider": {
+                "chance": 0.6,
+                "interval": 8,
+                "max_alive": 2
+            },
+            "wall_spider": {
+                "chance": 0.5,
+                "interval": 10,
+                "max_alive": 1,
+                "min_distance": 10,
+                "attempts": 45
+            },
+            "scorpion": {
+                "interval": 9,
+                "max_alive": 1
+            },
+            "rat": {
+                "interval": 9,
+                "max_alive": 1
+            }
+        }
+    }
+}

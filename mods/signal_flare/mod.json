@@ -2,6 +2,6 @@
     "name": "Signal Flare",
     "author": "lullaby6",
     "version": "1.0.0",
-    "game_version": "0.0.18",
+    "game_version": "0.0.19",
     "description": "Adds the Signal Flare: throw it and it sticks where it lands, lighting up the cave for a while with sparks. Example mod that builds a new entity directly on the engine API (Sprite, light, particles, timers, draw_hires); see ENGINE.md."
 }

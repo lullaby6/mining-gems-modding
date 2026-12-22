@@ -1,17 +1,52 @@
 {
     "id": "stone",
     "name": "biomes.stone",
-    "tags": ["cave", "tier_1"],
+    "tags": [
+        "cave",
+        "tier_1"
+    ],
     "order": 0,
     "height": 500,
     "base_block": "stone",
-    "cave_layers": [[4, 0.57, 0.5], [2, 0.6, 0.55], [1, 0.62, 0.6]],
+    "cave_layers": [
+        [
+            4,
+            0.57,
+            0.5
+        ],
+        [
+            2,
+            0.6,
+            0.55
+        ],
+        [
+            1,
+            0.62,
+            0.6
+        ]
+    ],
     "tunnels": 70,
     "structures": {
-        "dungeon": [6, 8],
-        "temple": [2, 3],
-        "mineshaft": [3, 5]
+        "dungeon": [
+            6,
+            8
+        ],
+        "temple": [
+            2,
+            3
+        ],
+        "mineshaft": [
+            3,
+            5
+        ]
     },
     "boss": "giant_wall_spider",
-    "fog": {"color": [72, 80, 104]}
+    "fog": {
+        "color": [
+            72,
+            80,
+            104
+        ]
+    },
+    "seal": 8
 }
