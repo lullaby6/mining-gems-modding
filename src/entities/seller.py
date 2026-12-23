@@ -1,9 +1,18 @@
 import math, random
-from src import config, hooks
+from src import config, content, hooks
 from src.entities.miner import Miner
 from src.inventory import limit
 
 HOST_KEY = '__host__'
+
+
+def sell_price(item_id):
+    # what the seller pays for an item: (coins, lot), `lot` of them for that many coins, from seller.json >
+    # trade.buys (one table for every item, mods patch it); None if he doesn't buy it
+    entry = content.entities[config.SELLER['entity']].trade.get('buys', {}).get(item_id)
+    if not entry or not entry.get('price'):
+        return None
+    return entry['price'], max(1, entry.get('lot', 1))
 
 
 def player_key(name=None):

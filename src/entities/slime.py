@@ -94,7 +94,7 @@ class Slime(Chaser, Living, Entity):
                     self.climb_top = None
             return
         self.climb_top = None
-        if self.windup is not None:
+        if self.windup is not None or self.awaking > 0:
             vx, vy = self.velocity
             self.velocity = (move_towards(vx, 0, ai['ground_decel'] * dt), vy)
             return

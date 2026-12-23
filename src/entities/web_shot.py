@@ -62,7 +62,8 @@ class WebShot(Sprite):
         if self.parried:
             tags = [tag for tag in dict.fromkeys(tags + ['enemy', 'boss']) if tag not in ('player', 'ally')]
         reach = max(self.width, self.height) + config.TILE
-        ignore = set(self.definition.get('ignore_tags', ()))     # the lush plants don't poison each other
+        # the lush plants don't poison each other, but a parried shot hits them too (back at whoever spat it)
+        ignore = set() if self.parried else set(self.definition.get('ignore_tags', ()))
         for tag in tags:
             for o in scene.spatial(tag).near(self.center_x, self.center_y, reach):
                 if o is not self.owner and o not in out and hasattr(o, 'damage') and not getattr(o, 'burrowed', False) \

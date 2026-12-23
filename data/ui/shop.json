@@ -1,7 +1,6 @@
 {
     "overlay_color": [12, 7, 4, 160],
     "z": 60,
-    "sell_categories": ["ore"],
     "panel": {
         "padding_x": 28,
         "padding_y": 24

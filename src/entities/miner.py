@@ -1,6 +1,5 @@
 import math
 from src import art, audio, config, content
-from src.entities.player import draw_held, held_image
 from src.entities.walker import Walker
 
 
@@ -8,8 +7,6 @@ class Miner(Walker):
     def __init__(self, definition, x, y, world=None):
         super().__init__(definition, x, y, world=world)
         self.setup_dig()
-        tool = content.items[definition.tool['item']]
-        self.tool_image = held_image(tool, definition.tool['scale'])
 
     def setup_dig(self):
         # the digging state, also for a creature that digs its own way (the stalactite golem throws rocks instead)
@@ -219,15 +216,18 @@ class Miner(Walker):
                     break  # only along the same floor: never off a ledge to look for a wall
         return best[1] if best else 0
 
-    def draw(self):
-        if self.dying is not None or self.destroyed:
-            return
+    def held_pose(self):
         tool = self.definition.tool
         angle = tool['idle_angle']
         if self.dig is not None:
             swing = tool['swing']
             phase = self.dig_time * math.pi / self.definition.mine['strike_interval']
             angle = swing['from'] + swing['range'] * abs(math.sin(phase))
+        return tool['item'], tool['scale'], tool['hand_offset'], angle
+
+    def draw(self):
+        if self.dying is not None or self.destroyed:
+            return
         game = self.game
         if self.dig is not None:
             block = self.world.block_at(*self.dig)
@@ -238,4 +238,4 @@ class Miner(Walker):
                 if stage > 0:
                     t = config.TILE
                     game.screen.blit(art.cracks(stage), (round(self.dig[0] * t - game._ox), round(self.dig[1] * t - game._oy)))
-        draw_held(game.screen, self.tool_image, self, tool['hand_offset'], angle, game._ox, game._oy)
+        self.queue_held()

@@ -1,6 +1,6 @@
 import math, random
 from engine import find_path, gfx
-from src import config, content
+from src import config, content, fx
 from src.entities import pathing
 
 TELEGRAPH = config.COMBAT['telegraph']
@@ -36,6 +36,8 @@ class Chaser:
         self.rest = 0.0
         self.aware = False
         self.scared = 0.0
+        self.awaking = 0.0
+        self.pose = None
         self._harmful_liq = [False] * 256
         self._swim_liq = [0] * 256
         for liq in content.liquids:
@@ -148,8 +150,50 @@ class Chaser:
         return (scene.nearest_target(self.center_x, self.center_y) if hasattr(scene, 'nearest_target')
                 else getattr(scene, 'player', None))
 
+    def start_awaken(self):
+        # comes alive before it acts (the mimic out of its chest): `awaken` in its definition
+        self.awaking = self.definition.awaken['time']
+        self.windup = None
+        self.awaken_puff = 0.0
+
+    def update_awaken(self, dt):
+        # True while it's still coming alive: it shakes and squashes and stretches, faster and faster, puffing bits
+        # of itself (`particles` every `interval`), standing still and harmless to touch. Then it hops up (`hop`
+        # tiles) and chases, with `grace` seconds before its touch hurts and `rest` before it winds up an attack.
+        # LAN: the squash goes as `pose`, like a plant's
+        a = self.definition.awaken
+        base_x, base_y = self.definition.get('image_offset', [0, 0])
+        self.awaking -= dt
+        if self.awaking <= 0:
+            self.awaking, self.pose = 0.0, None
+            self.image_scale_x = self.image_scale_y = 1
+            self.image_offset_x, self.image_offset_y = base_x, base_y
+            self.attack_timer = a.get('grace', 0.0)
+            self.rest = a.get('rest', 0.0)
+            self.sound('attack')
+            if a.get('hop'):
+                self.velocity = (self.velocity[0], -math.sqrt(2 * self.scene.space.gravity[1] * a['hop'] * config.TILE))
+            return False
+        k = 1 - self.awaking / a['time']
+        s = math.sin(k * k * a['pulses'] * math.tau)
+        sx, sy = 1 - a['squash'] * s * 0.6, 1 + a['squash'] * s
+        self.image_scale_x, self.image_scale_y = sx, sy
+        # the feet stay on the floor
+        self.image_offset_x = base_x + random.choice((-1, 1)) * a['shake']
+        self.image_offset_y = base_y + self.image_height / 2 * (1 - sy)
+        self.pose = [round(sx, 3), round(sy, 3), round(self.image_offset_x, 1), round(self.image_offset_y, 1), 0,
+                     bool(self.flip_x)]
+        self.awaken_puff -= dt
+        if self.awaken_puff <= 0 and a.get('particles'):
+            self.awaken_puff = a['interval']
+            fx.world_particles(self.scene, a['particles'], self.center_x, self.y + self.height,
+                               color=self.definition.get('hit_color'))
+        return True
+
     def chase(self, dt):
         self.update_voice(dt)
+        if self.awaking > 0 and self.update_awaken(dt):
+            return None, 0.0
         player = self.foe()
         if player is None or player.dead:
             self.path, self.aware = None, False
@@ -219,7 +263,8 @@ class Chaser:
                 self.aware = False
         elif ai.get('ignore_enclosed') and enclosed(self.world, player):
             return
-        elif self.invulnerable > 0 or (distance <= self.detection_range(player) and self.sees(player)):
+        elif self.invulnerable > 0 or (distance <= self.detection_range(player) and self.sees(player)
+                                       and self.may_target(player, 'aggro')):
             self.aware = True
 
     def detection_range(self, player):

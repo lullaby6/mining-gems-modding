@@ -155,6 +155,10 @@ class Buried:
         self.loud('bury', self.center_x, self.floor_y)
         fx.world_particles(self.scene, b['burst'], self.center_x, self.floor_y, color=self.dirt_color())
 
+    def held_pose(self):
+        # its weapon stays in the floor with it
+        return None if self.dormant == 'buried' else super().held_pose()
+
     def update(self):
         if self.update_buried(self.dt):
             return

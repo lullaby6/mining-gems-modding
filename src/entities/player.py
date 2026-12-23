@@ -17,6 +17,21 @@ MOVEMENT = ('run_speed', 'ground_accel', 'air_accel', 'jump_margin', 'jump_cut',
             'mass', 'friction')
 
 
+_hotkeys = (None, {})
+
+
+def item_hotkeys():
+    # items with `"hotkey": <action>` (the map: `map`, M): that action's key calls their `on_hotkey` hook
+    global _hotkeys
+    if _hotkeys[0] != content.generation:
+        found = {}
+        for item in content.items:
+            if item.get('hotkey'):
+                found.setdefault(item.hotkey, set()).add(item.id)
+        _hotkeys = (content.generation, found)
+    return _hotkeys[1]
+
+
 def held_image(item, scale):
     image = art.item_image(item)
     return image, scale * config.ITEMS['pixels'] / image.get_width()
@@ -367,7 +382,8 @@ class Player(Living, PlatformerBody):
 
     def update_wall_slide(self, dt):
         # wall_slide: falling in the air while holding towards a wall slides down it at wall_slide.max_fall, with dust;
-        # it isn't a fall (no fall damage builds up)
+        # it isn't a fall (no fall damage builds up). It spends a little stamina (a full bar lasts `grip` seconds,
+        # Player.tire): out of it you can't slide until it refills (can_grip), like hanging, and you fall
         w, inp = self.definition.wall_slide, self.game.input
         self.wall_sliding = 0
         if (self.on_ground or self.velocity[1] <= 0 or self.liquid is not None or self.climbing or self.hang is not None
@@ -376,7 +392,10 @@ class Player(Living, PlatformerBody):
             return
         move = inp.axis(C['left'], C['right'])
         side = 1 if move > 0 else -1 if move < 0 else 0
-        if not side or not self.touching_wall(side):
+        if not side or not self.touching_wall(side) or not self.can_grip():
+            return
+        if w.get('grip') and self.tire(w['grip'], dt):
+            self.fall_start = self.y      # worn out: the fall counts from where it let go
             return
         self.wall_sliding = side
         self.max_fall = min(self.max_fall, w['max_fall'])
@@ -488,6 +507,9 @@ class Player(Living, PlatformerBody):
             if any(inp.key_pressed(key) for key in controls.get(f'hotbar_{k + 1}', ())):
                 if not (k == self.selected and self.cycle_slot(k)):
                     self.select(k)
+        for action, ids in item_hotkeys().items():
+            if any(inp.key_pressed(key) for key in controls.get(action, ())):
+                self.use_hotkey(ids)
         if self.update_wheel(dt, inp, controls['cycle_item']):
             return
         self.place_repeat = max(0.0, self.place_repeat - dt)
@@ -505,6 +527,19 @@ class Player(Living, PlatformerBody):
         if inp.mouse_pressed(config.USE_BUTTON):
             self.use_held()
         self.hold_place(inp)
+
+    def use_hotkey(self, ids):
+        # the first of those items: in the hotbar (its slot goes to the hook), else anywhere in the inventory
+        inv = self.inventory
+        for k in range(len(inv.hotbar)):
+            s = inv.hotbar_slot(k)
+            if s is not None and s['item'] in ids:
+                content.items[s['item']].call_first('on_hotkey', self, k)
+                return
+        for s in inv.slots[:inv.size]:
+            if s is not None and s['item'] in ids:
+                content.items[s['item']].call_first('on_hotkey', self, None)
+                return
 
     def hold_place(self, inp):
         # keep a button held while moving (climbing a ladder, walking a tunnel) and it keeps placing blocks
@@ -830,7 +865,7 @@ class Player(Living, PlatformerBody):
         self.update_target()
         if not self.holding_tool:
             self.target = None
-        if self.target is None or not self.world.can_break(*self.target):
+        if self.target is None or not self.can_mine(self.target):
             if self.target is not None and self.world.locked(*self.target) and self.using_mouse():
                 self.game.emit('biome_locked', self.target)
             self.swing_at()
@@ -1267,7 +1302,8 @@ class Player(Living, PlatformerBody):
         if self.grapple is not None and not self.grapple.done:
             g = self.grapple
             grp = {'item': g.item.id, 'x': round(g.x, 1), 'y': round(g.y, 1),
-                   'st': g.state, 'h': round(g.heading, 1), 't': round(g.tired, 2)}
+                   'st': g.state, 'h': round(g.heading, 1), 't': round(g.tired, 2),
+                   'tile': list(g.tile) if g.tile else None}
         hang = None
         if self.hang is not None:
             hang = {'dir': self.hang['dir'], 'tile': list(self.hang['tile']), 't': round(self.hang['tired'], 2)}
@@ -1811,6 +1847,33 @@ class Player(Living, PlatformerBody):
                 out.append(o.dig_time / max(1e-6, block.mine_time * mine['time_factor']))
         return out
 
+    def can_mine(self, tile):
+        return self.world.can_break(*tile) and not self.spared(tile)
+
+    def spared(self, tile):
+        # co-op: never the block a teammate stands on, nor the one holding a teammate's grappling hook (picking it by
+        # mistake drops him, maybe to his death)
+        scene = self.scene
+        if not hasattr(scene, 'all_players'):
+            return False
+        tx, ty = tile
+        mine = self.stands_on(self, tx, ty)     # digging down together on the same block is fine
+        for p in scene.all_players(alive_only=True):
+            if p is self:
+                continue
+            if not mine and self.stands_on(p, tx, ty):
+                return True
+            hook = getattr(p, 'grapple_info', None)
+            if hook and hook.get('st') == 'stuck' and hook.get('tile') and tuple(hook['tile']) == (tx, ty):
+                return True
+        return False
+
+    def stands_on(self, p, tx, ty):
+        # whether the block (tx, ty) is right under p's feet
+        x, y, w, h = p.outer_rect
+        left, feet = self.world.to_tile(x, y + h + 1)
+        return feet == ty and left <= tx <= self.world.to_tile(x + w - 1, y)[0]
+
     def crack_of(self, tile, block):
         # what is left of an earlier try at this block (none if it is a different block now)
         num, progress = self.world.cracked.pop(tile, (None, 0.0))
@@ -1819,7 +1882,7 @@ class Player(Living, PlatformerBody):
     def update_mining(self, dt):
         world, tile = self.world, self.target
         block = world.block_at(*tile) if tile else None
-        if not (block and self.using_mouse() and world.can_break(*tile)):
+        if not (block and self.using_mouse() and self.can_mine(tile)):
             self.stop_mining()
             return
         if tile != self.mining:

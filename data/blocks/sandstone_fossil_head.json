@@ -22,7 +22,7 @@
     "mine_particles": "mining_chips",
     "mine_particle_interval": 0.07,
     "sounds": {
-        "step": "step_sand",
+        "step": "step_stone",
         "mine": "mine_rock"
     },
     "script": null

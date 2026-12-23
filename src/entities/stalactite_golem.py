@@ -307,8 +307,8 @@ class StalactiteGolem(Archer, Miner):
                 self.puff(self.definition.golem['orbit']['break'], x, y, count=3)
             self.rocks, self.rising = 0, []
 
-    def draw(self):
-        pass        # no bow in its hand
+    def held_pose(self):
+        return None        # no bow in its hand
 
     # --- helpers ---
     def puff(self, effect, x, y, count=1, color=None):

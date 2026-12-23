@@ -92,6 +92,7 @@
         "swing_time": 0.22,
         "vein": {"tags": ["ore"], "max_tiles": 40, "leave": 14, "repick": 0.5},
         "co_mining": {"per_miner": 1.0},
+        "owner_heal": {"amount": 2, "particles": "heart_spark"},
         "combat": {"keep_distance": 2.6, "hold_margin": 0.8, "danger_range": 2.2, "same_level": 1.5, "max_drop": 2},
         "teleport_distance": 26,
         "teleport_ring": [11, 18],

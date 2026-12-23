@@ -52,7 +52,7 @@
         ]
     },
     "sounds": {
-        "step": "step_sand",
+        "step": "step_stone",
         "mine": "mine_ore"
     },
     "script": null

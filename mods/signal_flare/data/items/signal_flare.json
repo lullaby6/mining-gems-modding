@@ -23,7 +23,6 @@
     "category": "throwable",
     "rarity": "uncommon",
     "stack": 16,
-    "value": 2,
     "throws": {
         "entity": "thrown_signal_flare",
         "time_per_tile": 0.05,

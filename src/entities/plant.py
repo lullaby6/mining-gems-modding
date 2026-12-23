@@ -100,7 +100,8 @@ class Plant(Living, Entity):
             if o.dead or o.destroyed:
                 continue
             dist = math.hypot(o.center_x - self.center_x, o.center_y - self.center_y)
-            if dist <= reach * t and self.world.raycast(self.center_x, self.center_y, o.center_x, o.center_y) is None:
+            if dist <= reach * t and self.world.raycast(self.center_x, self.center_y, o.center_x, o.center_y) is None \
+                    and self.may_target(o, 'shoot'):     # never from off the player's screen
                 out.append((dist, o))
         return [o for _, o in sorted(out, key=lambda e: e[0])]
 

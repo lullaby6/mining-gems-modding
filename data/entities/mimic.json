@@ -26,6 +26,8 @@
     "step_interval": 0.6,
     "death_animation": {"duration": 0.55, "spin": 50, "hop": 110, "flash": [255, 255, 255, 200]},
     "fall_damage": {"min_height": 6, "per_block": 0.25},
+    "awaken": {"time": 0.6, "pulses": 3, "squash": 0.22, "shake": 1, "hop": 0.6, "particles": "hit", "interval": 0.1,
+               "grace": 0.25, "rest": 0.4},
     "jump_particles": "player_jump",
     "walk_particles": "player_walk",
     "walk_particle_interval": 0.12,

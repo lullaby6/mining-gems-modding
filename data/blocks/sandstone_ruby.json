@@ -73,7 +73,7 @@
         "intensity": 0.65
     },
     "sounds": {
-        "step": "step_sand",
+        "step": "step_stone",
         "mine": "mine_ore"
     },
     "script": null

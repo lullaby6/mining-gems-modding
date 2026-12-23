@@ -23,10 +23,10 @@
     ],
     "decoration": {
         "spawn": "floor",
-        "per_1000": 50,
+        "per_1000": 100,
         "min_depth": 12,
         "clearance": 2,
-        "spacing": 40,
+        "spacing": 28,
         "dry": true,
         "open_sides": true,
         "on": [

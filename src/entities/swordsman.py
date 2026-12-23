@@ -1,7 +1,6 @@
 import math
 from src import content
 from src.entities import melee
-from src.entities.player import draw_held, held_image
 from src.entities.walker import Walker
 
 
@@ -10,7 +9,6 @@ class Swordsman(Walker):
         super().__init__(definition, x, y, world=world)
         w = definition.weapon
         self.weapon = content.items[w['item']]
-        self.weapon_image = held_image(self.weapon, w['scale'])
         self.swing_anim = 0.0
         self.swing_angle = 0.0
 
@@ -30,16 +28,17 @@ class Swordsman(Walker):
         self.swing_anim = self.weapon.swing_time
         melee.swing(self, self.weapon, self.swing_angle, targets, damage=self.definition.damage)
 
-    def draw(self):
-        if self.dying is not None or self.destroyed:
-            return
+    def held_pose(self):
         w = self.definition.weapon
         angle = w['idle_angle']
         if self.swing_anim > 0:
             progress = 1 - self.swing_anim / self.weapon.swing_time
             angle = w['swing']['from'] + w['swing']['range'] * math.sin(progress * math.pi)
-        game = self.game
-        draw_held(game.screen, self.weapon_image, self, w['hand_offset'], angle, game._ox, game._oy)
+        return w['item'], w['scale'], w['hand_offset'], angle
+
+    def draw(self):
+        if self.dying is None and not self.destroyed:
+            self.queue_held()
 
     def debug_draw(self, screen, ox, oy):
         super().debug_draw(screen, ox, oy)

@@ -2,7 +2,6 @@ import math, random
 from src import art, audio, config, content, fx, hooks
 from src.entities import melee
 from src.entities.miner import Miner
-from src.entities.player import draw_held
 from src.lang import t
 from src.ui.widgets import pixel_bar
 
@@ -44,6 +43,7 @@ class LostMiner(Miner):
         self.idle_dig = None
         self._goal_entity = None
         self.vein, self.help, self.help_timer = None, None, 0.0
+        self._owner_hp = None
 
     def should_collide(self, other, arbiter):
         return not ({'player', 'item_drop', 'enemy', 'npc', 'ally', 'dynamite'} & set(other.tags))
@@ -282,6 +282,7 @@ class LostMiner(Miner):
         if self.dying is None and not self.destroyed:
             if self.hired:
                 owner = self.owner()
+                self.update_owner_heal(self.hirer())
                 if owner is not None:
                     dist_owner = self.distance_to(owner)
                     if dist_owner > self.hire_cfg['teleport_distance'] and self.tp_cd <= 0:
@@ -328,6 +329,39 @@ class LostMiner(Miner):
         super(Miner, self).update()
         if self.dying is None and not self.destroyed and not self.in_harm():
             self.update_dig(dt)
+
+    def hirer(self):
+        # exactly who hired him (owner() falls back to the nearest player when that one isn't around)
+        scene = self.scene
+        net = getattr(scene, 'net', None)
+        if net is None or self.owner_pid is None:
+            return getattr(scene, 'player', None)
+        if self.owner_pid == net.pid:
+            return scene.player
+        return net.remotes.get(self.owner_pid)
+
+    def update_owner_heal(self, owner):
+        # when his owner heals (a potion, a heart, hiveblood...), he heals too (hire.owner_heal). It reads the owner's
+        # health, so a LAN teammate's heal (his health comes to the host in his state) works the same. What raises
+        # max health along with health (equipping a charm) isn't a heal, and neither is coming back from death
+        cfg = self.hire_cfg.get('owner_heal')
+        if not cfg or owner is None or owner.destroyed:
+            self._owner_hp = None
+            return
+        now, last = (owner, owner.health, owner.max_health), self._owner_hp
+        self._owner_hp = now
+        if last is None or last[0] is not owner or last[1] <= 0:
+            return
+        healed = (owner.health - last[1]) - max(0, owner.max_health - last[2])
+        if healed <= 0 or self.health >= self.max_health:
+            return
+        self.health = min(self.max_health, self.health + cfg['amount'])
+        if cfg.get('particles'):
+            scene = self.scene
+            if hasattr(scene, 'play_particles'):
+                scene.play_particles(cfg['particles'], self.center_x, self.center_y)
+            elif getattr(scene, 'particles', None) is not None:
+                scene.particles.play(cfg['particles'], self.center_x, self.center_y)
 
     def update_vein(self, owner, dist_owner, dt):
         # the owner mining an ore of a vein (hire.vein.tags): he joins in on the other blocks of that same vein,
@@ -492,31 +526,14 @@ class LostMiner(Miner):
             self.dig = self.idle_dig = None
             self.repath = 0
 
-    def draw(self):
-        if self.dying is not None or self.destroyed:
-            return
-        tool = self.definition.tool
-        angle = tool['idle_angle']
+    def held_pose(self):
+        # the pickaxe swings when it fights too (Miner.held_pose: only when it digs)
         if self.melee_anim > 0:
+            tool = self.definition.tool
             swing = tool['swing']
             progress = 1 - self.melee_anim / max(0.01, self.hire_cfg['swing_time'])
-            angle = swing['from'] + swing['range'] * math.sin(progress * math.pi)
-        elif self.dig is not None:
-            swing = tool['swing']
-            phase = self.dig_time * math.pi / self.definition.mine['strike_interval']
-            angle = swing['from'] + swing['range'] * abs(math.sin(phase))
-        game = self.game
-        if self.dig is not None:
-            block = self.world.block_at(*self.dig)
-            if block is not None:
-                stages = config.VISUALS['cracks']['stages']
-                progress = self.dig_time / (block.mine_time * self.definition.mine['time_factor'])
-                stage = min(stages, int(progress * (stages + 1)))
-                if stage > 0:
-                    t_sz = config.TILE
-                    game.screen.blit(art.cracks(stage), (round(self.dig[0] * t_sz - game._ox),
-                                                         round(self.dig[1] * t_sz - game._oy)))
-        draw_held(game.screen, self.tool_image, self, tool['hand_offset'], angle, game._ox, game._oy)
+            return tool['item'], tool['scale'], tool['hand_offset'], swing['from'] + swing['range'] * math.sin(progress * math.pi)
+        return super().held_pose()
 
     def draw_hires(self):
         super().draw_hires()

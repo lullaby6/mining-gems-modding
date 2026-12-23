@@ -1,6 +1,5 @@
 import math, random
 from src import audio, config, content
-from src.entities.player import draw_held, held_image
 from src.entities.walker import Walker
 
 
@@ -17,7 +16,6 @@ class Archer(Walker):
     def __init__(self, definition, x, y, world=None):
         super().__init__(definition, x, y, world=world)
         bow = definition.bow
-        self.bow_image = held_image(content.items[bow['item']], bow['scale'])
         self.shot_timer = random.uniform(*bow['cooldown'])
         self.draw_timer = None
         self.aim = math.radians(bow['idle_angle'])
@@ -89,7 +87,8 @@ class Archer(Walker):
         if visible and self.clear_left <= 0:
             self.clear_left = bow.get('check_interval', 0.2)
             self.clear = self.clear_shot(player)
-        visible = visible and self.clear
+        # never from off the player's screen (Living.may_target)
+        visible = visible and self.clear and self.may_target(player, 'shoot')
         dx, dy = player.center_x - self.center_x, player.center_y - self.center_y
         if visible:
             self.face(1 if dx >= 0 else -1)
@@ -125,7 +124,8 @@ class Archer(Walker):
         target = self.foe()
         if target is not None and not target.dead and self.aware and getattr(self, 'stunned', 0.0) <= 0:
             visible, dist = self.in_range(target)
-            visible = visible and self.clear
+            # off the player's screen it can't shoot (Living.may_target): it walks on until it's in view
+            visible = visible and self.clear and self.may_target(target, 'shoot')
             # a moment of memory: losing sight for a frame (a ledge corner) doesn't send it walking again
             self.sight_left = bow['sight_memory'] if visible else max(0.0, self.sight_left - dt)
             # in the air it finishes the jump it started: stopping there drops it back under the ledge, where it
@@ -143,10 +143,10 @@ class Archer(Walker):
                 return
         super().update_walk(dt, player, distance)
 
-    def draw(self):
-        if self.dying is not None or self.destroyed:
-            return
+    def held_pose(self):
         bow = self.definition.bow
-        angle = bow['image_angle'] - math.degrees(self.aim)
-        game = self.game
-        draw_held(game.screen, self.bow_image, self, bow['hand_offset'], angle, game._ox, game._oy)
+        return bow['item'], bow['scale'], bow['hand_offset'], bow['image_angle'] - math.degrees(self.aim)
+
+    def draw(self):
+        if self.dying is None and not self.destroyed:
+            self.queue_held()

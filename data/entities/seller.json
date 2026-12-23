@@ -127,6 +127,20 @@
         "greet_time": 4.0,
         "fade_in": 0.6,
         "stuck": {"time": 6.0, "progress": 1.0},
+        "buys": {
+            "coal":         {"price": 1, "lot": 16},
+            "copper":       {"price": 1, "lot": 14},
+            "iron":         {"price": 1, "lot": 12},
+            "quartz":       {"price": 1, "lot": 10},
+            "gold":         {"price": 1, "lot": 6},
+            "silver":       {"price": 1, "lot": 10},
+            "lapis_lazuli": {"price": 1, "lot": 8},
+            "amethyst":     {"price": 1, "lot": 8},
+            "ruby":         {"price": 1, "lot": 4},
+            "sapphire":     {"price": 1, "lot": 4},
+            "emerald":      {"price": 1, "lot": 4},
+            "diamond":      {"price": 1, "lot": 1}
+        },
         "stock": {
             "surface": [
                 {

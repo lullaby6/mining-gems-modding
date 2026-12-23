@@ -8,7 +8,5 @@
     "stack": 999,
     "particle_color": [166, 158, 146],
     "sounds": {"pickup": "pickup_gem"},
-    "script": null,
-    "value": 1,
-    "sell_lot": 16
+    "script": null
 }

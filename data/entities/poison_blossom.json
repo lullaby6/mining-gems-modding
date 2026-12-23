@@ -64,7 +64,7 @@
             "recover": 0.35,
             "cooldown": [1.8, 2.6],
             "entity": "poison_shot",
-            "speed": 260,
+            "speed": 170,
             "particles": "poison_burst",
             "sound": "poison_spit"
         },

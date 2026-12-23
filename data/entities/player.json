@@ -34,9 +34,9 @@
     "wall_probe_inset": 2,
 
     "crit": {"chance": 0.1, "multiplier": 2, "fall_speed": 60, "particles": "crit", "combo": {"hits": 3, "window": 1.0}, "riposte": {"window": 1.5}},
-    "wall_slide": {"max_fall": 55, "particles": "land_dust", "interval": 0.09, "sound_interval": 0.24},
+    "wall_slide": {"max_fall": 55, "grip": 20, "particles": "land_dust", "interval": 0.09, "sound_interval": 0.24},
     "long_jump": {"speed": 320, "height": 1.4, "air_accel": 120, "grace": 0.25},
-    "fall_damage": {"min_height": 6, "per_block": 0.25},
+    "fall_damage": {"min_height": 8, "per_block": 0.2},
     "head_offset": 2,
     "bubble_offset": [3, 1],
     "breath": {"seconds": 8, "refill": 4, "damage": 1, "interval": 1.0, "gasp_below": 0.5},

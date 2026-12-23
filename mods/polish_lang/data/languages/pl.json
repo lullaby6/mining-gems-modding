@@ -159,7 +159,7 @@
     "items.charm_thorns_of_agony": "Ciernie agonii",
     "items.charm_thorns_of_agony.description": "Po otrzymaniu obrażeń kolczaste pnącza zadają {damage} obrażeń pobliskim wrogom.",
     "effects.health": "Zdrowie",
-    "effects.health.description": "Przywraca {amount} serce.",
+    "effects.health.description": "Przywraca {amount} serca.",
     "effects.haste": "Pośpiech",
     "effects.haste.description": "Kopiesz o {percent}% szybciej.",
     "effects.glowing": "Blask",

@@ -16,6 +16,18 @@ def enemy_hit(amount, attacker):
         return min(amount, cap)
     return amount
 
+
+def held_draw_of(entity, pose):
+    # a held item to draw (Living.draw_hires, ProxyEntity.draw_hires) from a pose: (item id, scale, hand offset, angle)
+    item = content.items.get(pose[0]) if pose else None
+    if item is None:
+        return None
+    image = art.item_image(item)
+    (hx, hy), f = pose[2], entity.facing
+    return ((image, pose[1] * config.ITEMS['pixels'] / image.get_width()), entity.center_x + hx * f,
+            entity.center_y + hy, -pose[3] * f, f < 0, None)
+
+
 class Living:
     liquid = None
     liquid_depth = 0.0
@@ -38,6 +50,27 @@ class Living:
             return
         (surface, scale), x, y, angle, flip, *rest = held
         art.blit_rotated(self.scene, surface, scale, x, y, angle, flip, rest[0] if rest else None)
+
+    def may_target(self, target, kind):
+        # an enemy never notices (`aggro`) or shoots at (`shoot`) a player who doesn't have it on screen
+        # (`combat.offscreen`; its center `margin` tiles past the edge, negative = inside it, so all of it shows),
+        # except with a tag of `<kind>_exempt` (the goblins'
+        # hive mind, the boss in its arena). Hired miners and other targets aren't asked
+        off = config.COMBAT.get('offscreen')
+        if not off or not off.get('enabled') or 'enemy' not in self.tags or 'player' not in getattr(target, 'tags', ()):
+            return True
+        if any(t in self.tags for t in off.get(kind + '_exempt', ())):
+            return True
+        view = getattr(self.scene, 'in_view_of', None)
+        return view is None or view(target, self.center_x, self.center_y, off.get('margin', 0) * config.TILE)
+
+    def held_pose(self):
+        # what a creature holds this frame: (item id, scale, hand offset, angle) or None. draw() queues it and the
+        # LAN state sends it (`hd`), so the clients draw the same weapon or tool (ProxyEntity)
+        return None
+
+    def queue_held(self):
+        self.held_draw = held_draw_of(self, self.held_pose())
 
     def sound(self, key):
         sid = (self.definition.get('sounds') or {}).get(key)

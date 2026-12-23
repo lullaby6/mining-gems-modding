@@ -1,5 +1,5 @@
 {
-    "version": "0.0.20",
+    "version": "0.0.21",
     "user_folder": "Mining Gems",
     "window": {
         "width": 1280,
@@ -71,9 +71,9 @@
             "ui_volume": 100
         },
         "particle_levels": {"off": 0, "low": 0.35, "medium": 0.7, "high": 1.0},
-        "key_scopes": {"inventory_toss": "inventory", "player_list": "lan", "skip_tutorial": "solo", "inventory": "all", "pause": "all", "hotbar_1": "all", "hotbar_2": "all", "hotbar_3": "all", "hotbar_4": "all", "hotbar_5": "all", "hotbar_6": "all", "hotbar_7": "all", "hotbar_8": "all", "hotbar_9": "all"},
+        "key_scopes": {"inventory_toss": "inventory", "player_list": "lan", "skip_tutorial": "solo", "inventory": "all", "map": "all", "pause": "all", "hotbar_1": "all", "hotbar_2": "all", "hotbar_3": "all", "hotbar_4": "all", "hotbar_5": "all", "hotbar_6": "all", "hotbar_7": "all", "hotbar_8": "all", "hotbar_9": "all"},
         "scope_parents": {"lan": "game", "solo": "game"},
-        "rebindable": ["left", "right", "jump", "down", "sneak", "sprint", "charm_activate", "inventory", "interact", "chat", "player_list", "cycle_item", "inventory_toss", "pause", "skip_tutorial", "screenshot", "fullscreen", "debug", "hotbar_1", "hotbar_2", "hotbar_3", "hotbar_4", "hotbar_5", "hotbar_6", "hotbar_7", "hotbar_8", "hotbar_9"]
+        "rebindable": ["left", "right", "jump", "down", "sneak", "sprint", "charm_activate", "inventory", "map", "interact", "chat", "player_list", "cycle_item", "inventory_toss", "pause", "skip_tutorial", "screenshot", "fullscreen", "debug", "hotbar_1", "hotbar_2", "hotbar_3", "hotbar_4", "hotbar_5", "hotbar_6", "hotbar_7", "hotbar_8", "hotbar_9"]
     },
     "inventory": {
         "size": 36,
@@ -91,7 +91,7 @@
         "reveal_radius": 13,
         "reveal_interval": 0.3,
         "close_on_damage": true,
-        "open_on": "select"
+        "open_on": "use"
     },
     "effects": {
         "particles": {"preset": "effect_swirl", "interval": 0.3, "max_colors": 3, "from": 0.2}
@@ -226,6 +226,7 @@
     "spawning": {
         "radius": 60,
         "max_enemies": 18,
+        "min_player_distance": 10,
         "local": {"radius": 9, "max": 8, "per_kind": 2},
         "cleared": {"enabled": true, "radius": 16, "time": 180, "zones": {"dungeon": 90, "mineshaft": 90}, "max": 64},
         "room": {
@@ -238,6 +239,7 @@
     "combat": {
         "enemy_damage_cap": 1,
         "enemy_damage_cap_exempt": ["boss", "armed", "golem"],
+        "offscreen": {"enabled": true, "margin": -0.75, "aggro_exempt": ["goblin", "boss"], "shoot_exempt": ["boss"]},
         "allied_tags": ["goblin", "mummy"],
         "separation": {"allow": 2, "strength": 40, "inset": 2, "grid_from": 32, "apart_tags": ["ally"], "apart_speed": 20},
         "sneak_detection": 0.5,
@@ -375,7 +377,8 @@
         "delay": 6,
         "fade": 0.6,
         "startup_fade": 0.6,
-        "lookahead": {"x": 22, "fall": 40, "fall_speed": 360, "speed": 3.5, "snap": 0.25}
+        "lookahead": {"x": 22, "fall": 40, "fall_speed": 360, "speed": 3.5, "snap": 0.25},
+        "look_down": {"enabled": true, "delay": 0.4, "distance": 88, "max_speed": 8, "speed": 2.5}
     },
     "visuals": {
         "throw_preview": {"color": [255, 255, 255], "alpha": 110, "step": 0.01, "dash": 3, "gap": 3, "skip": 6, "max_time": 1.5},
@@ -509,6 +512,22 @@
             "rate_limit": 0.35,
             "sound": "ui_click",
             "sound_gain": 0.45
+        },
+        "pings": {
+            "button": 2,
+            "duration": 10.0,
+            "max": 3,
+            "rate_limit": 0.2,
+            "image": "gui/pin.png",
+            "tint": 1.0,
+            "outline": [20, 16, 24],
+            "scale": 0.5,
+            "lift": 3,
+            "bob": {"height": 1, "speed": 1.5},
+            "blink": {"last": 1.5, "rate": 4},
+            "edge": {"margin": 10, "alpha": 200},
+            "sound": "ui_click",
+            "sound_gain": 0.7
         }
     },
     "controls": {
@@ -521,6 +540,7 @@
         "charm_activate": ["c"],
         "pause": ["p", "escape"],
         "inventory": ["e"],
+        "map": ["m"],
         "interact": ["f"],
         "chat": ["t"],
         "cycle_item": ["q"], "inventory_toss": ["q"],
