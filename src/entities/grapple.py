@@ -1,6 +1,7 @@
 import math, random
+import numpy as np
 import pymunk
-from src import art, audio, config
+from src import art, audio, config, pixel_fx
 from engine import gfx
 
 
@@ -21,6 +22,7 @@ class Grapple:
         self.dust = 0.0
         self.jump_climb = False
         self.last_tap = None
+        self.last_down = None
 
     @classmethod
     def restore(cls, player, item, data):
@@ -128,6 +130,12 @@ class Grapple:
                     return self.retract()
                 self.last_tap = now
                 self.jump_climb = True
+            if inp.key_pressed(c['down']):
+                # tapping down twice within grapple.double_tap seconds lets go of the rope without jumping
+                now = p.game.time
+                if self.last_down is not None and now - self.last_down <= s['double_tap']:
+                    return self.retract()
+                self.last_down = now
             if not jump_held:
                 self.jump_climb = False
             elif not airborne or p.jumped_this_frame:
@@ -235,21 +243,32 @@ class Grapple:
         art.blit_rotated(scene, art.image(s['hook_image']), scale, cx, cy, angle)
 
     def draw_rope(self, game, scene, x0, y0, x1, y1):
+        # the rope's world pixels (a line with a 1 px outline, shaded by the light every light_every pixels) go into
+        # one small image drawn on the world grid: one draw however long it is (a fill per pixel cost thousands of
+        # calls a frame with a long rope, very slow on the GPU backends)
         s = self.spec
         n = max(1, int(max(abs(x1 - x0), abs(y1 - y0))))
-        pixels = []
-        for k in range(n + 1):
-            px, py = math.floor(x0 + (x1 - x0) * k / n), math.floor(y0 + (y1 - y0) * k / n)
-            if not pixels or pixels[-1] != (px, py):
-                pixels.append((px, py))
-        lighting = getattr(scene, 'lighting', None)
-        size, screen = math.ceil(game.display_zoom), game.screen
-        shade = lambda color, light: tuple(c * l // 255 for c, l in zip(color, light))
-        every = s['light_every']
-        for color, grow in ((s['rope_outline'], 1), (s['rope_color'], 0)):
-            light = (255, 255, 255)
-            for i, (px, py) in enumerate(pixels):
-                if i % every == 0 and lighting is not None:
-                    light = lighting.color_at(px, py)
-                dx, dy = game.to_display(px - grow, py - grow, snap=True)
-                screen.fill(shade(color, light), gfx.Rect(dx, dy, size * (1 + 2 * grow), size * (1 + 2 * grow)))
+        k = np.arange(n + 1)
+        xs = np.floor(x0 + (x1 - x0) * k / n).astype(np.int64)
+        ys = np.floor(y0 + (y1 - y0) * k / n).astype(np.int64)
+        keep = np.ones(n + 1, bool)
+        keep[1:] = (xs[1:] != xs[:-1]) | (ys[1:] != ys[:-1])
+        xs, ys = xs[keep], ys[keep]
+        lighting, every = getattr(scene, 'lighting', None), s['light_every']
+        if lighting is not None:
+            light = np.array([lighting.color_at(px, py) for px, py in zip(xs[::every], ys[::every])], np.int64)
+            light = np.repeat(light, every, axis=0)[:len(xs)]
+        else:
+            light = np.full((len(xs), 3), 255, np.int64)
+        ox, oy = int(xs.min()) - 1, int(ys.min()) - 1
+        surf = gfx.new((int(xs.max()) - ox + 2, int(ys.max()) - oy + 2))
+        rgb, alpha = gfx.pixels_rgb(surf), gfx.pixels_alpha(surf)
+        lx, ly = xs - ox, ys - oy
+        outline = np.array(s['rope_outline'][:3], np.int64) * light // 255
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                rgb[lx + dx, ly + dy] = outline
+                alpha[lx + dx, ly + dy] = 255
+        rgb[lx, ly] = np.array(s['rope_color'][:3], np.int64) * light // 255
+        del rgb, alpha
+        pixel_fx.blit(game, surf, ox, oy)
