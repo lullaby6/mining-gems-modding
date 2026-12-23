@@ -97,6 +97,7 @@ GameObject(x=0, y=0, z=0, width=10, height=10, color=(255, 255, 255), alpha=255,
 | `has_tag(tag)`, `add_tag(tag)`, `remove_tag(tag)` | tags |
 | `set_position(x, y)`, `move(dx, dy)`, `move_towards(x, y, speed)` | movement (also moves its physics body) |
 | `is_on_screen(margin=0)` | `True` if any part is inside the camera view |
+| `is_awake(margin=None)` | `True` if it's inside the area that keeps objects updating. In the game, that's a screen-sized area around every living player, plus `update_culling.margin` tiles (`CaveScene.update_views`) |
 | `distance_to(other)`, `angle_to(other)` | between centers |
 | `after(delay, fn, *args)`, `every(delay, fn, *args)`, `tween(...)` | timers ([section 15](#15-timers-and-tweens)) |
 

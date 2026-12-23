@@ -341,17 +341,18 @@
         }
     },
     "spatial": {"cell": 128, "slack": 16},
+    "update_culling": {"enabled": true, "margin": 16, "sleep_tags": ["enemy", "item_drop"], "awake_tags": ["boss"]},
     "fog": {
         "enabled": true,
         "color": [72, 80, 104],
-        "density": 0.14,
+        "density": 0.32,
         "transition": 1.5,
         "depth": {"start": 6, "fade": 30},
-        "clear": 1.0,
+        "clear": 0.85,
         "clear_radius": 1.45,
         "clear_falloff": 1.2,
         "clear_levels": 0,
-        "light_range": [0.05, 0.22],
+        "light_range": [0.08, 0.4],
         "mask_cell": 8,
         "scale": 2,
         "layers": [
@@ -378,7 +379,7 @@
         "fade": 0.6,
         "startup_fade": 0.6,
         "lookahead": {"x": 22, "fall": 40, "fall_speed": 360, "speed": 3.5, "snap": 0.25},
-        "look_down": {"enabled": true, "delay": 0.4, "distance": 88, "max_speed": 8, "speed": 2.5}
+        "look_down": {"enabled": true, "delay": 0.4, "distance": 88, "max_speed": 8, "speed": 7}
     },
     "visuals": {
         "throw_preview": {"color": [255, 255, 255], "alpha": 110, "step": 0.01, "dash": 3, "gap": 3, "skip": 6, "max_time": 1.5},
