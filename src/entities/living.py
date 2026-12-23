@@ -434,6 +434,11 @@ class Living:
             for item_id, count in loot.roll(content.loot[table_id], depth).items():
                 for _ in range(count):
                     scene.add_drop(item_id, self.center_x, self.center_y, pickup_delay=config.DROPS['loot_pickup_delay'])
+        # what came out of a container (`spawns.replace_loot`, the mimic) drops the loot that container would have had
+        carried = getattr(self, 'carried_loot', None)
+        if carried and hasattr(scene, 'spawn_loot'):
+            tx, ty, table = carried
+            scene.spawn_loot((tx, ty), table, at=(self.center_x, self.center_y))
         drops = d.get('drops')
         if not drops:
             return
@@ -463,6 +468,8 @@ class Living:
             return
         vx, vy = self.velocity
         self.dying = 0.0
+        # never asleep while dying (update culling): the animation ends with its drops even far from everyone
+        self.update_offscreen = self.simulate_offscreen = self.collide_offscreen = True
         self.spin = 1 if vx >= 0 else -1
         self.base_light = self.light
         self.velocity = (vx, min(vy, -anim['hop']))
