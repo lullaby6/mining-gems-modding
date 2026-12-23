@@ -99,7 +99,7 @@
         "hit_stop": [0.02, 0.07],
         "squash": [0.8, 1.2],
         "pop": {"particles": "debris", "squash": [1.25, 0.8]},
-        "ledge": {"grip": 4.2, "window": 6, "grip_y": 3, "floor_gap": 8}
+        "ledge": {"window": 6, "grip_y": 3, "floor_gap": 8}
     },
     "start_items": {"iron_pickaxe": 1, "grappling_hook": 1, "map": 1, "coin": 10}
 }

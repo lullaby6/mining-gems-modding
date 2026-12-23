@@ -1033,7 +1033,7 @@ class Player(Living, PlatformerBody):
         if inp.key_pressed(C['down']) or inp.key_pressed(C['sneak']):
             self.release_hang()
             return
-        if self.tire(h['ledge']['grip'] if hang.get('ledge') else h['grip'], dt):
+        if self.tire(h['grip'], dt):
             self.release_hang(tired=True)
             return
         self.stunned = max(getattr(self, 'stunned', 0.0), dt * 2)
@@ -1097,7 +1097,7 @@ class Player(Living, PlatformerBody):
     def try_ledge(self, dt):
         # Spelunky's ledge grab: falling past the top corner of a block while pushing toward it, the pickaxe (taken
         # by itself if it's elsewhere in the hotbar) sticks right under the edge and you hang there, as with a right
-        # click; it drains stamina a bit faster (hang.ledge.grip). Option ledge_grab (Options → Gameplay)
+        # click, with the same stamina drain. Option ledge_grab (Options → Gameplay)
         h, t, world = self.definition.hang, config.TILE, self.world
         L, vy = h['ledge'], self.velocity[1]
         if vy <= 0:
