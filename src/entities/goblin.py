@@ -16,6 +16,8 @@ def hives(scene, d):
     if h is None or h.world is not scene.world:
         saved = (getattr(scene, 'structure_saves', None) or {}).get(d.id) or {}
         h = runtime[d.id] = Hives(scene, d, saved)
+    elif h.version != getattr(scene.world, 'structures_version', 0):
+        h.sync(scene, d)
     return h
 
 
@@ -25,16 +27,24 @@ def tiles_between(a, b):
 
 class Hives:
     def __init__(self, scene, d, saved):
-        self.world = scene.world
-        self.list = [Hive(scene, d, item, saved.get(item['id']) or {})
-                     for item in scene.world.structures.get(d.id, ())]
+        self.world, self.saved = scene.world, saved
+        self.list = []
+        self.sync(scene, d)
+
+    def sync(self, scene, d):
+        # the settlements of a biome generated later (src/world/biomes.py) join the ones there were
+        have = {h.id for h in self.list}
+        self.list += [Hive(scene, d, item, self.saved.get(item['id']) or {})
+                      for item in scene.world.structures.get(d.id, ()) if item['id'] not in have]
+        self.version = getattr(scene.world, 'structures_version', 0)
 
     def update(self, dt):
         for h in self.list:
             h.update(dt)
 
     def to_save(self):
-        out = {h.id: h.to_save() for h in self.list}
+        out = dict(self.saved)      # a settlement of a biome not generated this time keeps what was saved
+        out.update({h.id: h.to_save() for h in self.list})
         return {k: v for k, v in out.items() if v}
 
 
@@ -158,7 +168,7 @@ class Hive:
         players = scene.all_players(alive_only=True)
         near = min((tiles_between(self.home_xy, (p.center_x, p.center_y)) for p in players), default=math.inf)
         if not self.active:
-            if near > self.cfg['activate_radius']:
+            if near > self.cfg['activate_radius'] or not self.world.row_loaded(self.home[1]):  # its biome is there
                 return
             self.spawn()
         elif near > self.cfg['deactivate_radius'] and self.state == 'calm':

@@ -355,6 +355,8 @@ def runtime(scene, d):
     if r is None or r.world is not scene.world:
         saved = (getattr(scene, 'structure_saves', None) or {}).get(d.id) or {}
         r = store[d.id] = Runtime(scene, d, saved)
+    elif r.version != getattr(scene.world, 'structures_version', 0):
+        r.sync()
     return r
 
 
@@ -364,6 +366,14 @@ class Runtime:
         self.curses = Curses(scene, d, saved)
         self.guards = Guards(scene, d, saved)
         self.residents = Residents(scene, d, saved)
+        self.version = getattr(scene.world, 'structures_version', 0)
+
+    def sync(self):
+        # the pyramids of a biome generated later (src/world/biomes.py) join the ones there were
+        self.curses.sync()
+        self.guards.sync()
+        self.residents.sync()
+        self.version = getattr(self.world, 'structures_version', 0)
 
     def update(self, dt):
         self.curses.update(dt)
@@ -394,14 +404,20 @@ class Guards:
     key, area = 'guards', 'treasure'     # area: the box whose middle a player gets close to
 
     def __init__(self, scene, d, saved):
-        self.scene, self.world, self.cfg = scene, scene.world, d.get(self.key)
+        self.scene, self.world, self.cfg, self.d = scene, scene.world, d.get(self.key), d
         self.timer = 0.0
-        dead = saved.get(self.key) or {}
+        self.dead = saved.get(self.key) or {}
         self.rooms = []
-        for item in self.world.structures.get(d.id, ()) if self.cfg else ():
+        self.sync()
+
+    def sync(self):
+        have = {room['id'] for room in self.rooms}
+        for item in self.world.structures.get(self.d.id, ()) if self.cfg else ():
+            if item['id'] in have:
+                continue
             rng = random.Random(f"{self.world.seed}:{item['id']}:{self.key}")
             n = rng.randint(*self.cfg['count'])
-            gone = set(dead.get(item['id'], ()))
+            gone = set(self.dead.get(item['id'], ()))
             slots = [dict(index=i, kind=pick_kind(rng, self.cfg['kinds']), alive=i not in gone, entity=None)
                      for i in range(n)]
             self.rooms.append(dict(id=item['id'], item=item, treasure=tuple(item['treasure']),
@@ -456,7 +472,7 @@ class Guards:
             cx, cy = self.world.tile_center((x0 + x1) // 2, (y0 + y1) // 2)
             near = min((math.hypot(p.center_x - cx, p.center_y - cy) for p in players), default=math.inf) / config.TILE
             if not room['active']:
-                if near <= self.cfg['activate_radius']:
+                if near <= self.cfg['activate_radius'] and self.world.row_loaded(y0):    # its biome is there
                     self.spawn(room)
             elif near > self.cfg['deactivate_radius'] and all(
                     getattr(s['entity'], 'dormant', None) == 'buried' or not getattr(s['entity'], 'aware', False)
@@ -464,9 +480,10 @@ class Guards:
                 self.despawn(room)
 
     def to_save(self):
-        out = {}
+        out = {k: v for k, v in self.dead.items()}     # a pyramid of a biome not generated this time keeps them
         for room in self.rooms:
             dead = [s['index'] for s in room['slots'] if not s['alive']]
+            out.pop(room['id'], None)
             if dead:
                 out[room['id']] = dead
         return out
@@ -502,9 +519,13 @@ class Curses:
         self.scene, self.world, self.d = scene, scene.world, d
         self.cfg = d.curse
         self.items = list(self.world.structures.get(d.id, ()))
-        self.cursed = set(saved.get('cursed', ()))
+        self.cursed = set(saved.get('cursed', ()))     # ids: a pyramid not generated this time keeps its curse
         self.timer = 0.0
         self.rings = {}
+
+    def sync(self):
+        have = {item['id'] for item in self.items}
+        self.items += [item for item in self.world.structures.get(self.d.id, ()) if item['id'] not in have]
 
     def ring(self, item):
         # the treasure room's brick: every tile of its shell (the shaft isn't)
@@ -527,7 +548,7 @@ class Curses:
         far = self.cfg['active_radius'] * config.TILE
         brick = content.blocks[self.d.blocks['brick']].num
         for item in self.items:
-            if item['id'] in self.cursed:
+            if item['id'] in self.cursed or not self.world.row_loaded(item['shaft'][1]):   # filler isn't brick
                 continue
             cx, cy = self.world.tile_center(*item['shaft'])
             if not any(math.hypot(p.center_x - cx, p.center_y - cy) <= far for p in players):

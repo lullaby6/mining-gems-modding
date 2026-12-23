@@ -56,6 +56,10 @@
                         "type": "toggle"
                     },
                     {
+                        "setting": "ledge_grab",
+                        "type": "toggle"
+                    },
+                    {
                         "setting": "auto_aim",
                         "type": "toggle",
                         "mobile": true

@@ -336,6 +336,7 @@
     "options.tab.gameplay": "Gameplay",
     "options.tab.language": "Language",
     "options.autojump": "Auto jump",
+    "options.ledge_grab": "Ledge grab",
     "options.auto_aim": "Auto aim",
     "options.aim_assist": "Aim assist",
     "touch.key.use": "[Use]",

@@ -336,6 +336,7 @@
     "options.tab.gameplay": "Игра",
     "options.tab.language": "Язык",
     "options.autojump": "Автопрыжок",
+    "options.ledge_grab": "Хвататься за уступы",
     "options.auto_aim": "Автоприцел",
     "options.aim_assist": "Помощь в прицеливании",
     "touch.key.use": "[Использовать]",

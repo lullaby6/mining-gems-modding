@@ -1017,6 +1017,11 @@ class Player(Living, PlatformerBody):
                     and not self.climbing and self.liquid is None and self.controls is not None and self.hang_tool()
                     and self.game.has_input(self.scene) and not self.wheel_open()):
                 self.try_hang()
+            elif (settings.get('ledge_grab') and not self.on_ground and self.hang_cooldown <= 0 and self.can_grip()
+                    and not self.climbing and self.liquid is None and self.controls is not None and self.grapple is None
+                    and self.game.has_input(self.scene) and not self.wheel_open()
+                    and not inp.key(C['down']) and not inp.key(C['sneak'])):
+                self.try_ledge(dt)
             return
         if (not self.hang_tool() or not self.world.is_solid(*hang['tile']) or self.liquid is not None
                 or self.controls is None or self.on_ground):
@@ -1028,7 +1033,7 @@ class Player(Living, PlatformerBody):
         if inp.key_pressed(C['down']) or inp.key_pressed(C['sneak']):
             self.release_hang()
             return
-        if self.tire(h['grip'], dt):
+        if self.tire(h['ledge']['grip'] if hang.get('ledge') else h['grip'], dt):
             self.release_hang(tired=True)
             return
         self.stunned = max(getattr(self, 'stunned', 0.0), dt * 2)
@@ -1079,9 +1084,58 @@ class Player(Living, PlatformerBody):
                     return d, edge, hand_y, tile
         return None
 
-    def try_hang(self):
+    def hang_slot(self):
+        # the hotbar slot of a tool that sticks in walls (hang.tool): the one in hand first
+        if self.hang_tool():
+            return self.selected
+        for k in range(len(self.inventory.hotbar)):
+            s = self.inventory.hotbar_slot(k)
+            if s is not None and not s.get('in_use') and content.items[s['item']].get('tool') == self.definition.hang['tool']:
+                return k
+        return None
+
+    def try_ledge(self, dt):
+        # Spelunky's ledge grab: falling past the top corner of a block while pushing toward it, the pickaxe (taken
+        # by itself if it's elsewhere in the hotbar) sticks right under the edge and you hang there, as with a right
+        # click; it drains stamina a bit faster (hang.ledge.grip). Option ledge_grab (Options → Gameplay)
         h, t, world = self.definition.hang, config.TILE, self.world
-        spot = self.hang_spot()
+        L, vy = h['ledge'], self.velocity[1]
+        if vy <= 0:
+            return False
+        c, inp = self.controls, self.game.input
+        d = inp.axis(c['left'], c['right'])
+        if not d:
+            return False
+        x, y, w, hh = self.outer_rect
+        edge = x + w if d > 0 else x
+        hand = self.center_y + h['hand_y']
+        prev = hand - vy * dt            # where the hand was last frame: a fast fall can't skip the edge
+        tx = world.to_tile(edge + d * h['reach'] * t, hand)[0]
+        for ty in range(world.to_tile(edge, prev - L['window'])[1], world.to_tile(edge, hand + L['window'])[1] + 1):
+            if not world.is_solid(tx, ty) or world.is_solid(tx, ty - 1):
+                continue                  # a corner: a solid block with nothing on top
+            top = world.tile_rect(tx, ty)[1]
+            grip = top + L['grip_y']
+            if not (prev - L['window'] <= top <= hand + L['window']) or world.is_solid(*world.to_tile(edge - d, grip)):
+                continue
+            dy = grip - hand
+            if world.rect_hits_solid(x, y + dy, w, hh) or world.rect_hits_solid(x, y + dy + L['floor_gap'], w, hh):
+                continue                  # no room there, or the feet would almost touch the floor (a 1-block step)
+            slot = self.hang_slot()
+            if slot is None:
+                return False
+            if slot != self.selected:
+                self.select(slot)
+            if not self.hang_tool():
+                return False
+            self.set_position(self.x, self.y + dy)
+            self.try_hang(spot=(d, edge, grip, (tx, ty)), ledge=True)
+            return self.hang is not None
+        return False
+
+    def try_hang(self, spot=None, ledge=False):
+        h, t, world = self.definition.hang, config.TILE, self.world
+        spot = spot or self.hang_spot()
         if spot is None:
             return
         d, edge, hand_y, tile = spot
@@ -1091,7 +1145,7 @@ class Player(Living, PlatformerBody):
         if dx and not world.rect_hits_solid(x + dx, y, w, hh):
             self.set_position(self.x + dx, self.y)
         fall = self.velocity[1]
-        self.hang = dict(tile=tile, dir=d, pos=(self.x, self.y), point=(face, hand_y), tired=0.0, dust=0.0)
+        self.hang = dict(tile=tile, dir=d, pos=(self.x, self.y), point=(face, hand_y), tired=0.0, dust=0.0, ledge=ledge)
         self.velocity = (0.0, 0.0)
         self.face(d)
         self.squash = list(h['squash'])
@@ -1190,6 +1244,9 @@ class Player(Living, PlatformerBody):
 
     def teleport(self, x, y, snap_camera=True):
         self.cancel_active_states()
+        streamer = getattr(getattr(self, 'scene', None), 'biome_streamer', None)
+        if streamer is not None and self.world is not None:
+            streamer.ensure(self.world.index_at(int(y // config.TILE)))     # a biome left behind: generated now
         self.x, self.y = float(x), float(y)
         self.velocity = (0.0, 0.0)
         self.fall_start = None

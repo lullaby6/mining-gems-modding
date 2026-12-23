@@ -29,6 +29,7 @@ class ItemDrop(Sprite):
         self.light = dict(item.drop_light) if item.get('drop_light') else None
         self.wet = False
         self.swarming = False
+        self._clock = None   # the scene's sim_clock at its last update
         if launch:
             self.velocity = (random.uniform(*D['launch_x']), random.uniform(*D['launch_y']))
 
@@ -48,8 +49,16 @@ class ItemDrop(Sprite):
     def time_left(self):
         return D['lifetime'] - self.age
 
+    def asleep_time(self):
+        # time the world ran while this drop slept (update culling: far from every player it isn't updated)
+        clock = getattr(self.scene, 'sim_clock', None)
+        if clock is None or self._clock is None:
+            return 0.0
+        return max(0.0, clock - self._clock - self.dt)
+
     def update(self):
-        self.age += self.dt
+        self.age += self.dt + self.asleep_time()   # asleep it still ages, so far-off drops expire as always
+        self._clock = getattr(self.scene, 'sim_clock', None)
         if self.time_left <= 0:
             self.destroy()
             return
@@ -170,7 +179,7 @@ class ItemDrop(Sprite):
             self.refresh_visual()
 
     def to_save(self):
-        row = [self.item.id, round(self.center_x, 2), round(self.center_y, 2), round(self.age, 2)]
+        row = [self.item.id, round(self.center_x, 2), round(self.center_y, 2), round(self.age + self.asleep_time(), 2)]
         if self.count > 1:
             row.append(self.count)
         return row

@@ -34,7 +34,7 @@
     "wall_probe_inset": 2,
 
     "crit": {"chance": 0.1, "multiplier": 2, "fall_speed": 60, "particles": "crit", "combo": {"hits": 3, "window": 1.0}, "riposte": {"window": 1.5}},
-    "wall_slide": {"max_fall": 55, "grip": 20, "particles": "land_dust", "interval": 0.09, "sound_interval": 0.24},
+    "wall_slide": {"max_fall": 55, "grip": 8, "particles": "land_dust", "interval": 0.09, "sound_interval": 0.24},
     "long_jump": {"speed": 320, "height": 1.4, "air_accel": 120, "grace": 0.25},
     "fall_damage": {"min_height": 8, "per_block": 0.2},
     "head_offset": 2,
@@ -98,7 +98,8 @@
         "shake": {"min_fall": 160, "max_fall": 600, "intensity": [1.0, 4.0], "duration": 0.2},
         "hit_stop": [0.02, 0.07],
         "squash": [0.8, 1.2],
-        "pop": {"particles": "debris", "squash": [1.25, 0.8]}
+        "pop": {"particles": "debris", "squash": [1.25, 0.8]},
+        "ledge": {"grip": 4.2, "window": 6, "grip_y": 3, "floor_gap": 8}
     },
     "start_items": {"iron_pickaxe": 1, "grappling_hook": 1, "map": 1, "coin": 10}
 }

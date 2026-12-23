@@ -336,6 +336,7 @@
     "options.tab.gameplay": "ゲームプレイ",
     "options.tab.language": "言語",
     "options.autojump": "オートジャンプ",
+    "options.ledge_grab": "崖つかまり",
     "options.auto_aim": "オートエイム",
     "options.aim_assist": "エイムアシスト",
     "touch.key.use": "[使う]",

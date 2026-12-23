@@ -336,6 +336,7 @@
     "options.tab.gameplay": "游戏性",
     "options.tab.language": "语言",
     "options.autojump": "自动跳跃",
+    "options.ledge_grab": "抓住边缘",
     "options.auto_aim": "自动瞄准",
     "options.aim_assist": "辅助瞄准",
     "touch.key.use": "[使用]",

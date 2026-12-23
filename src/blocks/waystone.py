@@ -46,6 +46,9 @@ def landing(world, player, tx, ty):
 def on_travel(block, player, tx, ty):
     # teleports the player to this active waystone (the map's travel mode); False if there's no room next to it
     scene, world = player.scene, player.world
+    streamer = getattr(scene, 'biome_streamer', None)
+    if streamer is not None:
+        streamer.ensure(world.index_at(ty))     # a waystone in a biome left behind: its biome comes back first
     spot = landing(world, player, tx, ty)
     if spot is None:
         return False

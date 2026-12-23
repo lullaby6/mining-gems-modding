@@ -336,6 +336,7 @@
     "options.tab.gameplay": "Jeu",
     "options.tab.language": "Langue",
     "options.autojump": "Saut auto",
+    "options.ledge_grab": "S'accrocher aux rebords",
     "options.auto_aim": "Visée auto",
     "options.aim_assist": "Aide à la visée",
     "touch.key.use": "[Utiliser]",

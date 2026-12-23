@@ -336,6 +336,7 @@
     "options.tab.gameplay": "게임플레이",
     "options.tab.language": "언어",
     "options.autojump": "자동 점프",
+    "options.ledge_grab": "모서리 매달리기",
     "options.auto_aim": "자동 조준",
     "options.aim_assist": "조준 보조",
     "touch.key.use": "[사용]",
