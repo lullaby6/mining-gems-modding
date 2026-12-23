@@ -360,6 +360,7 @@
     "options.particles": "Partículas",
     "options.ambient_particles": "Polvo de cueva",
     "options.fog": "Niebla",
+    "options.cave_parallax": "Parallax en las cuevas",
     "options.max_fps": "FPS máximos",
     "options.fps": "{value} FPS",
     "options.fps_unlimited": "Sin límite",

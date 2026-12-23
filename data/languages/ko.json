@@ -360,6 +360,7 @@
     "options.particles": "입자",
     "options.ambient_particles": "동굴 먼지",
     "options.fog": "안개",
+    "options.cave_parallax": "동굴 시차 효과",
     "options.max_fps": "최대 FPS",
     "options.fps": "{value} FPS",
     "options.fps_unlimited": "제한 없음",

@@ -75,6 +75,7 @@
                "gasp": "player_gasp", "pogo": "pogo", "long_jump": "long_jump", "wall_slide": "wall_slide"},
     "step_interval": 0.3,
     "attack_aim_margin": 3,
+    "attack_ahead": true,
 
     "light": {"radius": 120, "color": [255, 225, 185], "intensity": 1.0, "falloff": 2.6},
 

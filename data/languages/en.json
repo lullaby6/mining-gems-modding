@@ -360,6 +360,7 @@
     "options.particles": "Particles",
     "options.ambient_particles": "Cave dust",
     "options.fog": "Fog",
+    "options.cave_parallax": "Cave wall parallax",
     "options.max_fps": "Max FPS",
     "options.fps": "{value} FPS",
     "options.fps_unlimited": "Unlimited",

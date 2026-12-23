@@ -27,7 +27,7 @@
     "walk_particle_interval": 0.1,
     "walk_particle_min_speed": 0.5,
     "jump_particles": "player_jump",
-    "health": 10,
+    "health": 20,
     "damage": 0,
     "contact_damage": false,
     "contact_knockback": [120, 100],

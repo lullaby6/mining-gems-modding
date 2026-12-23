@@ -360,6 +360,7 @@
     "options.particles": "Partikel",
     "options.ambient_particles": "Höhlenstaub",
     "options.fog": "Nebel",
+    "options.cave_parallax": "Höhlen-Parallaxe",
     "options.max_fps": "Max. FPS",
     "options.fps": "{value} FPS",
     "options.fps_unlimited": "Unbegrenzt",

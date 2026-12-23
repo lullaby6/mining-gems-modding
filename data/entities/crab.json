@@ -30,8 +30,8 @@
     "walk_particle_min_speed": 0.5,
     "jump_particles": "player_jump",
 
-    "health": 4,
-    "damage": 2,
+    "health": 2,
+    "damage": 1,
     "contact_damage": "lunge",
     "contact_knockback": [180, 140],
     "invulnerability": 0.35,

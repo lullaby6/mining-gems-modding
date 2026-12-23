@@ -360,6 +360,7 @@
     "options.particles": "Частицы",
     "options.ambient_particles": "Пещерная пыль",
     "options.fog": "Туман",
+    "options.cave_parallax": "Параллакс в пещерах",
     "options.max_fps": "Макс. FPS",
     "options.fps": "{value} FPS",
     "options.fps_unlimited": "Без ограничений",

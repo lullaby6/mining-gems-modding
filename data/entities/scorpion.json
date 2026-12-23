@@ -14,7 +14,7 @@
     "gravity_scale": 0,
     "track_radius": 4,
 
-    "health": 3,
+    "health": 1,
     "damage": 1,
     "contact_damage": "lunge",
     "contact_knockback": [200, 140],

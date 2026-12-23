@@ -360,6 +360,7 @@
     "options.particles": "Particules",
     "options.ambient_particles": "Poussière",
     "options.fog": "Brouillard",
+    "options.cave_parallax": "Parallaxe des grottes",
     "options.max_fps": "FPS max",
     "options.fps": "{value} FPS",
     "options.fps_unlimited": "Illimité",

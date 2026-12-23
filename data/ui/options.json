@@ -118,6 +118,10 @@
                         "type": "toggle"
                     },
                     {
+                        "setting": "cave_parallax",
+                        "type": "toggle"
+                    },
+                    {
                         "setting": "max_fps",
                         "type": "slider",
                         "min": 10,

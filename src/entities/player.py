@@ -673,8 +673,11 @@ class Player(Living, PlatformerBody):
             self.map_return = None
 
     def hand_slot(self):
-        # the slot that's saved: while the map is open, the one it goes back to
-        return self.selected if self.map_return is None else self.map_return
+        # the slot that's saved: while the map is open, or hanging from a ledge grab, the one it goes back to
+        if self.map_return is not None:
+            return self.map_return
+        back = self.hang.get('back') if self.hang is not None else None
+        return back[0] if back is not None and self.selected == back[1] else self.selected
 
     def scroll_hotbar(self, notches):
         # the mouse wheel goes past the map instead of opening it
@@ -1121,7 +1124,7 @@ class Player(Living, PlatformerBody):
             dy = grip - hand
             if world.rect_hits_solid(x, y + dy, w, hh) or world.rect_hits_solid(x, y + dy + L['floor_gap'], w, hh):
                 continue                  # no room there, or the feet would almost touch the floor (a 1-block step)
-            slot = self.hang_slot()
+            slot, back = self.hang_slot(), self.selected
             if slot is None:
                 return False
             if slot != self.selected:
@@ -1130,6 +1133,8 @@ class Player(Living, PlatformerBody):
                 return False
             self.set_position(self.x, self.y + dy)
             self.try_hang(spot=(d, edge, grip, (tx, ty)), ledge=True)
+            if self.hang is not None and back != slot:
+                self.hang['back'] = (back, slot)     # release_hang goes back to the item that was in hand
             return self.hang is not None
         return False
 
@@ -1168,6 +1173,9 @@ class Player(Living, PlatformerBody):
             audio.play_for(self.tool, 'slip', *hang['point'])
             self.squash = list(h['pop']['squash'])
         self.hang = None
+        back = hang.get('back')
+        if back is not None and self.selected == back[1]:     # a ledge grab took the pickaxe by itself: give back
+            self.selected = back[0]                           # the slot from before, unless it was changed meanwhile
         self.stunned = 0.0
         self.hang_cooldown = h['cooldown']
         self.image_offset_x = self.definition.image_offset[0]
@@ -1462,6 +1470,25 @@ class Player(Living, PlatformerBody):
             return o
         return None
 
+    def enemy_ahead(self):
+        # an enemy the swing toward the mouse would hit (in its cone, in reach, nothing solid between): the click
+        # strikes instead of mining whatever is under the mouse (a vine, a torch, grass). Hidden ones (a buried mummy,
+        # a burrowed mole) can't be hit, so they don't count. Off with player.json > attack_ahead
+        if not self.definition.get('attack_ahead', True):
+            return None
+        attack = self.tool.attack
+        reach = attack['reach'] * config.TILE * self._charm_attack_reach
+        half, angle = math.radians(attack['cone']) / 2, self.aim_angle()
+        for o in self.scene.spatial('enemy').near(self.center_x, self.center_y, reach):
+            if o.destroyed or getattr(o, 'dead', False) or getattr(o, 'burrowed', False) or getattr(o, 'dormant', None):
+                continue
+            if not melee.in_cone(self.center_x, self.center_y, angle, reach, half, o.outer_rect):
+                continue
+            if self.world.raycast(self.center_x, self.center_y, o.center_x, o.center_y) is not None:
+                continue
+            return o
+        return None
+
     def crit_chance(self):
         # always a crit while falling (like Minecraft), on the last hit of a combo and on the riposte after a parry
         crit = self.definition.crit
@@ -1496,7 +1523,7 @@ class Player(Living, PlatformerBody):
         self.attack_timer -= dt
         self.attack_anim = max(0.0, self.attack_anim - dt)
         self.update_parry(dt)
-        self.enemy = self.hovered_enemy() if self.tool is not None else None
+        self.enemy = (self.hovered_enemy() or self.enemy_ahead()) if self.tool is not None else None
         if self.enemy is None and (self.tool is None or self.hovered_shot() is None):
             return False
         self.swing_at()
