@@ -71,16 +71,21 @@ class WebShot(Sprite):
         return out
 
     def deflect(self, attacker, angle):
-        # parried: flies off where the swing pointed, a bit faster, and now it's the attacker's
-        p = config.COMBAT['projectile_parry']
-        speed = max(p['min_speed'], math.hypot(self.vx, self.vy) * p['speed'])
-        self.vx, self.vy = math.cos(angle) * speed, math.sin(angle) * speed
-        self.owner, self.parried, self.age = attacker, True, 0.0
+        # parried: flies off where the swing pointed, a bit faster, and now it's the attacker's; with
+        # `parry_breaks` (the giant spider's web ball) the swing just bursts it, harmless, where it was
         scene = self.scene
         melee.parry_fx(scene, self.center_x, self.center_y)
         if getattr(scene, 'is_net_host', lambda: False)():
             scene.net.server.broadcast({'t': 'fx', 'k': 'parry', 'x': round(self.center_x, 1), 'y': round(self.center_y, 1)})
         hooks.emit('projectile_parried', attacker, self, scene)
+        if self.definition.get('parry_breaks'):
+            scene.particles.play(self.definition.hit['particles'], self.center_x, self.center_y)
+            self.destroy()
+            return True
+        p = config.COMBAT['projectile_parry']
+        speed = max(p['min_speed'], math.hypot(self.vx, self.vy) * p['speed'])
+        self.vx, self.vy = math.cos(angle) * speed, math.sin(angle) * speed
+        self.owner, self.parried, self.age = attacker, True, 0.0
         return True
 
     def touches(self, other):

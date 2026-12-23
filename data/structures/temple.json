@@ -211,6 +211,15 @@
                             "desert"
                         ]
                     }
+                ],
+                [
+                    "stalactite_golem",
+                    1,
+                    {
+                        "biomes": [
+                            "stalactite"
+                        ]
+                    }
                 ]
             ],
             [
@@ -266,6 +275,15 @@
                     {
                         "biomes": [
                             "desert"
+                        ]
+                    }
+                ],
+                [
+                    "stalactite_golem",
+                    2,
+                    {
+                        "biomes": [
+                            "stalactite"
                         ]
                     }
                 ]

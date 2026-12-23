@@ -1,0 +1,30 @@
+{
+    "id": "stalactite_golem_block",
+    "name": "blocks.stalactite_golem_block",
+    "tags": ["stalactite_block", "golem", "hazard"],
+    "image": "block/stalactite_golem_block.png",
+    "flip": "none",
+    "solid": true,
+    "breakable": true,
+    "mine_time": 0.6,
+    "particle_color": [137, 103, 97],
+    "break_particles": "rock_shatter",
+    "mine_particles": "mining_chips",
+    "mine_particle_interval": 0.07,
+    "break_shake": {"intensity": 2.0, "duration": 0.2, "decay": true},
+    "sounds": {"step": "step_stone", "mine": "mine_rock"},
+    "spawns": {
+        "entity": "stalactite_golem",
+        "chance": 1,
+        "delay": 0.6,
+        "particles": "emerge_dirt"
+    },
+    "wake": {
+        "radius": 3,
+        "particles": "debris",
+        "particle_count": 6,
+        "shake": {"intensity": 2.0, "duration": 0.25, "decay": true}
+    },
+    "veins": {"per_1000_exposed": 32, "size": [1, 1], "spacing": 6, "depth": [10, 1000], "max_depth": 4, "buried": true, "replace": ["stalactite_block"]},
+    "script": "wake"
+}

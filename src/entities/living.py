@@ -171,8 +171,10 @@ class Living:
         return False
 
     def immune_to(self, tags):
-        # whether something with these tags can't hurt it (the player's effects: fire resistance)
-        return False
+        # whether something with these tags can't hurt it: the definition's `immune` tags (the stone golem: the
+        # stalactites); the player overrides it with its effects (fire resistance)
+        immune = self.definition.get('immune')
+        return bool(immune) and not set(immune).isdisjoint(tags)
 
     def knockback_stun_factor(self):
         return 1.0
@@ -413,7 +415,10 @@ class Living:
             if not item_id:
                 continue
             lo, hi = entry.get('count', [1, 1])
-            for _ in range(random.randint(lo, hi)):
+            # `count_weights`: the weight of each count from lo to hi (the stone golem: 0, 1 or 2 coins, 1 most often)
+            weights = entry.get('count_weights')
+            n = random.choices(range(lo, hi + 1), weights=weights)[0] if weights else random.randint(lo, hi)
+            for _ in range(n):
                 scene.add_drop(item_id, self.center_x, self.center_y, pickup_delay=config.DROPS['loot_pickup_delay'])
 
     def die(self):

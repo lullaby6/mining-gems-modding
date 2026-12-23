@@ -34,7 +34,8 @@
             "deepslate",
             "dirt",
             "sandstone",
-            "moss"
+            "moss",
+            "stalactite_block"
         ]
     },
     "sounds": {

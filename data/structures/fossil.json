@@ -36,6 +36,10 @@
         "sandstone": [
             "sandstone_fossil_head",
             "sandstone_fossil_head_left"
+        ],
+        "stalactite_block": [
+            "stalactite_fossil_head",
+            "stalactite_fossil_head_left"
         ]
     },
     "ores": [

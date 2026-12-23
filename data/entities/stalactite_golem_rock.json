@@ -1,0 +1,24 @@
+{
+    "id": "stalactite_golem_rock",
+    "class": "ThrownRock",
+    "script": "thrown_rock",
+    "name": "items.stalactite_golem_rock",
+    "tags": ["thrown", "hires", "projectile", "deflectable"],
+    "image": "item/stalactite_golem_rock.png",
+    "size": [8, 8],
+    "z": 6,
+    "own_flight": true,
+    "parry_breaks": true,
+    "gravity_scale": 0.17,
+    "max_fall": 520,
+    "spin": 420,
+    "flight_life": 6,
+    "damage": 1,
+    "knockback": [130, 90],
+    "particle_color": [90, 72, 69],
+    "hit_particles": "hit",
+    "break_particles": "rock_shatter",
+    "sounds": {
+        "break": "rock_collapse"
+    }
+}

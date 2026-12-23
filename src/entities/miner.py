@@ -7,6 +7,12 @@ from src.entities.walker import Walker
 class Miner(Walker):
     def __init__(self, definition, x, y, world=None):
         super().__init__(definition, x, y, world=world)
+        self.setup_dig()
+        tool = content.items[definition.tool['item']]
+        self.tool_image = held_image(tool, definition.tool['scale'])
+
+    def setup_dig(self):
+        # the digging state, also for a creature that digs its own way (the stalactite golem throws rocks instead)
         self.dig = None
         self.tunnel = None
         self.stair_dir = None
@@ -14,9 +20,7 @@ class Miner(Walker):
         self.searched = False
         self.dig_time = 0.0
         self.chip_timer = 0.0
-        tool = content.items[definition.tool['item']]
-        self.tool_image = held_image(tool, definition.tool['scale'])
-        max_time = definition.mine['max_block_time']
+        max_time = self.definition.mine['max_block_time']
         self._dig_ok = [False] * 256
         for b in content.blocks:
             if b.get('solid', True) and b.get('breakable', True) and b.mine_time <= max_time:

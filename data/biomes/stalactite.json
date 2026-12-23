@@ -1,0 +1,117 @@
+{
+    "id": "stalactite",
+    "name": "biomes.stalactite",
+    "tags": [
+        "cave",
+        "tier_2"
+    ],
+    "order": 4,
+    "height": 500,
+    "base_block": "stalactite_block",
+    "cave_layers": [
+        [
+            4,
+            0.57,
+            0.5
+        ],
+        [
+            2,
+            0.6,
+            0.55
+        ],
+        [
+            1,
+            0.62,
+            0.6
+        ]
+    ],
+    "tunnels": 70,
+    "structures": {
+        "dungeon": [
+            6,
+            8
+        ],
+        "temple": [
+            2,
+            3
+        ],
+        "mineshaft": [
+            3,
+            5
+        ]
+    },
+    "boss": "giant_wall_spider",
+    "fog": {
+        "color": [
+            98,
+            82,
+            74
+        ]
+    },
+    "seal": 8,
+    "block_swap": {"stone_brick": "stalactite_brick", "arena_brick": "stalactite_arena_brick"},
+    "patches": [
+        {
+            "block": "stone",
+            "layer": "front",
+            "per_1000_tiles": 0.4,
+            "radius": [1.0, 2.2],
+            "blobs": [2, 4],
+            "spread": 1.8
+        },
+        {
+            "block": "stone",
+            "layer": "back",
+            "per_1000_tiles": 0.5,
+            "radius": [1.0, 2.5],
+            "blobs": [2, 4],
+            "spread": 2.0
+        }
+    ],
+    "cave_pools": {
+        "liquid": "lava",
+        "per_1000_floor": 120,
+        "width": [
+            2,
+            5
+        ],
+        "depth": [
+            1,
+            2
+        ],
+        "margin": 2
+    },
+    "cave_pillars": {
+        "block": "stalactite_block",
+        "per_1000_floor": 5,
+        "half": [1, 2],
+        "taper": 1.6,
+        "min_height": 5,
+        "max_height": 18,
+        "spire_chance": 0.5,
+        "spire_height": [3, 7]
+    },
+    "decorations": {
+        "stalactite": {
+            "per_1000": 380,
+            "cluster": [
+                3,
+                10
+            ]
+        },
+        "stalactite_unstable": {
+            "per_1000": 70,
+            "cluster": [
+                2,
+                6
+            ]
+        },
+        "stalagmite": {
+            "per_1000": 220,
+            "cluster": [
+                2,
+                8
+            ]
+        }
+    }
+}

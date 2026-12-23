@@ -62,9 +62,9 @@ class Walker(Chaser, Living, PlatformerBody):
         oy = o.outer_rect[1]
         return None if self.world.rect_hits_solid(x, oy - h - 1, w, h) else o
 
-    def over_gap(self, direction):
+    def over_gap(self, direction, margin=0):
         x, y, w, h = self.outer_rect
-        front = x + w + 1 if direction > 0 else x - 1
+        front = x + w + 1 + margin if direction > 0 else x - 1 - margin
         return not self.world.is_solid(*self.world.to_tile(front, y + h + 1))
 
     def update(self):

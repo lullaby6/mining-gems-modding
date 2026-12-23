@@ -207,7 +207,10 @@ class Chaser:
         return find_path(start, goal, self.neighbors, path_cost, self.ai['max_nodes']) if path is False else path
 
     def sees(self, player):
-        return self.world.raycast(self.center_x, self.center_y, player.center_x, player.center_y) is None
+        # past the see_through blocks (stalactites, stalagmites) too: they're thin spikes, not walls
+        world = self.world
+        ray = getattr(world, 'sight_hit', world.raycast)
+        return ray(self.center_x, self.center_y, player.center_x, player.center_y) is None
 
     def update_awareness(self, player, distance):
         ai = self.ai

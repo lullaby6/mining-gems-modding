@@ -68,5 +68,13 @@
     "mummy_groan": {"files": ["entities/mummy_groan_1.ogg", "entities/mummy_groan_2.ogg"], "volume": 0.3, "range": 18, "max_instances": 1},
     "mummy_hurt": {"files": ["entities/mummy_hurt_1.ogg", "entities/mummy_hurt_2.ogg"], "volume": 0.4, "range": 18, "max_instances": 2},
     "mummy_emerge": {"files": ["entities/mummy_emerge_1.ogg", "entities/mummy_emerge_2.ogg"], "volume": 0.45, "range": 20, "max_instances": 2},
-    "mummy_bury": {"files": ["entities/mummy_bury_1.ogg", "entities/mummy_bury_2.ogg", "entities/mummy_bury_3.ogg"], "volume": 0.4, "range": 18, "max_instances": 2}
+    "mummy_bury": {"files": ["entities/mummy_bury_1.ogg", "entities/mummy_bury_2.ogg", "entities/mummy_bury_3.ogg"], "volume": 0.4, "range": 18, "max_instances": 2},
+    "golem_step": {"files": ["entities/step_stone_1.ogg", "entities/step_stone_2.ogg", "entities/step_stone_3.ogg", "entities/step_stone_4.ogg"], "volume": 0.5, "range": 18, "max_instances": 2, "pitch": 0.6},
+    "golem_hurt": {"files": ["blocks/rock_collapse_1.ogg", "blocks/rock_collapse_2.ogg", "blocks/rock_collapse_3.ogg"], "volume": 0.45, "range": 20, "max_instances": 2, "pitch": 1.25},
+    "golem_death": {"files": ["blocks/rock_collapse_1.ogg", "blocks/rock_collapse_2.ogg", "blocks/rock_collapse_3.ogg"], "volume": 0.65, "range": 24, "max_instances": 1, "pitch": 0.7},
+    "golem_windup": {"files": ["blocks/gravel_fall_1.ogg", "blocks/gravel_fall_2.ogg", "blocks/gravel_fall_3.ogg"], "volume": 0.4, "range": 22, "max_instances": 2, "pitch": 0.8},
+    "golem_throw": {"files": ["entities/player_swing_1.ogg", "entities/player_swing_2.ogg", "entities/player_swing_3.ogg"], "volume": 0.5, "range": 24, "max_instances": 2, "pitch": 0.6},
+    "golem_reload": {"files": ["blocks/mine_rock_1.ogg", "blocks/mine_rock_2.ogg", "blocks/mine_rock_3.ogg"], "volume": 0.45, "range": 20, "max_instances": 2, "pitch": 0.75},
+    "golem_punch": {"files": ["entities/hit_1.ogg", "entities/hit_2.ogg", "entities/hit_3.ogg"], "volume": 0.7, "range": 22, "max_instances": 2, "pitch": 0.6},
+    "golem_wake": {"files": ["blocks/rock_collapse_1.ogg", "blocks/rock_collapse_2.ogg", "blocks/rock_collapse_3.ogg"], "volume": 0.75, "range": 26, "max_instances": 1, "pitch": 0.55}
 }

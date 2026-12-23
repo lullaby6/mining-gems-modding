@@ -33,7 +33,8 @@
             "stone",
             "deepslate",
             "sandstone",
-            "moss"
+            "moss",
+            "stalactite_block"
         ],
         "body": {
             "block": "waystone_base",

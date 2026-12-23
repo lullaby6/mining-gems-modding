@@ -1,0 +1,19 @@
+{
+    "id": "stalactite_arena_brick",
+    "name": "blocks.stalactite_arena_brick",
+    "tags": ["arena", "unbreakable", "stalactite_block"],
+    "image": "block/stalactite_brick.png",
+    "wall": true,
+    "solid": true,
+    "breakable": false,
+    "mine_time": 15,
+    "particle_color": [137, 103, 97],
+    "break_particles": "debris",
+    "mine_particles": "mining_chips",
+    "mine_particle_interval": 0.07,
+    "sounds": {
+        "step": "step_stone",
+        "mine": "mine_rock"
+    },
+    "script": null
+}

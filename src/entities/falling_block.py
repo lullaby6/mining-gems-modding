@@ -82,6 +82,9 @@ class FallingBlock(Sprite):
                 if (id(o) in seen or o.destroyed or 'proxy' in o.tags
                         or getattr(o, 'dead', True) or not callable(getattr(o, 'damage', None))):
                     continue
+                # `immune` to the falling block's tags (the stone golem and the stalactites): it falls on past
+                if callable(getattr(o, 'immune_to', None)) and o.immune_to(self.block.tags):
+                    continue
                 seen.add(id(o))
                 x, y, w, h = o.outer_rect
                 if x < self.x + self.width and self.x < x + w and y < self.y + self.height and self.y < y + h:
