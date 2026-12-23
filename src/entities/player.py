@@ -1023,8 +1023,9 @@ class Player(Living, PlatformerBody):
             elif (settings.get('ledge_grab') and not self.on_ground and self.hang_cooldown <= 0 and self.can_grip()
                     and not self.climbing and self.liquid is None and self.controls is not None and self.grapple is None
                     and self.game.has_input(self.scene) and not self.wheel_open()
-                    and not inp.key(C['down']) and not inp.key(C['sneak'])):
-                self.try_ledge(dt)
+                    and not inp.key(C['down']) and not inp.key(C['sneak'])
+                    and self.mining is None and not (inp.mouse(config.MINE_BUTTON) and self.hang_tool())):
+                self.try_ledge(dt)      # not while mining, nor holding the mine button with the pickaxe in hand
             return
         if (not self.hang_tool() or not self.world.is_solid(*hang['tile']) or self.liquid is not None
                 or self.controls is None or self.on_ground):
