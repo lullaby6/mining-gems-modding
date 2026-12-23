@@ -1,0 +1,19 @@
+{
+    "tutorial.skip": "Você pode pular pelo menu de pausa",
+    "tutorial.sneak.text": "Toque {keys} e ande agachado: assim não cai das beiradas",
+    "tutorial.sneak.say": "Se você tocar {keys}, anda agachado e não cai das beiradas. Toque de novo para levantar. Experimente.",
+    "tutorial.sprint.text": "Empurre o {keys} até a borda para correr",
+    "tutorial.sprint.hint": "Enquanto o joystick estiver na borda, você corre para esse lado",
+    "tutorial.sprint.say": "Quando estiver com pressa, corra: empurre o joystick até a borda. Mas cansa.",
+    "tutorial.mine.text": "Segure [Atacar] perto de um bloco para minerá-lo",
+    "tutorial.mine.say": "Essa picareta é a coisa mais importante que você tem. Segure [Atacar] perto de um bloco para cavá-lo.",
+    "tutorial.kill.text": "Um slime! Bata nele com [Atacar] até ele morrer",
+    "tutorial.talk.text": "Chegue perto do vendedor e toque {keys} para falar com ele",
+    "tutorial.wheel.text": "Segure {keys} para abrir a roda com seus itens",
+    "tutorial.wheel.hint": "Deslize o dedo até um e solte para segurá-lo",
+    "tutorial.wheel.say": "Mais uma coisa: se você segurar {keys}, abre uma roda com o que está na sua barra. Deslize o dedo até um item e solte.",
+    "hints.hang.text": "No ar, junto a uma parede, toque [Usar] para cravar a picareta e se pendurar",
+    "hints.hang_jump.hint": "Mova o joystick para longe da parede e pule para se afastar",
+    "inventory.hint": "{keys} para fechar   Toque fora do painel para jogar fora o que está segurando",
+    "inventory.shortcuts": "Toque um item e depois outro slot para movê-lo (um amuleto nos seus slots para equipá-lo)"
+}

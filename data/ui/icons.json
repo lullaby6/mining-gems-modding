@@ -51,5 +51,11 @@
     "next": {"icon": "chevron-right"},
     "close": {"icon": "close"},
     "download": {"icon": "download"},
-    "shield": {"icon": "shield"}
+    "shield": {"icon": "shield"},
+    "sword": {"icon": "sword"},
+    "hand": {"icon": "hand"},
+    "jump": {"icon": "arrow-big-up"},
+    "crouch": {"icon": "arrow-big-down"},
+    "cycle": {"icon": "repeat"},
+    "target": {"icon": "target"}
 }

@@ -1,0 +1,19 @@
+{
+    "tutorial.skip": "Du kannst es im Pausemenü überspringen",
+    "tutorial.sneak.text": "Tippe {keys} und geh geduckt: so fällst du nicht von Kanten",
+    "tutorial.sneak.say": "Wenn du {keys} tippst, gehst du geduckt und fällst nicht von Kanten. Tippe noch einmal, um aufzustehen. Probier's aus.",
+    "tutorial.sprint.text": "Schieb den {keys} bis zum Rand, um zu rennen",
+    "tutorial.sprint.hint": "Solange der Joystick am Rand ist, rennst du in diese Richtung",
+    "tutorial.sprint.say": "Wenn du es eilig hast, renn: schieb den Joystick bis zum Rand. Aber das macht müde.",
+    "tutorial.mine.text": "Halte [Angreifen] neben einem Block, um ihn abzubauen",
+    "tutorial.mine.say": "Die Hacke ist das Wichtigste, was du hast. Halte [Angreifen] neben einem Block, um ihn abzubauen.",
+    "tutorial.kill.text": "Ein Schleim! Schlag mit [Angreifen] zu, bis er stirbt",
+    "tutorial.talk.text": "Geh zum Händler und tippe {keys}, um mit ihm zu reden",
+    "tutorial.wheel.text": "Halte {keys}, um das Rad mit deinen Gegenständen zu öffnen",
+    "tutorial.wheel.hint": "Zieh den Finger zu einem und lass los, um ihn in die Hand zu nehmen",
+    "tutorial.wheel.say": "Noch etwas: Wenn du {keys} hältst, öffnet sich ein Rad mit deiner Hotbar. Zieh den Finger zu einem Gegenstand und lass los.",
+    "hints.hang.text": "In der Luft neben einer Wand: tippe [Benutzen], um die Hacke einzuschlagen und dich festzuhalten",
+    "hints.hang_jump.hint": "Beweg den Joystick weg von der Wand und spring, um dich abzustoßen",
+    "inventory.hint": "{keys} zum Schließen   Tippe außerhalb des Fensters, um das Gehaltene fallen zu lassen",
+    "inventory.shortcuts": "Tippe einen Gegenstand und dann einen anderen Platz, um ihn zu verschieben (ein Amulett auf seine Plätze, um es anzulegen)"
+}

@@ -1,0 +1,19 @@
+{
+    "tutorial.skip": "Puoi saltarlo dal menu di pausa",
+    "tutorial.sneak.text": "Tocca {keys} e cammina accovacciato: così non cadi dai bordi",
+    "tutorial.sneak.say": "Se tocchi {keys}, cammini accovacciato e non cadi dai bordi. Toccalo di nuovo per alzarti. Provalo.",
+    "tutorial.sprint.text": "Spingi il {keys} fino al bordo per correre",
+    "tutorial.sprint.hint": "Finché il joystick è al bordo, corri in quella direzione",
+    "tutorial.sprint.say": "Quando hai fretta, corri: spingi il joystick fino al bordo. Però stanca.",
+    "tutorial.mine.text": "Tieni premuto [Attacca] vicino a un blocco per scavarlo",
+    "tutorial.mine.say": "Quel piccone è la cosa più importante che hai. Tieni premuto [Attacca] vicino a un blocco per scavarlo.",
+    "tutorial.kill.text": "Uno slime! Colpiscilo con [Attacca] finché non muore",
+    "tutorial.talk.text": "Avvicinati al mercante e tocca {keys} per parlargli",
+    "tutorial.wheel.text": "Tieni premuto {keys} per aprire la ruota con i tuoi oggetti",
+    "tutorial.wheel.hint": "Scorri il dito verso uno e rilascia per averlo in mano",
+    "tutorial.wheel.say": "Un'ultima cosa: se tieni premuto {keys}, si apre una ruota con la tua barra rapida. Scorri il dito verso un oggetto e rilascia.",
+    "hints.hang.text": "In aria, vicino a un muro, tocca [Usa] per piantare il piccone e appenderti",
+    "hints.hang_jump.hint": "Muovi il joystick lontano dal muro e salta per staccarti",
+    "inventory.hint": "{keys} per chiudere   Tocca fuori dal pannello per gettare ciò che tieni",
+    "inventory.shortcuts": "Tocca un oggetto e poi un altro slot per spostarlo (un amuleto nei suoi slot per equipaggiarlo)"
+}

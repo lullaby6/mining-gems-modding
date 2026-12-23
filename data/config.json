@@ -22,6 +22,22 @@
         }
     },
     "icon_grid": {"size": 24, "half_below": 0.75, "round_up": 0.75},
+    "mobile": {
+        "key_labels": {},
+        "aim": {
+            "enemy_tags": ["enemy"],
+            "melee_range": 2.6,
+            "ranged_range": 14,
+            "snap_radius": 1.6,
+            "block_range": 3.5,
+            "block_tags": {"ore": 5, "gem": 5, "treasure": 4, "container": 3, "waystone": 3, "fossil": 2, "light": -4},
+            "angle_weight": 2.2,
+            "distance_weight": 0.45,
+            "base_score": 1.0,
+            "intent_dead_zone": 0.35,
+            "throw_distance": 6
+        }
+    },
     "settings": {
         "renamed_controls": {"dash": "charm_activate"},
         "file": "save/settings.json",
@@ -37,6 +53,8 @@
             "particles": "high",
             "ambient_particles": true,
             "autojump": true,
+            "auto_aim": true,
+            "aim_assist": true,
             "auto_tool": true,
             "slot_cycler": true,
             "tutorial": true,
@@ -72,7 +90,8 @@
     "map": {
         "reveal_radius": 13,
         "reveal_interval": 0.3,
-        "close_on_damage": true
+        "close_on_damage": true,
+        "open_on": "select"
     },
     "effects": {
         "particles": {"preset": "effect_swirl", "interval": 0.3, "max_colors": 3, "from": 0.2}

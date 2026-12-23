@@ -1,0 +1,23 @@
+{
+    "map": {
+        "open_on": "use"
+    },
+    "mobile": {
+        "key_labels": {
+            "left": "touch.key.stick",
+            "right": "touch.key.stick",
+            "sprint": "touch.key.stick",
+            "jump": "touch.key.jump",
+            "sneak": "touch.key.sneak",
+            "inventory": "touch.key.inventory",
+            "pause": "touch.key.close",
+            "cancel": "touch.key.close",
+            "confirm": "touch.key.tap",
+            "interact": "touch.key.use",
+            "revive/interact": "touch.key.revive",
+            "cycle_item": "touch.key.cycle",
+            "player_list": "touch.key.players",
+            "charm_activate": "touch.key.charm"
+        }
+    }
+}

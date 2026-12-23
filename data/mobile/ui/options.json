@@ -1,0 +1,19 @@
+{
+    "panel": {
+        "width": 760,
+        "padding_y": 24
+    },
+    "title": {
+        "margin_bottom": 18
+    },
+    "rows": {
+        "font_size": 22,
+        "spacing": 60,
+        "max": 7,
+        "scroll_step": 60,
+        "scrollbar": {"width": 16, "radius": 8, "min_thumb": 40}
+    },
+    "back": {
+        "icon_size": 24
+    }
+}

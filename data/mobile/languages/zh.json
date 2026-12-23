@@ -1,0 +1,19 @@
+{
+    "tutorial.skip": "可以在暂停菜单中跳过",
+    "tutorial.sneak.text": "点击{keys}蹲着走：这样不会从边缘掉下去",
+    "tutorial.sneak.say": "点一下{keys}就会蹲着走，不会从边缘掉下去。再点一次站起来。试试看。",
+    "tutorial.sprint.text": "把{keys}推到边缘就能奔跑",
+    "tutorial.sprint.hint": "摇杆在边缘时，你会朝那个方向奔跑",
+    "tutorial.sprint.say": "赶时间就跑起来：把摇杆推到边缘。不过会累。",
+    "tutorial.mine.text": "在方块旁按住[攻击]来挖掘",
+    "tutorial.mine.say": "那把镐是你最重要的东西。在方块旁按住[攻击]来挖。",
+    "tutorial.kill.text": "史莱姆！用[攻击]打它直到它死掉",
+    "tutorial.talk.text": "走到商人旁边，点击{keys}和他说话",
+    "tutorial.wheel.text": "按住{keys}打开物品轮盘",
+    "tutorial.wheel.hint": "把手指滑向一个物品再松开，就能拿在手上",
+    "tutorial.wheel.say": "还有一件事：按住{keys}会打开快捷栏的轮盘。把手指滑向一个物品再松开。",
+    "hints.hang.text": "在空中靠近墙壁时，点击[使用]把镐子插进墙里挂住",
+    "hints.hang_jump.hint": "把摇杆推向离开墙壁的方向并跳跃，就能蹬开",
+    "inventory.hint": "{keys}关闭   点击面板外面可以丢掉手上的东西",
+    "inventory.shortcuts": "点击一个物品，再点击另一个格子来移动它（护符放到它的格子里来装备）"
+}

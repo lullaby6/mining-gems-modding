@@ -1,0 +1,19 @@
+{
+    "tutorial.skip": "Tu peux le passer depuis le menu pause",
+    "tutorial.sneak.text": "Touche {keys} et marche accroupi : tu ne tomberas pas des rebords",
+    "tutorial.sneak.say": "Si tu touches {keys}, tu marches accroupi et tu ne tombes pas des rebords. Touche-le encore pour te relever. Essaie.",
+    "tutorial.sprint.text": "Pousse le {keys} jusqu'au bord pour courir",
+    "tutorial.sprint.hint": "Tant que le joystick est au bord, tu cours dans cette direction",
+    "tutorial.sprint.say": "Quand tu es pressé, cours : pousse le joystick jusqu'au bord. Attention, ça fatigue.",
+    "tutorial.mine.text": "Maintiens [Attaquer] près d'un bloc pour le miner",
+    "tutorial.mine.say": "Cette pioche est ce que tu as de plus précieux. Maintiens [Attaquer] près d'un bloc pour le creuser.",
+    "tutorial.kill.text": "Un slime ! Frappe-le avec [Attaquer] jusqu'à ce qu'il meure",
+    "tutorial.talk.text": "Approche-toi du marchand et touche {keys} pour lui parler",
+    "tutorial.wheel.text": "Maintiens {keys} pour ouvrir la roue de tes objets",
+    "tutorial.wheel.hint": "Glisse le doigt vers un objet et relâche pour le prendre en main",
+    "tutorial.wheel.say": "Encore une chose : si tu maintiens {keys}, une roue s'ouvre avec ta barre d'objets. Glisse le doigt vers un objet et relâche.",
+    "hints.hang.text": "En l'air, contre un mur, touche [Utiliser] pour planter la pioche et t'accrocher",
+    "hints.hang_jump.hint": "Pousse le joystick à l'opposé du mur et saute pour t'éloigner",
+    "inventory.hint": "{keys} pour fermer   Touche hors du panneau pour jeter ce que tu tiens",
+    "inventory.shortcuts": "Touche un objet puis une autre case pour le déplacer (une amulette sur ses cases pour l'équiper)"
+}

@@ -1,0 +1,13 @@
+{
+    "hotbar": {
+        "slot_size": 62,
+        "slot_gap": 5,
+        "icon_size": 38,
+        "margin_bottom": 10,
+        "count": {"font_size": 15, "margin": [5, 3]},
+        "key": {"show": false}
+    },
+    "cycle": {
+        "show": false
+    }
+}

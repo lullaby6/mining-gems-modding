@@ -1,0 +1,19 @@
+{
+    "tutorial.skip": "You can skip it from the pause menu",
+    "tutorial.sneak.text": "Tap {keys} and walk crouched: you won't fall off edges",
+    "tutorial.sneak.say": "If you tap {keys}, you crouch and won't fall off edges. Tap it again to stand up. Give it a try.",
+    "tutorial.sprint.text": "Push the {keys} all the way to the edge to run",
+    "tutorial.sprint.hint": "While the joystick is at the edge, you run that way",
+    "tutorial.sprint.say": "When you're in a hurry, run: push the joystick all the way to the edge. Careful, it tires you out.",
+    "tutorial.mine.text": "Hold [Attack] near a block to mine it",
+    "tutorial.mine.say": "That pickaxe is the most important thing you have. Hold [Attack] near a block to dig it.",
+    "tutorial.kill.text": "A slime! Hit it with [Attack] until it dies",
+    "tutorial.talk.text": "Walk up to the seller and tap {keys} to talk",
+    "tutorial.wheel.text": "Hold {keys} to open the wheel with your items",
+    "tutorial.wheel.hint": "Slide your finger to one and let go to hold it",
+    "tutorial.wheel.say": "One more thing: if you hold {keys}, a wheel opens with what's in your hotbar. Slide your finger to an item and let go.",
+    "hints.hang.text": "In the air, next to a wall, tap [Use] to drive the pickaxe in and hang",
+    "hints.hang_jump.hint": "Move the joystick away from the wall and jump to push off",
+    "inventory.hint": "{keys} to close   Tap outside the panel to drop what you're holding",
+    "inventory.shortcuts": "Tap an item, then another slot to move it (a charm, on its slots to equip it)"
+}

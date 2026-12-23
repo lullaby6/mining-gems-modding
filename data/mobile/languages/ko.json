@@ -1,0 +1,19 @@
+{
+    "tutorial.skip": "일시정지 메뉴에서 건너뛸 수 있습니다",
+    "tutorial.sneak.text": "{keys}을 탭하고 웅크려 걸으세요: 가장자리에서 떨어지지 않습니다",
+    "tutorial.sneak.say": "{keys}을 탭하면 웅크려 걸어서 가장자리에서 떨어지지 않아. 다시 탭하면 일어서. 해 봐.",
+    "tutorial.sprint.text": "{keys}을 끝까지 밀어서 달리세요",
+    "tutorial.sprint.hint": "조이스틱이 끝에 있는 동안 그쪽으로 달립니다",
+    "tutorial.sprint.say": "급할 땐 달려: 조이스틱을 끝까지 밀어. 그래도 지치니까 조심해.",
+    "tutorial.mine.text": "블록 근처에서 [공격]을 길게 눌러 채굴하세요",
+    "tutorial.mine.say": "그 곡괭이가 네가 가진 것 중 제일 중요해. 블록 근처에서 [공격]을 길게 눌러 캐 봐.",
+    "tutorial.kill.text": "슬라임이다! 죽을 때까지 [공격]으로 때리세요",
+    "tutorial.talk.text": "상인에게 다가가 {keys}을 탭해 말을 거세요",
+    "tutorial.wheel.text": "{keys}을 길게 눌러 아이템 휠을 여세요",
+    "tutorial.wheel.hint": "손가락을 아이템으로 밀고 떼면 손에 듭니다",
+    "tutorial.wheel.say": "하나 더: {keys}을 길게 누르면 핫바 아이템 휠이 열려. 손가락을 아이템으로 밀고 떼.",
+    "hints.hang.text": "공중에서 벽 옆에 있을 때 [사용]을 탭하면 곡괭이를 박고 매달립니다",
+    "hints.hang_jump.hint": "조이스틱을 벽 반대쪽으로 밀고 점프하면 떨어져 나갑니다",
+    "inventory.hint": "{keys} 닫기   패널 밖을 탭하면 들고 있는 것을 버립니다",
+    "inventory.shortcuts": "아이템을 탭한 뒤 다른 슬롯을 탭해 옮기세요 (부적은 전용 슬롯에 놓아 장착)"
+}

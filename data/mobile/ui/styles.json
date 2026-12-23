@@ -1,0 +1,22 @@
+{
+    "button": {
+        "font_size": 26,
+        "padding_y": 17,
+        "min_width": 380
+    },
+    "tab": {
+        "font_size": 22,
+        "padding_x": 22,
+        "padding_y": 14
+    },
+    "option": {
+        "font_size": 22,
+        "padding_y": 13,
+        "min_width": 290
+    },
+    "small": {
+        "font_size": 18,
+        "padding_x": 16,
+        "padding_y": 11
+    }
+}

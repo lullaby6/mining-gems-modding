@@ -1,0 +1,19 @@
+{
+    "tutorial.skip": "ポーズメニューからスキップできます",
+    "tutorial.sneak.text": "{keys}をタップしてしゃがみ歩き：端から落ちません",
+    "tutorial.sneak.say": "{keys}をタップするとしゃがんで歩き、端から落ちなくなる。もう一度タップで立ち上がる。やってみな。",
+    "tutorial.sprint.text": "{keys}を端まで倒して走ろう",
+    "tutorial.sprint.hint": "スティックが端にある間、その方向に走ります",
+    "tutorial.sprint.say": "急ぐときは走れ。スティックを端まで倒すんだ。ただし疲れるぞ。",
+    "tutorial.mine.text": "ブロックの近くで[攻撃]を長押しして掘ろう",
+    "tutorial.mine.say": "そのツルハシが一番大事な道具だ。ブロックの近くで[攻撃]を長押しして掘ってみな。",
+    "tutorial.kill.text": "スライムだ！倒れるまで[攻撃]で叩こう",
+    "tutorial.talk.text": "商人に近づいて{keys}をタップして話しかけよう",
+    "tutorial.wheel.text": "{keys}を長押ししてアイテムのホイールを開こう",
+    "tutorial.wheel.hint": "指をアイテムへ滑らせて離すと持てます",
+    "tutorial.wheel.say": "もう一つ。{keys}を長押しするとホットバーのホイールが開く。指をアイテムへ滑らせて離すんだ。",
+    "hints.hang.text": "空中で壁の横にいるとき[使う]をタップするとツルハシを刺してぶら下がれます",
+    "hints.hang_jump.hint": "スティックを壁と反対に倒してジャンプすると離れられます",
+    "inventory.hint": "{keys}で閉じる   パネルの外をタップすると持っている物を捨てます",
+    "inventory.shortcuts": "アイテムをタップしてから別のスロットをタップすると移動（お守りは専用スロットで装備）"
+}

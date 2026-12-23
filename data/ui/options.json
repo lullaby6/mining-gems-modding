@@ -56,6 +56,16 @@
                         "type": "toggle"
                     },
                     {
+                        "setting": "auto_aim",
+                        "type": "toggle",
+                        "mobile": true
+                    },
+                    {
+                        "setting": "aim_assist",
+                        "type": "toggle",
+                        "mobile": true
+                    },
+                    {
                         "setting": "auto_tool",
                         "type": "toggle"
                     },
@@ -78,7 +88,8 @@
                 "rows": [
                     {
                         "setting": "fullscreen",
-                        "type": "toggle"
+                        "type": "toggle",
+                        "mobile": false
                     },
                     {
                         "setting": "screen_shake",
@@ -187,7 +198,8 @@
             {
                 "id": "controls",
                 "icon": "controls",
-                "rows": "controls"
+                "rows": "controls",
+                "mobile": false
             },
             {
                 "id": "language",
