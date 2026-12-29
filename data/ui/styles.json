@@ -33,6 +33,13 @@
         "border_color": [186, 92, 68],
         "hover_border_color": [255, 140, 110]
     },
+    "stat": {
+        "extends": "button",
+        "color": [34, 22, 14],
+        "border_color": [98, 68, 42],
+        "border_width": 2,
+        "shadow_offset": [0, 3]
+    },
     "tab": {
         "extends": "button",
         "font_size": 18,

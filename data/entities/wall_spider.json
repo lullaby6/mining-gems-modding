@@ -6,6 +6,7 @@
     "tags": ["enemy", "no_flip", "wall", "spider"],
 
     "image": "entity/wall_spider.png",
+    "rig": "wall_spider",
     "image_flip": [false, true],
     "image_offset": [-3, -3],
     "size": [10, 10],

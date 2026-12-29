@@ -105,6 +105,8 @@
         "between_waves": 1.5,
         "victory_delay": 0.85,
         "min_player_dist": 4.0,
+        "far_share": 0.3333333333333333,
+        "wall_floor_gap": 3,
         "base_count": [
             3,
             4

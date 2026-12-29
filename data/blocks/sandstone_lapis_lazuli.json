@@ -30,7 +30,7 @@
         68,
         151
     ],
-    "break_particles": "debris",
+    "break_particles": ["gem_shards", "debris", "gem_spark"],
     "break_shake": {
         "intensity": 1.9,
         "duration": 0.11,
@@ -74,7 +74,7 @@
     },
     "sounds": {
         "step": "step_stone",
-        "mine": "mine_ore"
+        "mine": "mine_ore", "break": "break_gem"
     },
     "script": null
 }

@@ -1,0 +1,39 @@
+{
+    "id": "venom_trail",
+    "tags": [
+        "creature"
+    ],
+    "shape": "square",
+    "count": 1,
+    "size": [
+        1,
+        2
+    ],
+    "colors": [
+        [
+            236,
+            52,
+            52
+        ],
+        [
+            160,
+            20,
+            28
+        ]
+    ],
+    "speed": [
+        4,
+        16
+    ],
+    "angle": [
+        0,
+        360
+    ],
+    "gravity": 60,
+    "life": [
+        0.2,
+        0.45
+    ],
+    "shrink": true,
+    "spread": 1
+}

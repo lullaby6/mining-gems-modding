@@ -1,0 +1,15 @@
+{
+    "id": "giant_worm_goo",
+    "tags": ["creature"],
+    "shape": "square",
+    "count": 16,
+    "size": [1, 4],
+    "colors": [[222, 176, 118], [184, 138, 92], [104, 70, 40], [170, 60, 62], [230, 70, 90]],
+    "speed": [50, 200],
+    "angle": [180, 360],
+    "gravity": 460,
+    "life": [0.4, 0.95],
+    "shrink": true,
+    "fade": true,
+    "spread": 6
+}

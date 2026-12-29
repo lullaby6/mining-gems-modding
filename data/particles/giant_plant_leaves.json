@@ -1,0 +1,15 @@
+{
+    "id": "giant_plant_leaves",
+    "tags": ["creature"],
+    "count": 34,
+    "shape": "square",
+    "size": [1, 2.5],
+    "colors": [[98, 124, 40], [72, 94, 32], [118, 74, 42]],
+    "speed": [120, 240],
+    "angle": [0, 360],
+    "gravity": 80,
+    "drag": 3,
+    "life": [0.3, 0.6],
+    "shrink": true,
+    "spread": 10
+}

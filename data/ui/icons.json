@@ -25,6 +25,7 @@
     "gameplay": {"icon": "joystick"},
     "skull": {"icon": "skull"},
     "sort": {"icon": "sort-vertical"},
+    "filter": {"icon": "filter"},
     "warning": {"icon": "warning-diamond"},
     "comment": {"icon": "comment"},
     "bullhorn": {"icon": "megaphone"},

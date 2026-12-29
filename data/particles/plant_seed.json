@@ -1,0 +1,14 @@
+{
+    "id": "plant_seed",
+    "tags": ["creature", "sparkle"],
+    "count": 3,
+    "shape": "square",
+    "size": [1, 1.5],
+    "colors": [[170, 250, 100], [98, 170, 60], [118, 74, 42]],
+    "speed": [10, 40],
+    "angle": [0, 360],
+    "gravity": 40,
+    "life": [0.25, 0.5],
+    "shrink": true,
+    "spread": 6
+}

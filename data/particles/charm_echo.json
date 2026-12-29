@@ -1,0 +1,1 @@
+{"id": "charm_echo", "tags": ["charm"], "count": 9, "shape": "square", "size": [1, 2], "colors": [[242, 246, 255], [111, 142, 230], [80, 70, 170]], "speed": [40, 100], "angle": [0, 360], "gravity": 0, "drag": 4, "life": [0.18, 0.36], "shrink": true, "fade": true, "spread": 3}

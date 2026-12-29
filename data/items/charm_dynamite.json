@@ -1,0 +1,66 @@
+{
+    "id": "charm_dynamite",
+    "name": "items.charm_dynamite",
+    "description": "items.charm_dynamite.description",
+    "tags": [
+        "charm",
+        "epic",
+        "combat"
+    ],
+    "category": "charm",
+    "rarity": "epic",
+    "image": "item/charm/dynamite.png",
+    "stack": 1,
+    "held_scale": 1.15,
+    "particle_color": [
+        220,
+        60,
+        44
+    ],
+    "charm": {
+        "burst": {
+            "chance": 0.25,
+            "damage": 3,
+            "radius": 3,
+            "knockback": [
+                260,
+                200
+            ],
+            "particles": "charm_dynamite",
+            "sound": "explosion",
+            "flash": {
+                "radius": 90,
+                "color": [
+                    255,
+                    190,
+                    110
+                ],
+                "intensity": 0.8,
+                "duration": 0.2
+            },
+            "crash": {
+                "intensity": 4,
+                "duration": 0.3,
+                "decay": true
+            },
+            "shake": {
+                "intensity": 1,
+                "duration": 0.2,
+                "decay": true
+            }
+        }
+    },
+    "sounds": {
+        "pickup": "pickup_gem"
+    },
+    "script": [
+        "charm",
+        "charms/dynamite"
+    ],
+    "desc_vars": {
+        "percent": [
+            "chance_pct",
+            "charm.burst.chance"
+        ]
+    }
+}

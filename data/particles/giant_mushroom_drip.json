@@ -1,0 +1,16 @@
+{
+    "id": "giant_mushroom_drip",
+    "tags": ["creature"],
+    "count": 2,
+    "shape": "square",
+    "size": [1, 1.5],
+    "colors": [[214, 160, 100], [186, 124, 70], [240, 110, 80]],
+    "speed": [3, 14],
+    "angle": [40, 140],
+    "gravity": 18,
+    "drag": 0.6,
+    "life": [0.9, 1.8],
+    "shrink": false,
+    "fade": true,
+    "spread": 22
+}

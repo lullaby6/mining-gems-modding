@@ -1,0 +1,61 @@
+{
+    "id": "charm_phoenix",
+    "name": "items.charm_phoenix",
+    "description": "items.charm_phoenix.description",
+    "tags": [
+        "charm",
+        "epic",
+        "defense"
+    ],
+    "category": "charm",
+    "rarity": "epic",
+    "image": "item/charm/phoenix.png",
+    "stack": 1,
+    "held_scale": 1.15,
+    "particle_color": [
+        255,
+        170,
+        60
+    ],
+    "charm": {
+        "rebirth": {
+            "health": 2,
+            "invulnerable": 2.5,
+            "radius": 4,
+            "damage": 3,
+            "knockback": [
+                260,
+                190
+            ],
+            "particles": "charm_phoenix",
+            "sound": "hit",
+            "rise_sound": "charm_phoenix",
+            "squash": [
+                0.7,
+                1.4
+            ],
+            "shake": {
+                "intensity": 4,
+                "duration": 0.4,
+                "decay": true
+            },
+            "flash": {
+                "color": [
+                    255,
+                    190,
+                    90
+                ],
+                "duration": 0.7,
+                "intensity": 0.6,
+                "ease": "ease_out"
+            }
+        }
+    },
+    "sounds": {
+        "pickup": "pickup_gem"
+    },
+    "script": "charm",
+    "desc_vars": {
+        "amount": "charm.rebirth.health"
+    }
+}

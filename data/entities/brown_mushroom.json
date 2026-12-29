@@ -1,0 +1,109 @@
+{
+    "id": "brown_mushroom",
+    "class": "Slime",
+    "script": "mushroom",
+    "name": "entities.brown_mushroom",
+    "tags": ["enemy", "mushroom", "gas"],
+
+    "image": "entity/brown_mushroom.png",
+    "rig": "brown_mushroom",
+    "image_offset": [-3, -7],
+    "size": [10, 8],
+    "corner_radius": 1,
+    "mass": 1,
+    "friction": 0.9,
+    "track_radius": 4,
+
+    "health": 2,
+    "damage": 1,
+    "contact_knockback": [280, 300],
+    "invulnerability": 0.35,
+    "knockback_stun": 0.35,
+    "hurt_blink": {"color": [255, 40, 40, 170], "speed": 10},
+    "hit_color": [165, 115, 80],
+    "hit_particles": "hit",
+    "death_particles": "slime_death",
+    "sounds": {"hurt": "slime_hurt", "death": "slime_death", "jump": "slime_step", "land": "slime_step", "step": "slime_step", "attack": "slime_attack", "fuse": "mushroom_puff", "explode": "mushroom_spores"},
+    "step_interval": 0.6,
+    "death_animation": {"duration": 0.55, "spin": 50, "hop": 110, "flash": [255, 255, 255, 200]},
+    "fall_damage": {"min_height": 12, "per_block": 0.25},
+    "jump_particles": "brown_mushroom_hop",
+    "walk_particles": "brown_mushroom_crawl",
+    "walk_particle_interval": 0.12,
+    "walk_particle_min_speed": 0.5,
+
+    "light": {"radius": 18, "color": [200, 120, 60], "intensity": 0.45, "falloff": 2.0},
+
+    "cloud": {
+        "radius": 1.8,
+        "time": 1,
+        "damage": 1,
+        "min_health": 1,
+        "puffs": {"count": 26, "spread": 17, "radius": [8, 15], "life": [0.9, 1.8], "drift": [-7, 7], "rise": [2, 9], "follow": 0.7},
+        "tones": [
+            {"from": 0.05, "color": [150, 88, 40, 35]},
+            {"from": 0.25, "color": [150, 88, 40, 75]},
+            {"from": 0.6, "color": [158, 96, 46, 115]},
+            {"from": 1.1, "color": [170, 108, 56, 145]},
+            {"from": 1.8, "color": [186, 124, 70, 165]}
+        ]
+    },
+    "death_fuse": {
+        "time": 1.0,
+        "swell": 0.6,
+        "wobble": 0.12,
+        "shake": 1.5,
+        "blink": [4, 14],
+        "color": [214, 160, 100, 200],
+        "sound_interval": [0.3, 0.12],
+        "particles": "brown_mushroom_hop",
+        "spark_interval": 0.1
+    },
+    "spores": {
+        "radius": 2.8,
+        "life": 3.5,
+        "time": 0.6,
+        "damage": 1,
+        "min_health": 1,
+        "once": true,
+        "particles": "mushroom_spores",
+        "puffs": {"count": 60, "spread": 32, "radius": [10, 18], "life": [0.9, 1.8], "drift": [-9, 9], "rise": [2, 10], "drag": 5}
+    },
+    "voice": {"sound": "mushroom_puff", "interval": [1.8, 3.5]},
+
+    "ai": {
+        "follow_range": 6,
+        "stop_follow_range": 16,
+        "repath_interval": 0.5,
+        "max_nodes": 600,
+        "jump_tiles": 4,
+        "max_drop": 6,
+        "lunge_range": 1.6,
+        "attack_cooldown": 0.6,
+        "hop_interval": [0.25, 0.5],
+        "small_hop": 3.5,
+        "low_hop": 0.9,
+        "jump_margin": 6,
+        "hop_speed_x": 110,
+        "min_hop_speed_x": 25,
+        "climb_speed_x": 70,
+        "max_hop_tiles": 5,
+        "ground_decel": 900,
+        "arrive": 2,
+        "ceiling_inset": 2,
+        "crawl_speed": 45,
+        "crawl_accel": 1500,
+        "wander": {"walk": [1.5, 4], "idle": [1, 3], "hop_interval": [0.6, 1.2]}
+    },
+
+    "spawn": {
+        "biomes": ["fungi"],
+        "interval": 3,
+        "max_alive": 4,
+        "min_distance": 14,
+        "max_distance": 30,
+        "min_depth": 8,
+        "attempts": 25,
+        "despawn_distance": 60
+    }
+}

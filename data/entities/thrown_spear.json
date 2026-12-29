@@ -1,5 +1,6 @@
 {
     "id": "thrown_spear",
+    "streak": true,
     "class": "Arrow",
     "script": "arrow",
     "name": "items.iron_spear",

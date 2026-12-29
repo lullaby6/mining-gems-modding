@@ -1,0 +1,13 @@
+{
+    "id": "burning",
+    "name": "effects.burning",
+    "tags": ["timed", "harmful", "hot"],
+    "description": "effects.burning.description",
+    "color": [255, 140, 40],
+    "tint": [255, 120, 20, 125],
+    "duration": 3.2,
+    "script": "burning",
+    "status": {"interval": 1.5, "damage": 1, "min_health": 1, "particles": "burn"},
+    "flames": {"particles": "body_fire", "interval": 0.07},
+    "cured": {"particles": "fire_out", "sound": "fire_out"}
+}

@@ -1,0 +1,14 @@
+{
+    "id": "sand_trail",
+    "tags": ["creature"],
+    "shape": "square",
+    "count": 1,
+    "size": [1, 2],
+    "colors": [[242, 208, 146], [214, 168, 110], [176, 126, 78]],
+    "speed": [2, 14],
+    "angle": [0, 360],
+    "gravity": 60,
+    "life": [0.2, 0.4],
+    "shrink": true,
+    "spread": 2
+}

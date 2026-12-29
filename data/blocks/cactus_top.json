@@ -1,0 +1,31 @@
+{
+    "id": "cactus_top",
+    "name": "blocks.cactus",
+    "tags": ["decoration", "cactus", "natural"],
+    "image": "block/cactus_top.png",
+    "flip": "none",
+    "solid": true,
+    "see_through": true,
+    "breakable": true,
+    "mine_time": 0.3,
+    "particle_color": [86, 142, 62],
+    "break_particles": ["crumbs", "cactus_spines"],
+    "mine_particles": "mining_chips",
+    "mine_particle_interval": 0.07,
+    "needs_support": "below",
+    "decoration": {
+        "biomes": ["desert"],
+        "spawn": "floor",
+        "rng_salt": 911,
+        "per_1000": 160,
+        "min_depth": 4,
+        "clearance": 2,
+        "open_sides": true,
+        "spacing": 4,
+        "on": ["sand", "sandstone"],
+        "body": {"block": "cactus", "foot": "cactus_bottom", "count": [1, 2]}
+    },
+    "sounds": {"step": "step_grass", "mine": "step_grass", "break": "break_plant"},
+    "script": "prick",
+    "prick": {"damage": 1, "knockback": [120, 110], "particles": "cactus_spines", "sound": "cactus_prick"}
+}

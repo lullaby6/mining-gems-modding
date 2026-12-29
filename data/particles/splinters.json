@@ -1,0 +1,16 @@
+{
+    "id": "splinters",
+    "tags": ["block"],
+    "cut": [[5, 1], [4, 1], [6, 2]],
+    "variants": 3,
+    "colors": "block",
+    "count": 9,
+    "speed": [50, 140],
+    "angle": [195, 345],
+    "rotation": [0, 180],
+    "spin": [-900, 900],
+    "gravity": 520,
+    "life": [0.5, 0.95],
+    "shrink": false,
+    "spread": 5
+}

@@ -13,7 +13,7 @@
         123,
         123
     ],
-    "break_particles": "debris",
+    "break_particles": ["debris", "break_dust"],
     "mine_particles": "mining_chips",
     "mine_particle_interval": 0.07,
     "decoration": {
@@ -31,6 +31,7 @@
         "speed": 330,
         "gravity_scale": 0.02,
         "sound": "arrow_shoot",
+        "smoke": {"particles": "trap_smoke", "angle": [-24, 24]},
         "warn": {"delay": 0.6, "sound": "trap_click", "particles": "trap_warn", "interval": 0.07}
     },
     "sounds": {

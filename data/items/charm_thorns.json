@@ -1,0 +1,57 @@
+{
+    "id": "charm_thorns",
+    "name": "items.charm_thorns",
+    "description": "items.charm_thorns.description",
+    "tags": [
+        "charm",
+        "rare",
+        "combat",
+        "defense"
+    ],
+    "category": "charm",
+    "rarity": "rare",
+    "image": "item/charm/thorns.png",
+    "stack": 1,
+    "held_scale": 1.15,
+    "particle_color": [
+        108,
+        174,
+        86
+    ],
+    "charm": {
+        "thorns": {
+            "radius": 3.2,
+            "damage": 2,
+            "knockback": [
+                190,
+                140
+            ],
+            "particles": "charm_thorns",
+            "sound": "hit",
+            "shake": {
+                "intensity": 2.0,
+                "duration": 0.14,
+                "decay": true
+            }
+        }
+    },
+    "sounds": {
+        "pickup": "pickup_gem"
+    },
+    "script": [
+        "charm",
+        "charms/thorns"
+    ],
+    "desc_vars": {
+        "damage": "charm.thorns.damage",
+        "radius": "charm.thorns.radius"
+    },
+    "tooltip_stats": [
+        [
+            "held.charm_thorns",
+            {
+                "damage": "charm.thorns.damage"
+            }
+        ]
+    ]
+}

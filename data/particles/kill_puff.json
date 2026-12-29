@@ -1,0 +1,16 @@
+{
+    "id": "kill_puff",
+    "tags": ["combat"],
+    "count": 9,
+    "shape": "square",
+    "size": [1.5, 3],
+    "colors": [[235, 228, 215], [190, 180, 165]],
+    "speed": [20, 70],
+    "angle": [0, 360],
+    "gravity": -20,
+    "drag": 3.5,
+    "life": [0.25, 0.55],
+    "shrink": true,
+    "fade": true,
+    "spread": 4
+}

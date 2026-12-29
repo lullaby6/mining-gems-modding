@@ -6,6 +6,7 @@
     "tags": ["enemy", "flying"],
 
     "image": "entity/bat.png",
+    "rig": "bat",
     "image_offset": [-4, -1],
     "size": [10, 5],
     "corner_radius": 1,
@@ -38,8 +39,8 @@
         "sway": 18,
         "sway_speed": 2.2,
         "turn_speed": 8,
-        "flap_squash": 0.45,
-        "hang_fold": 0.55,
+        "flap_squash": 0,
+        "hang_fold": 0.8,
         "roost_after": 6,
         "roost_reach": 24,
         "perch_distance": 3

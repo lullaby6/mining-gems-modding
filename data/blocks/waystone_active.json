@@ -16,8 +16,14 @@
              "bloom": {"radius": 42, "color": [46, 16, 72], "falloff": 1.8}},
     "waystone": {
         "active": true,
-        "travel": {"particles": "waystone_burst", "sound": "waystone_teleport",
-                   "shake": {"intensity": 1.2, "duration": 0.12, "decay": true}}
+        "travel": {"particles": "waystone_burst", "charge": 0.8, "arrive": 0.5, "gone": [0.12, 1.6],
+                   "charge_sound": "waystone_activate", "sound": "waystone_teleport", "fail_sound": "ui_failure",
+                   "shake": {"intensity": 1.6, "duration": 0.18, "decay": true},
+                   "flash": {"color": [190, 110, 255], "duration": 0.4, "intensity": 0.5, "ease": "ease_out"},
+                   "portal": {"z": 7, "appear": 4, "radius": 13, "beam_height": 36, "beam_fade": 8, "beam_scroll": 22,
+                              "color": [150, 60, 230], "core_color": [232, 190, 255], "pulse_speed": 14, "sparks": 5,
+                              "spark_speed": 9, "particles": "waystone_portal", "particle_interval": 0.06,
+                              "light": {"radius": 70, "color": [190, 90, 255], "intensity": 1.0, "falloff": 1.5}}}
     },
     "prompt": {"text": "waystone.travel_prompt", "icon": "map", "color": [214, 160, 255]},
     "sounds": {"step": "step_stone"},

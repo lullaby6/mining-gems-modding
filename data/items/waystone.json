@@ -1,0 +1,15 @@
+{
+    "id": "waystone",
+    "name": "items.waystone",
+    "description": "items.waystone.description",
+    "tags": ["tool", "rare", "usable", "navigation"],
+    "image": "item/waystone.png",
+    "category": "tool",
+    "rarity": "rare",
+    "stack": 1,
+    "held_scale": 1.25,
+    "travels_like": "waystone_active",
+    "cooldown": "waystone_cooldown",
+    "sounds": {"pickup": "pickup"},
+    "script": "waystone"
+}

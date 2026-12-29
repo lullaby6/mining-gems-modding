@@ -12,7 +12,7 @@
     "server": {"font_size": 13, "icon_size": 14, "icon_gap": 8, "color": [255, 224, 146], "icon_color": [255, 214, 120], "line_gap": 6, "margin_bottom": 12},
     "rows": {
         "height": 52, "gap": 6, "padding": [10, 6], "slot_size": 36, "slot_gap": 12, "slot_icon_size": 18,
-        "name_size": 15, "small_size": 12, "line_gap": 5, "badge_gap": 8,
+        "name_size": 15, "small_size": 12, "line_gap": 5, "badge_gap": 8, "min_name_width": 20,
         "bg_color": [18, 11, 6, 210], "border_color": [96, 66, 40], "me_border": [116, 224, 255], "slot_color": [42, 27, 16],
         "empty_bg": [14, 9, 5, 120], "empty_border": [60, 42, 26], "empty_color": [120, 100, 80],
         "host_color": [255, 206, 92], "me_color": [116, 224, 255], "hp_color": [255, 116, 116], "dead_color": [180, 136, 136],

@@ -1,0 +1,14 @@
+{
+    "id": "sand_pop",
+    "tags": ["creature"],
+    "shape": "square",
+    "count": 9,
+    "size": [1, 2.5],
+    "colors": [[242, 208, 146], [214, 168, 110], [176, 126, 78], [128, 86, 52]],
+    "speed": [40, 130],
+    "angle": [0, 360],
+    "gravity": 260,
+    "life": [0.2, 0.45],
+    "shrink": true,
+    "spread": 2
+}

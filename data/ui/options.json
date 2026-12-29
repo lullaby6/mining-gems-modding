@@ -12,7 +12,7 @@
         "padding_y": 30
     },
     "title": {
-        "font_size": 40,
+        "font_size": 44,
         "color": [
             255,
             206,
@@ -28,18 +28,17 @@
             5
         ],
         "icon": "options",
-        "icon_size": 30,
-        "icon_gap": 16,
-        "margin_bottom": 26
+        "icon_size": 34,
+        "icon_gap": 18,
+        "margin_bottom": 30
     },
     "categories": {
-        "spacing": 14,
-        "width": 340,
+        "spacing": 18,
         "grid_columns": 2,
         "grid_width": 276,
         "grid_gap_x": 16,
         "grid_gap_y": 12,
-        "icon_size": 20,
+        "icon_size": 22,
         "icon_color": [
             255,
             214,
@@ -57,6 +56,10 @@
                     },
                     {
                         "setting": "ledge_grab",
+                        "type": "toggle"
+                    },
+                    {
+                        "setting": "danger_arrows",
                         "type": "toggle"
                     },
                     {
@@ -91,12 +94,19 @@
                 "icon": "video",
                 "rows": [
                     {
-                        "setting": "fullscreen",
-                        "type": "toggle",
-                        "mobile": false
+                        "setting": "screen_mode",
+                        "type": "screen",
+                        "values": ["window", "borderless", "fullscreen"],
+                        "text": "options.screen.{value}",
+                        "mobile": false,
+                        "web": false
                     },
                     {
                         "setting": "screen_shake",
+                        "type": "toggle"
+                    },
+                    {
+                        "setting": "flashes",
                         "type": "toggle"
                     },
                     {
@@ -278,13 +288,18 @@
     },
     "back": {
         "icon": "back",
-        "icon_size": 20,
+        "icon_size": 22,
         "icon_color": [
             255,
             214,
             120
         ],
-        "margin_top": 18
+        "margin_top": 18,
+        "apply_icon": "check",
+        "apply": {"click_sound": "", "disabled_color": [46, 29, 18], "disabled_font_color": [122, 98, 76]},
+        "apply_off_icon_color": [122, 98, 76],
+        "pair_width": 290,
+        "gap": 14
     },
     "conflict": {
         "button": {

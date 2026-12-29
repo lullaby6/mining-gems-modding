@@ -1,0 +1,33 @@
+{
+    "id": "charm_salamander",
+    "name": "items.charm_salamander",
+    "description": "items.charm_salamander.description",
+    "tags": [
+        "charm",
+        "epic",
+        "defense"
+    ],
+    "category": "charm",
+    "rarity": "epic",
+    "image": "item/charm/salamander.png",
+    "stack": 1,
+    "held_scale": 1.15,
+    "particle_color": [
+        244,
+        130,
+        44
+    ],
+    "charm": {
+        "immune": [
+            "hot"
+        ],
+        "aura": {
+            "particles": "charm_salamander",
+            "interval": 0.55
+        }
+    },
+    "sounds": {
+        "pickup": "pickup_gem"
+    },
+    "script": "charm"
+}

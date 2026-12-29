@@ -1,5 +1,6 @@
 {
     "id": "thrown_shuriken",
+    "streak": true,
     "class": "Arrow",
     "script": "arrow",
     "name": "items.shuriken",
@@ -42,7 +43,6 @@
         120,
         80
     ],
-    "stuck_life": 30,
     "pickup": {
         "item": "shuriken",
         "range": 10,

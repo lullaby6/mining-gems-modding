@@ -1,0 +1,1 @@
+{"id": "charm_dynamite", "tags": ["charm"], "count": 40, "shape": "square", "size": [1, 4], "colors": [[255, 240, 170], [255, 176, 60], [226, 84, 36], [90, 80, 80]], "speed": [60, 220], "angle": [0, 360], "gravity": 40, "drag": 3, "life": [0.3, 0.7], "shrink": true, "fade": true, "spread": 5}

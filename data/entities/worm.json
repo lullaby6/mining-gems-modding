@@ -1,0 +1,113 @@
+{
+    "id": "worm",
+    "class": "Worm",
+    "script": "worm",
+    "name": "entities.worm",
+    "tags": ["enemy", "burrower"],
+
+    "image": "entity/worm.png",
+    "size": [8, 8],
+    "z": 2,
+    "sensor": true,
+    "mass": 1,
+    "friction": 0,
+    "gravity_scale": 0,
+    "track_radius": 4,
+
+    "parts": {
+        "skip": [],
+        "jaws": [[3, 0, 3, 3, 5.5, 3], [10, 0, 3, 3, 10.5, 3]],
+        "head": [2, 0, 11, 9, 8, 5],
+        "rings": [[2, 8, 11, 5, 8, 10.5], [2, 12, 11, 5, 8, 14.5], [2, 16, 11, 4, 8, 18], [2, 19, 11, 4, 8, 21]],
+        "length": 12,
+        "tail": [2, 22, 11, 8, 8, 24.5]
+    },
+    "joint_radius": 3.5,
+    "late_hits": 0.4,
+
+    "look": {
+        "gap": 4,
+        "step": 7.5,
+        "jump": 48,
+        "cover": 5,
+        "swell": 0.22,
+        "swell_speed": 11,
+        "swell_wave": 0.9,
+        "jaw": 40,
+        "jaw_speed": 9,
+        "chew": 16,
+        "brush": 120,
+        "apart": {"seed": 2.4, "speed": 55, "hop": 110, "gravity": 480, "spin": 420}
+    },
+
+    "health": 4,
+    "damage": 1,
+    "contact_knockback": [140, 120],
+    "invulnerability": 0.3,
+    "hurt_blink": {"color": [255, 40, 40, 170], "speed": 10},
+    "hit_color": [214, 168, 110],
+    "blood": {"color": [150, 60, 48], "stains": [1, 2]},
+    "hit_particles": "hit",
+    "joint_particles": "worm_goo",
+    "sounds": {"hurt": "worm_hurt", "death": "worm_death", "attack": "worm_warn", "emerge": "worm_emerge", "dive": "worm_dive"},
+    "death_animation": {"duration": 0.8, "spin": 0, "hop": 0, "flash": [255, 255, 255, 160]},
+
+    "motion": {
+        "speed": 62,
+        "hunt_speed": 105,
+        "turn": 260,
+        "tight": 0.45,
+        "slowest": 25,
+        "brake": 500,
+        "near": 0.8,
+        "ways": 16,
+        "probes": [0.8, 1.6],
+        "shy": 1.5,
+        "patience": 9,
+        "barred": 5
+    },
+
+    "dig": {"every": 0.14, "particles": "mole_dirt", "felt": 3, "sound": "worm_dig", "sound_every": 0.55},
+    "warn": {"every": 0.05, "particles": "emerge_dirt", "sound": "worm_warn", "sound_every": 0.35},
+
+    "leap": {
+        "aside": [3, 2, 4, 0],
+        "above": 2,
+        "below": 5,
+        "depth": 3,
+        "least": 1,
+        "height": [2.5, 6],
+        "over": 1.8,
+        "max_side": 170,
+        "gravity": 560,
+        "max_fall": 330,
+        "hop": 1.8,
+        "ceiling": 10,
+        "time": 1.5,
+        "rest": [2.2, 3.8],
+        "burst_particles": "emerge_dirt",
+        "chunk_particles": "debris",
+        "shake": {"intensity": 1.6, "duration": 0.18, "decay": true}
+    },
+
+    "ai": {
+        "follow_range": 18,
+        "stop_follow_range": 24,
+        "attack_cooldown": 0.8,
+        "telegraph": {"windup": 0.85},
+        "wander": {"walk": [1, 3], "idle": [1, 3], "time": [2, 4], "radius": [5, 10], "attempts": 12}
+    },
+
+    "spawn": {
+        "on": "ground",
+        "biomes": ["desert"],
+        "chance": 0.5,
+        "interval": 12,
+        "max_alive": 2,
+        "min_distance": 14,
+        "max_distance": 30,
+        "min_depth": 10,
+        "attempts": 30,
+        "despawn_distance": 60
+    }
+}

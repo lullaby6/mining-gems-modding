@@ -1,5 +1,6 @@
 {
     "id": "gravel",
+    "dust": 2,
     "name": "blocks.gravel",
     "tags": ["soil", "natural"],
     "image": "block/gravel.png",
@@ -13,7 +14,7 @@
         155,
         155
     ],
-    "break_particles": "debris",
+    "break_particles": ["crumbs", "break_dust"],
     "mine_particles": "mining_chips",
     "mine_particle_interval": 0.07,
     "patches": {

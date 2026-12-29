@@ -1,0 +1,17 @@
+{
+    "id": "crossbow",
+    "name": "items.crossbow",
+    "description": "items.crossbow.description",
+    "tags": ["weapon", "rare", "usable", "ranged"],
+    "image": "item/crossbow.png",
+    "category": "weapon",
+    "stack": 1,
+    "rarity": "rare",
+    "held_scale": 1.5,
+    "held_aim": -135,
+    "cooldown": "crossbow_cooldown",
+    "shoots": {"ammo": "arrow", "entity": "crossbow_arrow", "damage": 2, "time_per_tile": 0.012,
+               "flight_time": [0.02, 0.5], "max_speed": 900, "empty_sound": "ui_warning"},
+    "sounds": {"use": "arrow_shoot"},
+    "script": "ranged"
+}

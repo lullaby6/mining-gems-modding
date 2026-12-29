@@ -1,0 +1,1 @@
+{"id": "charm_cat", "tags": ["charm"], "count": 9, "shape": "square", "size": [1, 2], "colors": [[230, 214, 190], [247, 194, 188]], "speed": [20, 50], "angle": [170, 370], "gravity": 20, "drag": 3, "life": [0.25, 0.5], "shrink": true, "fade": true, "spread": 6}

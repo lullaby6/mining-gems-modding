@@ -1,0 +1,58 @@
+{
+    "id": "charm_reach",
+    "name": "items.charm_reach",
+    "description": "items.charm_reach.description",
+    "tags": [
+        "charm",
+        "rare",
+        "combat"
+    ],
+    "category": "charm",
+    "rarity": "rare",
+    "image": "item/charm/reach.png",
+    "stack": 1,
+    "held_scale": 1.15,
+    "particle_color": [
+        182,
+        198,
+        214
+    ],
+    "charm": {
+        "attack_reach": 1.35,
+        "mining_reach": 1.25
+    },
+    "sounds": {
+        "pickup": "pickup_gem"
+    },
+    "script": "charm",
+    "desc_vars": {
+        "attack_percent": [
+            "pct",
+            "charm.attack_reach"
+        ],
+        "mining_percent": [
+            "pct",
+            "charm.mining_reach"
+        ]
+    },
+    "tooltip_stats": [
+        [
+            "held.charm_reach",
+            {
+                "percent": [
+                    "pct",
+                    "charm.attack_reach"
+                ]
+            }
+        ],
+        [
+            "held.charm_mining_reach",
+            {
+                "percent": [
+                    "pct",
+                    "charm.mining_reach"
+                ]
+            }
+        ]
+    ]
+}

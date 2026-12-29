@@ -1,0 +1,11 @@
+{
+    "id": "frenzy",
+    "name": "effects.frenzy",
+    "tags": ["potion", "timed"],
+    "description": "effects.frenzy.description",
+    "color": [232, 92, 20],
+    "duration": 60,
+    "modifiers": {
+        "attack_speed": 1.25
+    }
+}

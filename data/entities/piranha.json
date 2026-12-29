@@ -6,6 +6,7 @@
     "tags": ["enemy", "aquatic"],
 
     "image": "entity/piranha.png",
+    "rig": "piranha",
     "image_offset": [-3, -3],
     "size": [10, 9],
     "corner_radius": 1,

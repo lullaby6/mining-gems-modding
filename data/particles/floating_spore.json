@@ -1,0 +1,15 @@
+{
+    "id": "floating_spore",
+    "tags": ["plant"],
+    "ambient": {"rate": 8, "spawn": "cave_air", "min_depth": 4, "attempts": 4, "biomes": ["fungi"]},
+    "count": 1,
+    "size": [0.5, 1],
+    "colors": [[236, 196, 214], [214, 150, 170], [240, 224, 196]],
+    "speed": [2, 9],
+    "angle": [0, 360],
+    "gravity": -3,
+    "life": [2.5, 5],
+    "shrink": false,
+    "fade": true,
+    "shape": "square"
+}

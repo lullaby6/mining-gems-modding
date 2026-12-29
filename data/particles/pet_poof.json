@@ -1,0 +1,1 @@
+{"id": "pet_poof", "tags": ["charm"], "count": 12, "shape": "square", "size": [1, 3], "colors": [[236, 236, 240], [170, 170, 180], [120, 120, 130]], "speed": [15, 60], "angle": [0, 360], "gravity": -20, "drag": 3, "life": [0.3, 0.6], "shrink": true, "fade": true, "spread": 4}

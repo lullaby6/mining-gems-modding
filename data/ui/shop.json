@@ -60,6 +60,21 @@
         "style": {"noise": true, "color": [52, 34, 21, 235], "border_color": [104, 72, 44], "border_width": 2, "border_radius": 4},
         "slot_style": {"noise": true, "color": [26, 17, 10, 240], "border_color": [96, 66, 40], "border_width": 2, "border_radius": 3}
     },
+    "sell_all": {
+        "icon": "coins",
+        "icon_size": 18,
+        "icon_color": [255, 214, 120],
+        "margin_bottom": 12,
+        "button": {"font_size": 18, "padding_y": 10, "icon_spacing": 12}
+    },
+    "sale_row": {
+        "height": 44,
+        "spacing": 5,
+        "padding": 6,
+        "slot_size": 32,
+        "icon_size": 22,
+        "max_rows": 6
+    },
     "hint": {
         "font_size": 12,
         "color": [196, 160, 122],

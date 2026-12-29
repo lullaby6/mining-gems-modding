@@ -1,0 +1,16 @@
+{
+    "id": "chest_epic_glint",
+    "tags": ["sparkle"],
+    "count": 30,
+    "shape": "square",
+    "size": [0.75, 2],
+    "colors": [[130, 124, 255], [79, 74, 200], [247, 218, 101], [255, 255, 255]],
+    "speed": [40, 125],
+    "angle": [225, 315],
+    "gravity": 90,
+    "drag": 1.2,
+    "life": [0.6, 1.3],
+    "shrink": true,
+    "fade": true,
+    "spread": 6
+}

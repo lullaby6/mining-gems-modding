@@ -1,0 +1,16 @@
+{
+    "id": "blast_smoke",
+    "tags": ["fire"],
+    "count": 22,
+    "shape": "square",
+    "size": [2, 4.5],
+    "colors": [[74, 68, 64], [104, 96, 90], [52, 48, 46]],
+    "speed": [15, 75],
+    "angle": [0, 360],
+    "gravity": -34,
+    "drag": 2.4,
+    "life": [0.6, 1.5],
+    "shrink": true,
+    "fade": true,
+    "spread": 18
+}

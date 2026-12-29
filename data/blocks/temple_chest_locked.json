@@ -1,6 +1,7 @@
 {
     "id": "temple_chest_locked",
     "name": "blocks.temple_chest_locked",
+    "opens": "open_slow",
     "tags": ["container", "temple", "unbreakable", "light"],
     "image": "block/chest.png",
     "solid": false,

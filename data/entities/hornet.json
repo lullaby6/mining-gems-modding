@@ -6,6 +6,7 @@
     "tags": ["enemy", "flying"],
 
     "image": "entity/hornet.png",
+    "rig": "hornet",
     "image_offset": [-3, -4],
     "size": [10, 8],
     "corner_radius": 1,

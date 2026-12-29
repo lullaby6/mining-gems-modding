@@ -1,0 +1,36 @@
+{
+    "id": "chest_epic",
+    "name": "blocks.chest_epic",
+    "tags": ["container", "falls", "decoration", "light", "treasure"],
+    "falls": {"damage": 1, "min_drop": 1, "whole": true},
+    "image": "block/chest_epic.png",
+    "solid": false,
+    "breakable": true,
+    "mine_time": 0.3,
+    "loot": "chest_epic",
+    "particle_color": [64, 59, 133],
+    "light": {
+        "radius": 44,
+        "color": [130, 124, 255],
+        "intensity": 0.75,
+        "falloff": 1.5
+    },
+    "sparkle": {
+        "particles": "ore_sparkle",
+        "rate": 0.6,
+        "tint_chance": 0
+    },
+    "break_particles": ["splinters"],
+    "mine_particles": "mining_chips",
+    "mine_particle_interval": 0.07,
+    "break_shake": {
+        "intensity": 2.2,
+        "duration": 0.12
+    },
+    "sounds": {
+        "break": "chest_open"
+    },
+    "script": null,
+    "becomes": "chest_epic_opened",
+    "opens": "open_epic"
+}

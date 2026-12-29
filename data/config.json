@@ -1,5 +1,5 @@
 {
-    "version": "0.0.21",
+    "version": "0.0.28",
     "user_folder": "Mining Gems",
     "window": {
         "width": 1280,
@@ -10,6 +10,9 @@
         "pixel_art": true,
         "fps": 120,
         "ui_fps": 60,
+        "server_fps": 60,
+        "paint_z": -10,
+        "tip_z": 1000,
         "background": [14, 12, 22],
         "overlay_intro": {"time": 0.22, "offset": 14, "alpha": 0.25, "modal_only": true}
     },
@@ -22,6 +25,34 @@
             "ja": ["msgothic", "yugothic", "meiryo", "notosanscjkjp", "hiraginosans"]
         }
     },
+    "defaults": {
+        "order": 100,
+        "body": {"size": [16, 16], "z": 5},
+        "shot_z": 6,
+        "sticky_probe": 6,
+        "land_probe": 4,
+        "mine_particle_interval": 0.07,
+        "light_spacing": 4,
+        "test_stack": 16,
+        "blink_threshold": -0.3,
+        "awaken_thin": 0.6,
+        "sway_ratio": 1.618,
+        "glow": {"flicker_speed": 4, "falloff": 1.45, "alpha": 215, "bloom_falloff": 1.8},
+        "archery": {"check_step": 0.016666666666666666, "check_time": 2.5, "check_interval": 0.2,
+                    "draw": {"crouch": [1.12, 0.8], "stretch": [0.85, 1.2], "snap_time": 0.18, "relax_time": 0.15, "back": 2.5, "tremble": 5,
+                             "glint": {"left": 0.2, "out": 6, "particles": "bow_glint"}}},
+        "ai": {"max_nodes": 600, "swim_up": 0.5, "stairs_scan": 24, "wander_idle": [1, 2]},
+        "structure": {"avoid_pad": 8, "arena_pad": -1, "wall_pad": 2},
+        "row": {"padding": [10, 6], "font_size": 18, "gap": 16, "icon_gap": 6, "line_gap": 6, "shadow_color": [20, 12, 6]}
+    },
+    "test": {
+        "max": 60,
+        "always": [["torch", 60], ["ladder", 40]],
+        "kit": ["iron_sword", "bow", "crossbow", "arrow", "boomerang", "dynamite", "sticky_dynamite", "iron_spear", "shuriken", "slingshot", "rock",
+                "potion_health", "potion_bouncy", "hearth", "charm_dash", "charm_thorns", "whistle", "waystone", "coin"]
+    },
+    "entities": {"player": "player", "miner": "lost_miner"},
+    "caches": {"pixel_images": 1024, "panels": 128, "leaps": 64, "picture_frames": 600},
     "icon_grid": {"size": 24, "half_below": 0.75, "round_up": 0.75},
     "mobile": {
         "key_labels": {},
@@ -48,9 +79,12 @@
             "lan_port": "",
             "disabled_mods": [],
             "fullscreen": false,
+            "exclusive": true,
             "fog": true,
             "cave_parallax": true,
             "screen_shake": true,
+            "flashes": true,
+            "danger_arrows": true,
             "speed_zoom": false,
             "particles": "high",
             "ambient_particles": true,
@@ -74,9 +108,10 @@
             "ui_volume": 100
         },
         "particle_levels": {"off": 0, "low": 0.35, "medium": 0.7, "high": 1.0},
-        "key_scopes": {"inventory_toss": "inventory", "player_list": "lan", "skip_tutorial": "solo", "inventory": "all", "map": "all", "pause": "all", "hotbar_1": "all", "hotbar_2": "all", "hotbar_3": "all", "hotbar_4": "all", "hotbar_5": "all", "hotbar_6": "all", "hotbar_7": "all", "hotbar_8": "all", "hotbar_9": "all"},
+        "key_scopes": {"toss": "all", "player_list": "lan", "skip_tutorial": "solo", "inventory": "all", "map": "all", "pause": "all", "hotbar_1": "all", "hotbar_2": "all", "hotbar_3": "all", "hotbar_4": "all", "hotbar_5": "all", "hotbar_6": "all", "hotbar_7": "all", "hotbar_8": "all", "hotbar_9": "all"},
         "scope_parents": {"lan": "game", "solo": "game"},
-        "rebindable": ["left", "right", "jump", "down", "sneak", "sprint", "charm_activate", "inventory", "map", "interact", "chat", "player_list", "cycle_item", "inventory_toss", "pause", "skip_tutorial", "screenshot", "fullscreen", "debug", "hotbar_1", "hotbar_2", "hotbar_3", "hotbar_4", "hotbar_5", "hotbar_6", "hotbar_7", "hotbar_8", "hotbar_9"]
+        "not_on_web": ["chat", "player_list"],
+        "rebindable": ["left", "right", "jump", "down", "sneak", "sprint", "charm_activate", "inventory", "map", "interact", "chat", "player_list", "cycle_item", "toss", "pause", "skip_tutorial", "screenshot", "fullscreen", "debug", "hotbar_1", "hotbar_2", "hotbar_3", "hotbar_4", "hotbar_5", "hotbar_6", "hotbar_7", "hotbar_8", "hotbar_9"]
     },
     "inventory": {
         "size": 36,
@@ -88,7 +123,7 @@
         "close_on_damage": true,
         "hotbar": {"size": 9, "prefer": ["tool", "weapon", "potion", "placeable", "throwable", "consumable", "charm"],
                    "cycle": {"enabled": true, "sound": "hotbar_select"}},
-        "charms": {"size": 3, "empty_image": "item/charms/empty.png"}
+        "charms": {"size": 6, "empty_image": "item/charm/empty.png"}
     },
     "map": {
         "reveal_radius": 13,
@@ -102,7 +137,7 @@
     "items": {
         "rarities": ["common", "uncommon", "rare", "epic"],
         "pixels": 8,
-        "cooldowns": {"potion_cooldown": 2.0, "throw_cooldown": 0.6, "shuriken_cooldown": 0.3, "bow_cooldown": 0.45, "slingshot_cooldown": 0.5, "spear_cooldown": 1.0, "boomerang_cooldown": 0.3, "whistle_cooldown": 180},
+        "cooldowns": {"potion_cooldown": 2.0, "throw_cooldown": 0.6, "shuriken_cooldown": 0.3, "bow_cooldown": 0.45, "crossbow_cooldown": 0.45, "slingshot_cooldown": 0.5, "spear_cooldown": 1.0, "boomerang_cooldown": 0.3, "whistle_cooldown": 180, "waystone_cooldown": 60},
         "place_repeat": 0.15
     },
     "world": {
@@ -115,7 +150,7 @@
         "surface_friction": 0.6,
         "closed_edges": ["left", "right", "bottom"],
         "spawn_height": 1,
-        "spawn_safe": {"search": 120, "depth": 8, "half_width": 2},
+        "spawn_safe": {"search": 120, "depth": 8, "half_width": 2, "free_rows": 60},
         "resume_paused": true,
         "pause_on_focus_lost": true,
         "sky_color": [110, 165, 225],
@@ -157,26 +192,15 @@
             "flatten": 1.0,
             "steer_down": 0.08
         },
-        "arena": {
-            "block": "arena_brick",
-            "width": 40,
-            "height": 18,
-            "wall": 2,
-            "dome": 8,
-            "bottom_margin": 4,
-            "door_height": 3,
-            "corridor": 8,
-            "tunnel": {"length": [50, 90], "radius": [1.1, 1.7], "rise": 0.5, "flatten": 0.8},
-            "platforms": {"rows": [3, 7, 11], "length": [[7, 10], [5, 7], [6, 8]], "vine": "vine", "torch": false},
-            "center_platforms": {"rows": [5, 9], "length": [[13, 15], [9, 11]]},
-            "torches": 0, "torch": "torch",
-            "lichen": {"block": "arena_lichen", "ceiling": 40, "under_platforms": 0.7, "walls": 16, "floor": 14,
-                       "back_wall": {"spacing": 3.5, "cluster": [2, 3]}},
-            "decor": {"floor": {"block": "rock", "count": 7}, "corner": {"block": "cobweb", "count": 12}},
-            "gate_width": 2
-        },
         "worm_turn": 0.28,
-        "worm_radius_change": 0.15
+        "worm_radius_change": 0.15,
+        "worm_edge": {"sides": 2, "bottom": 3},
+        "vein_growth": {"tries_per_tile": 8, "straight_chance": 0.75}
+    },
+    "low_health_loot": {
+        "health": 1,
+        "item": "potion_health",
+        "extra_chance": {"pot": 0.2, "chest": 0.35, "chest_epic": 0.35, "goblin_treasure": 0.35, "pyramid_treasure": 0.35}
     },
     "drops": {
         "size": 8,
@@ -196,6 +220,10 @@
         "picker": {"min_drops": 4, "min_unique_items": 4, "hover_radius": 14, "keep_radius": 22, "link_radius": 18, "max_radius": 32, "scroll_sound": "hotbar_select"},
         "full_warning": 3.0,
         "bob": {"pixels": 1, "speed": 4},
+        "pop": {"time": 0.35, "turns": 2.5},
+        "glint": {"tags": ["gem"], "rate": 0.9, "particles": "ore_sparkle"},
+        "fetch_time": 0.16,
+        "fetch_arc": 5,
         "lifetime": 300,
         "despawn": {
             "warning": 10,
@@ -212,7 +240,8 @@
         "flow": 3,
         "max_steps": 2,
         "chunk_cache": 160,
-        "escape": {"radius": 10, "interval": 0.3}
+        "escape": {"radius": 10, "interval": 0.3},
+        "surface": {"z": 8, "most": 60}
     },
     "blood": {
         "particles": "blood",
@@ -223,13 +252,18 @@
     "falling_blocks": {
         "z": 4,
         "max_speed": 600,
+        "crushes": ["plant"],
         "damage": {"min_speed": 140, "per_speed": 0.008, "range": [1, 4], "knockback": [90, 120],
                    "tags": ["player", "enemy", "ally"]}
     },
     "spawning": {
         "radius": 60,
         "max_enemies": 18,
+        "per_player": 1,
         "min_player_distance": 10,
+        "company": {"interval": 1, "near": 22, "steps": 34, "min": 3, "max_enemies": 28},
+        "any_zones": ["dungeon"],
+        "full_liquid": 250,
         "local": {"radius": 9, "max": 8, "per_kind": 2},
         "cleared": {"enabled": true, "radius": 16, "time": 180, "zones": {"dungeon": 90, "mineshaft": 90}, "max": 64},
         "room": {
@@ -237,15 +271,24 @@
             "water": {"min_area": 6, "min_size": [3, 1], "clearance": [2, 1], "max_scan": 16}
         }
     },
-    "pathing": {"parallel": true, "parallel_min": 4},
+    "pathing": {"parallel": true, "parallel_min": 4,
+                "costs": {"row_guess": 0.3, "climb": 1.5, "drop": 0.3, "gap": 2.2, "diagonal": 1.4, "jump_row": 0.5, "dig_step": 2.5, "burrow_row": 0.5}},
     "jumps": {"reach": 4, "air_speed": 125, "cost": 1.5, "sim_step": 0.008, "trigger": 3, "climb_up_cost": 1.2, "climb_ignore": 0.3, "safe_fall_margin": 0.5},
     "combat": {
+        "long_body": 22,
         "enemy_damage_cap": 1,
+        "harmless_fall": 3,
+        "decoy_lure": 0.3,
         "enemy_damage_cap_exempt": ["boss", "armed", "golem"],
         "offscreen": {"enabled": true, "margin": -0.75, "aggro_exempt": ["goblin", "boss"], "shoot_exempt": ["boss"]},
         "allied_tags": ["goblin", "mummy"],
         "separation": {"allow": 2, "strength": 40, "inset": 2, "grid_from": 32, "apart_tags": ["ally"], "apart_speed": 20},
         "sneak_detection": 0.5,
+        "shot_step": 0.25,
+        "arrow_pull_out": 8,
+        "wall_chips": 2,
+        "spike": {"stopped_ratio": 0.5, "touch": 2},
+        "prick": {"touch": 1.5, "probe": 4, "every": 0.6, "hop_tiles": 2},
         "vault": {"probe": 3, "speed_ratio": 0.75, "time": 0.4, "lift": 4},
         "hit_flash": {"color": [255, 255, 255, 235], "duration": 0.08},
         "slash_z": 7,
@@ -253,6 +296,17 @@
         "telegraph": {"windup": 0.45, "lunge": 1.2, "color": [255, 226, 120, 150], "pulse": 16, "shake": 1},
         "projectile_parry": {"enabled": true, "tag": "deflectable", "window": 0.12, "aim_margin": 8, "speed": 1.2, "min_speed": 260, "particles": "crit", "particle_count": 6, "sound": "hit", "hit_stop": 0.05, "net_reach": 4},
         "melee_parry": {"enabled": true, "window": 0.12, "reach": 3.0, "cone_margin": 25, "particles": "parry_spark", "sound": "parry", "hit_stop": 0.14, "shake": {"intensity": 2.5, "duration": 0.18, "decay": true}, "ring": {"radius": [3, 11], "width": 1, "time": 0.24, "colors": [[255, 255, 255], [255, 226, 120]], "z": 8}, "light": {"radius": 48, "color": [255, 240, 200], "intensity": 0.9, "falloff": 1.5}},
+        "soft_flash": 0.3,
+        "hit_fx": {
+            "hit": {"rays": 5, "inner": [1, 4], "outer": [3, 8], "short": 0.5, "time": 0.14, "colors": [[255, 255, 255], [255, 236, 190]], "z": 8,
+                    "light": {"radius": 24, "color": [255, 230, 190], "intensity": 0.4, "falloff": 1.5}},
+            "kill": {"rays": 9, "inner": [2, 9], "outer": [6, 16], "short": 0.6, "time": 0.26, "colors": [[255, 255, 255], [255, 220, 140], [200, 90, 60]], "z": 8,
+                     "light": {"radius": 44, "color": [255, 210, 150], "intensity": 0.8, "falloff": 1.5}, "particles": "kill_puff"}
+        },
+        "blast_fx": {"reach": 1.5, "width": 4, "time": 0.28, "colors": [[255, 255, 255], [255, 226, 130], [255, 140, 50], [110, 90, 80]], "z": 8, "smoke": "blast_smoke",
+                     "light": {"radius": 40, "color": [255, 200, 120], "intensity": 0.5, "falloff": 1.5}},
+        "streak": {"length": 6, "every": 3, "jump": 40, "still": 0.08, "color": [255, 255, 255, 150]},
+        "quiver": {"angle": 12, "speed": 16, "time": 0.4},
         "crit_fx": {"rays": 8, "inner": [1, 6], "outer": [4, 12], "short": 0.6, "time": 0.22, "colors": [[255, 255, 255], [255, 226, 90], [255, 150, 40]], "z": 8, "light": {"radius": 40, "color": [255, 210, 120], "intensity": 0.8, "falloff": 1.5}, "sound": "crit_hit", "hit_stop": 0.05, "shake": {"intensity": 1.5, "duration": 0.12, "decay": true}},
         "damage_numbers": {
             "font_size": 20,
@@ -266,32 +320,10 @@
             "fade": 0.3
         }
     },
-    "boss_fight": {
-        "door_margin": 3,
-        "web_block": "cobweb",
-        "protected_tags": ["light", "climbable"],
-        "door_particles": "debris",
-        "spawn_particles": "creature_burst",
-        "intro": 2.6,
-        "close_sound": "rock_collapse",
-        "roar": "rumble",
-        "roar_gain": 4,
-        "intro_shake": {"intensity": 3.5, "duration": 0.9, "decay": true},
-        "phase_shake": {"intensity": 2.5, "duration": 0.5, "decay": true},
-        "death_shake": {"intensity": 5, "duration": 1.2, "decay": true},
-        "death_hit_stop": 0.12,
-        "web_life": [8, 11],
-        "web_fade_particles": "debris",
-        "light": {"radius": 135, "color": [245, 58, 50], "intensity": 0.68, "falloff": 1.4, "flicker": 0.06, "flicker_speed": 4.0},
-        "glow": {"radius": 74, "color": [250, 60, 50], "alpha": 140, "falloff": 1.4, "flicker": 0.05, "flicker_speed": 4.0,
-                 "bloom": {"radius": 46, "color": [56, 6, 5], "falloff": 1.9}},
-        "music": {"file": "music/bossfight.mp3", "volume": 0.375},
-        "open_sound": "rock_collapse",
-        "notice_cooldown": 1.5
-    },
     "seller": {
         "entity": "seller",
         "visits": [1, 125, 250, 375],
+        "boss_visit": {"above": 10, "greet": "boss"},
         "surface": {"span": 4, "max_depth": 4},
         "cave_spawn": {"span": 4, "rows": 4, "wet_below": 6},
         "offscreen_margin": 1,
@@ -304,13 +336,40 @@
         "delay": 1.1,
         "fade": 0.7
     },
+    "mods": {
+        "folder": "mods",
+        "about": "mod.json",
+        "kinds": ["biomes", "blocks", "entities", "items", "liquids", "loot", "particles", "potion_effects", "rigs", "sounds", "structures"],
+        "extensions": [".json", ".png", ".ogg", ".wav", ".mp3"],
+        "ignore_dirs": ["__MACOSX", ".git"],
+        "max_size": 67108864,
+        "max_unpacked": 268435456,
+        "errors_shown": 3,
+        "name_max": 40,
+        "author_max": 40,
+        "description_max": 300
+    },
     "save": {
         "folder": "save",
         "file": "savegame_{slot}.json",
         "legacy_file": "save/savegame.json",
         "slots": 4,
-        "autosave_interval": 30
+        "first_biomes": ["stone", "desert", "lush", "deep", "stalactite"],
+        "autosave_interval": 30,
+        "renamed": {
+            "charm_fury_of_the_fallen": "charm_fury",
+            "charm_fragile_heart": "charm_heart",
+            "charm_hiveblood": "charm_blood",
+            "charm_thorns_of_agony": "charm_thorns",
+            "charm_longnail": "charm_reach",
+            "charm_gathering": "charm_magnet",
+            "charm_heavy_blow": "charm_knockback",
+            "charm_quick_slash": "charm_haste",
+            "charm_stalwart_shell": "charm_shell",
+            "charm_steady_body": "charm_steady"
+        }
     },
+    "biome_rotation": {"file": "save/biomes.json", "max_wait": 5, "keep": 80, "tries": 5000},
     "screenshots": "screenshots",
     "crash_reports": "crash-reports",
     "audio": {
@@ -325,7 +384,7 @@
         "fade_speed": 0.6,
         "pause_duck": 0.4,
         "boss_duck": 0.3,
-        "music": {"fade_in": 2.5, "fade_out": 2.0},
+        "music": {"fade_in": 2.5, "fade_out": 2.0, "file": "music/glimmer_below.ogg", "volume": 0.28},
         "ambient_poll": 0.25,
         "land_min_height": 1.5,
         "volumes": {"ambients": "ambient_volume", "blocks": "blocks_volume", "entities": "entities_volume",
@@ -387,16 +446,80 @@
         "lookahead": {"x": 22, "fall": 40, "fall_speed": 360, "speed": 3.5, "snap": 0.25},
         "look_down": {"enabled": true, "delay": 0.4, "distance": 88, "max_speed": 8, "speed": 7}
     },
+    "danger_arrows": {
+        "distance": 6, "min_distance": 1.8, "max_steps": 9, "interval": 0.15, "ignore_tags": ["boss", "egg"], "max": 3, "merge": 45, "hold": 0.6,
+        "radius": 18, "slide": 4, "push": 1, "beat": [0.6, 1.2], "directions": 32, "arc": 42, "thick": 3,
+        "color": [240, 66, 54], "outline": [130, 26, 28], "alpha": [110, 190],
+        "fade_in": 0.3, "fade_out": 0.4, "sound": "danger", "sound_every": 4
+    },
     "visuals": {
+        "held_bob": {"enabled": true},
         "throw_preview": {"color": [255, 255, 255], "alpha": 110, "step": 0.01, "dash": 3, "gap": 3, "skip": 6, "max_time": 1.5},
         "place_preview_alpha": 120,
+        "glow_size": 64,
+        "gas_z": 4,
+        "glow_reach": 1.2,
+        "selection_image": "block/block_selected.png",
+        "beam": {"core": 0.3333333333333333, "repeat": 60},
+        "sigil": {"alpha": [65, 215], "beam_alpha": 0.75, "beam_width": [0.7475, 0.39], "beam_height": [0.35, 1.0],
+                  "ring": [1.25, 0.7], "min_ring": 3, "pulse": 0.12, "inner_ring": 0.55, "min_inner_ring": 2,
+                  "ring_glow": 40, "inner_glow": 60, "spark_alpha": 240,
+                  "light": {"reach": 3, "intensity": 0.7, "falloff": 1.5}},
+        "backdrop": {"salt": 9176, "wave_size": [0.6, 1], "snow_smooth": 2, "snow_edge": 2, "slope": 2,
+                     "clouds": {"height": [0.35, 0.75], "squash": 1.4, "lit": 0.2}},
         "trample": {"tag": "trample", "scale": 0.6, "hold": 1.0, "recover": 0.25},
         "ui_noise": {"cell": [4, 3], "levels": 4, "alpha": 16,
                      "grain": {"segment": [3, 12], "wave": 4, "row_jitter": 0.25, "bleed": 0.3, "jitter": 0.4}, "light": [255, 226, 180], "dark": [0, 0, 0]},
         "missing_image_color": [255, 0, 255],
         "selection_color": [255, 255, 255, 230],
         "selection_corner": 5,
-        "cracks": {"image": "block/cracks.png", "stages": 6, "idle_alpha": 0.5, "lines": 5, "step": 1.5, "turn": 0.7, "center_jitter": 1.5, "color": [18, 12, 8, 210], "seed": 11},
+        "cracks": {"kinds": 5, "image": "block/cracks.png", "stages": 6, "idle_alpha": 0.5, "lines": 5, "step": 1.5, "turn": 0.7, "center_jitter": 1.5, "color": [18, 12, 8, 210], "seed": 11},
+        "sweep": {"frames": 6, "length": 0.7},
+        "tile_moves": {
+            "z": 1, "most": 60, "dust": "break_dust", "near": 5, "brushed": ["sway", "wobble", "flicker"],
+            "sway": {"time": 1.3, "speed": 1.6, "lean": 3.4, "min_speed": 25, "tags": ["plant", "sticky"]},
+            "wobble": {"time": 0.7, "speed": 3.2, "lean": 2.2, "min_speed": 45, "near": 5, "tags": ["wobbles"]},
+            "flicker": {"time": 0.6, "speed": 1.4, "lean": 2.6, "part": 0.45, "wind": 50, "min_speed": 45, "near": 3, "tags": ["flame"]},
+            "place": {"time": 0.22, "speed": 4.5, "size": [1.18, 1.18]},
+            "land": {"time": 0.35, "speed": 5, "size": [1.16, 0.8]},
+            "bounce": {"time": 0.5, "speed": 5, "size": [1.14, 0.6], "cuts": true},
+            "warn": {"time": 0.7, "speed": 0, "shake": 1, "cuts": true},
+            "prick": {"time": 0.45, "speed": 5, "size": [1.25, 1], "cuts": true},
+            "open": {"time": 0.45, "speed": 4.5, "size": [0.86, 1.3], "cuts": true, "particles": "chest_glint",
+                     "light": {"radius": 70, "color": [255, 214, 120], "intensity": 0.9, "falloff": 1.6, "duration": 0.5},
+                     "wait": 0.3, "wait_shake": 1.4,
+                     "pour": {"every": 0.09, "longest": 0.9, "sound": "chest_item", "rise": 1, "notes": 10}},
+            "open_epic": {"time": 0.6, "speed": 3.6, "size": [0.82, 1.4], "cuts": true, "particles": "chest_epic_glint",
+                          "light": {"radius": 110, "color": [150, 140, 255], "intensity": 1.1, "falloff": 1.5, "duration": 1.0},
+                          "wait": 0.6, "wait_shake": 2,
+                          "pour": {"every": 0.13, "longest": 1.8, "sound": "chest_item", "rise": 1, "notes": 14},
+                          "beam": {"z": 9, "time": 1.4, "width": [16, 2], "height": 64, "fade": 24, "flow": 34,
+                                   "colors": [[110, 100, 255, 90], [79, 74, 200, 60]], "core": [[225, 220, 255, 150], [247, 218, 101, 110]],
+                                   "light": {"radius": 90, "color": [150, 140, 255], "intensity": 0.8, "falloff": 1.4}}},
+            "open_slow": {"time": 0.7, "speed": 3, "size": [0.82, 1.4], "cuts": true, "particles": "temple_victory",
+                          "light": {"radius": 130, "color": [255, 224, 140], "intensity": 1.1, "falloff": 1.5, "duration": 1.4},
+                          "wait": 1.0, "wait_shake": 2.2,
+                          "pour": {"every": 0.2, "longest": 2.6, "sound": "chest_item", "rise": 1, "notes": 16},
+                          "beam": {"z": 9, "time": 1.8, "width": [18, 2], "height": 84, "fade": 30, "flow": 40,
+                                   "colors": [[255, 214, 110, 90], [255, 170, 70, 60]], "core": [[255, 244, 200, 150], [255, 226, 150, 110]],
+                                   "light": {"radius": 110, "color": [255, 220, 130], "intensity": 0.9, "falloff": 1.4}}}
+        },
+        "tile_wear": {
+            "shrink": 0.18, "least": 0.4, "most": 1.2, "worse": 0.8, "beat": 0.4, "longest_step": 0.02, "calm": 0.02,
+            "angle_step": 5, "shake_time": 0.12, "hole": [10, 8, 12, 50],
+            "back": {"pull": 320, "damp": 11},
+            "gone": {"time": 0.2, "spin": 50, "most": 40, "flash": 0.75, "flash_time": 0.08},
+            "materials": {
+                "debris": {"squash": 1.6, "tilt": 130, "pull": 1100, "damp": 32, "shake": 1},
+                "crumbs": {"squash": 4.2, "tilt": 110, "pull": 420, "damp": 20},
+                "splinters": {"squash": 1.8, "tilt": 430, "pull": 520, "damp": 10},
+                "pot_shards": {"squash": 1.4, "tilt": 480, "pull": 420, "damp": 8},
+                "gem_shards": {"squash": 1.4, "tilt": 90, "pull": 1100, "damp": 30, "shake": 1.5, "shine": 0.5},
+                "leaves": {"squash": 3.6, "tilt": 380, "pull": 300, "damp": 9},
+                "threads": {"squash": 4.5, "tilt": 160, "pull": 300, "damp": 8},
+                "other": {"squash": 2.2, "tilt": 220, "pull": 800, "damp": 22}
+            }
+        },
         "mine_jitter": {"pixels": 1, "duration": 0.06},
         "rotate": {"upscale": 8, "step": 2},
         "sparkle_scan": 0.5,
@@ -409,7 +532,7 @@
     "net": {
         "creature_fx": {"sound_margin": 2, "shake_range": 16, "particle_range": 40},
         "sync_tags": ["enemy", "boss", "npc", "item_drop", "falling_block", "projectile", "thrown"],
-        "entity_sync": {"margin": 16, "always_tags": ["boss", "npc"]},
+        "entity_sync": {"margin": 16, "refresh": 2, "always_tags": ["boss", "npc"]},
         "hit_tags": ["projectile"],
         "remote_knockback": [140, 100],
         "loot": {"slack": 2, "timeout": 5, "click_pad": 6},
@@ -417,9 +540,22 @@
         "port": 25568,
         "discovery_port": 25566,
         "max_players": 4,
+        "same_name": "{name} ({number})",
         "tick_rate": 20,
         "player_send_rate": 30,
         "liquid_sync_interval": 0.25,
+        "bag_sync_interval": 0.25,
+        "roster_interval": 1,
+        "map_sync_interval": 3,
+        "reborn_grace": 1.5,
+        "max_effects": 400,
+        "history": 8,
+        "speech_slack": 1.2,
+        "default_name": "miner",
+        "name_length": 16,
+        "room_name_length": 40,
+        "address_length": 40,
+        "group_code_from": 4,
         "discovery_interval": 1.0,
         "announce_interval": 2.0,
         "server_ttl": 3.5,
@@ -427,8 +563,11 @@
         "timeout": 12.0,
         "connect_timeout": 5.0,
         "welcome_timeout": 15.0,
+        "restart_delay": 6.0,
         "interp_delay": 0.06,
         "snap_distance": 160,
+        "focus_time": 2.0,
+        "spawn_focus_time": 0.5,
         "boss_hp_scale": {"1": 1.0, "2": 1.5, "3": 2.0, "4": 2.5},
         "player_colors": [
             [255, 214, 110],
@@ -437,6 +576,8 @@
             [255, 148, 188]
         ],
         "spectate_buttons": {"next": 1, "previous": 3},
+        "arrive": {"gap": 1.25, "rows": 3, "search": 12, "climb": 3},
+        "stack": {"height": 16, "grip": 1, "slack": 1.5, "max_rise": 30, "inset": 0.5, "let_go": 24},
         "revive": {
             "range": 2.4,
             "duration": 2.4,
@@ -445,11 +586,14 @@
             "revived_health": 1,
             "invulnerability": 2.5,
             "move_factor": 0.35,
+            "nudge": {"tiles": 2, "rise": 1.25, "speed": 120, "max_fall": 600},
             "corpse_tint": [110, 68, 72, 120],
             "corpse_revive_tint": [255, 168, 190, 150],
+            "gone_tint": [112, 112, 116, 205],
             "corpse_light": {"radius": 44, "color": [255, 72, 92], "intensity": 0.42, "flicker": 0.22, "flicker_speed": 2.6},
             "corpse_lift": 5,
             "corpse_tag_color": [235, 118, 126],
+            "gone_tag_color": [160, 160, 166],
             "ring_radius": 8,
             "ring_width": 2,
             "ring_above": 3,
@@ -467,13 +611,18 @@
             "beam_dash": 3,
             "beam_dash_speed": 14.0,
             "beam_orbs": 3,
+            "beam_step": 3,
+            "beam_steps": [6, 24],
+            "beam_calm": 0.6,
+            "beam_orb_speed": 1.15,
+            "ring_steps": 48,
             "beam_wave_amp": 2.0,
             "beam_wave_freq": 3.0,
             "beam_wave_speed": 9.0,
             "particle_interval": 0.12,
             "channel_particles": "heart_spark",
             "complete_particles": "heart_burst",
-            "channel_sound": "pickup_gem",
+            "channel_sound": "revive_channel",
             "channel_sound_gain": 0.45,
             "channel_sound_interval": 0.65,
             "complete_sound": "heart_up",
@@ -483,16 +632,9 @@
         },
         "mods": {
             "cache_folder": "lan_mods",
+            "open_folder": "open",
             "chunk": 262144,
-            "max_mod_size": 67108864,
-            "max_total": 268435456,
-            "beacon_names": 6,
-            "author_max": 40,
-            "description_max": 300,
-            "languages_max": 8,
-            "ignore_dirs": ["__pycache__", "__MACOSX", ".git"],
-            "ignore_files": [".DS_Store", "Thumbs.db", "desktop.ini"],
-            "ignore_ext": [".pyc", ".pyo"]
+            "max_total": 268435456
         },
         "online": {
             "app": "mining-gems",
@@ -511,6 +653,7 @@
         "chat": {
             "max_length": 140,
             "max_history": 40,
+            "max_sent": 20,
             "visible_lines": 6,
             "open_lines": 10,
             "message_ttl": 9.0,
@@ -520,6 +663,18 @@
             "rate_limit": 0.35,
             "sound": "ui_click",
             "sound_gain": 0.45
+        },
+        "commands": {
+            "usage": {
+                "kill": "/kill <player_name>",
+                "health": "/health <player_name> <value>",
+                "tp": "/tp <player_name>",
+                "structure": "/structure <structure_name>",
+                "spawn": "/spawn <entity>"
+            },
+            "no_spawn": ["boss", "tutorial", "pet", "decoy"],
+            "spawn_radius": 6,
+            "spawn_distance": 3
         },
         "pings": {
             "button": 2,
@@ -531,7 +686,7 @@
             "outline": [20, 16, 24],
             "scale": 0.5,
             "lift": 3,
-            "bob": {"height": 1, "speed": 1.5},
+            "bob": {"height": 0.6, "speed": 0.6},
             "blink": {"last": 1.5, "rate": 4},
             "edge": {"margin": 10, "alpha": 200},
             "sound": "ui_click",
@@ -551,7 +706,7 @@
         "map": ["m"],
         "interact": ["f"],
         "chat": ["t"],
-        "cycle_item": ["q"], "inventory_toss": ["q"],
+        "cycle_item": ["q"], "toss": ["g"],
         "skip_tutorial": ["tab"],
         "player_list": ["tab"],
         "cancel": ["escape"],

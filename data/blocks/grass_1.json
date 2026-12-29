@@ -16,7 +16,7 @@
         150,
         60
     ],
-    "break_particles": "debris",
+    "break_particles": ["leaves"],
     "mine_particles": "mining_chips",
     "mine_particle_interval": 0.07,
     "needs_support": "below",

@@ -1,0 +1,13 @@
+{
+    "id": "body_drip",
+    "tags": ["liquid"],
+    "count": 1,
+    "size": [1, 1],
+    "colors": [[120, 170, 250], [160, 200, 255]],
+    "speed": [0, 14],
+    "angle": [60, 120],
+    "gravity": 420,
+    "life": [0.25, 0.45],
+    "shrink": false,
+    "shape": "square"
+}

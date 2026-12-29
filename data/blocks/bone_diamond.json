@@ -21,12 +21,12 @@
         225,
         251
     ],
-    "break_particles": "debris",
+    "break_particles": ["gem_shards", "debris", "gem_spark"],
     "mine_particles": "mining_chips",
     "mine_particle_interval": 0.07,
     "sounds": {
         "step": "step_stone",
-        "mine": "mine_ore"
+        "mine": "mine_ore", "break": "break_gem"
     },
     "drops": {
         "item": "diamond",

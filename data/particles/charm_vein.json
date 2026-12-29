@@ -1,0 +1,1 @@
+{"id": "charm_vein", "tags": ["charm"], "count": 7, "shape": "square", "size": [1, 2], "colors": [[255, 220, 92], [255, 246, 200], [216, 148, 42]], "speed": [20, 70], "angle": [0, 360], "gravity": 60, "drag": 2, "life": [0.25, 0.5], "shrink": true, "fade": true, "spread": 5}

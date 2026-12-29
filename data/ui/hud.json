@@ -36,6 +36,7 @@
         "warning": {"icon": "warning", "icon_color": [255, 120, 90], "color": [255, 190, 170], "duration": 2.5}
     },
     "vignette": {
+        "size": [320, 180],
         "inner": 0.45,
         "power": 1.8,
         "pulse_depth": 0.3,
@@ -60,12 +61,23 @@
         "slot_gap": 6,
         "icon_size": 24,
         "cooldown_color": [255, 255, 255, 130],
-        "hive_color": [255, 206, 72, 135],
+        "blood_color": [255, 206, 72, 135],
+        "charge_color": [255, 176, 60, 120],
         "fury_color": [236, 62, 54],
-        "fury_pulse": 4.0
+        "fury_pulse": 4.0,
+        "fury_dim": 0.65,
+        "fury_border": 2,
+        "fury_radius": 3
+    },
+    "biome_title": {
+        "settle": 0.8, "min_depth": 3, "again": 90, "sound": "biome_enter",
+        "title": {"font_size": 32, "sub_size": 15, "color": [255, 226, 180], "sub_color": [200, 190, 176],
+                  "shadow_color": [24, 12, 4], "y": 0.24, "gap": 6, "fade_in": 0.5, "hold": 1.8, "fade_out": 0.8,
+                  "line": [196, 160, 96], "line_width": 200}
     },
     "hotbar": {
         "z": 5,
+        "arrive": {"delay": 0.14, "time": 0.3, "hop": 5, "grow": 0.45, "count_every": 0.05, "count_longest": 0.7},
         "slot_size": 46,
         "slot_gap": 4,
         "icon_size": 28,
@@ -92,6 +104,7 @@
     "held_info": {
         "z": 6,
         "gap": 10,
+        "min_brightness": 215,
         "hold": 2.4,
         "fade": 0.6,
         "name_size": 15,
@@ -148,6 +161,7 @@
     "notice": {
         "duration": 5.0,
         "kinds": {
+            "chest_owned": {"icon": "lock", "color": [170, 160, 255], "sound": "ui_failure"},
             "biome_locked": {"icon": "lock", "color": [255, 150, 120], "sound": "ui_warning"},
             "boss_defeated": {"icon": "skull", "color": [255, 214, 60], "sound": "chest_open"},
             "boss_final": {"icon": "skull", "color": [255, 214, 60], "sound": "chest_open"},
@@ -155,9 +169,12 @@
             "keep_item": {"icon": "warning", "color": [255, 170, 90], "sound": "ui_failure"},
             "loot_locked": {"icon": "lock", "color": [255, 170, 90], "sound": "ui_failure"},
             "whistle_failed": {"icon": "bullhorn", "color": [255, 170, 90], "sound": "ui_failure"},
+            "waystone_failed": {"icon": "lock", "color": [214, 160, 255], "sound": "ui_failure"},
+            "charm_broken": {"icon": "heart", "color": [255, 181, 46], "sound": "ui_warning"},
             "max_hearts": {"icon": "heart", "color": [255, 110, 120], "sound": "ui_failure"},
             "tutorial_abandoned": {"icon": "comment", "color": [255, 170, 90], "sound": "ui_warning"},
             "lan_join": {"icon": "users", "color": [146, 232, 162], "sound": "ui_click"},
+            "lan_open": {"icon": "server", "color": [146, 232, 162], "sound": "ui_click"},
             "online_code": {"icon": "world", "color": [255, 214, 120], "sound": "ui_click"},
             "online_failed": {"icon": "warning", "color": [255, 136, 120], "sound": "ui_failure"},
             "lan_leave": {"icon": "users", "color": [255, 170, 110], "sound": "ui_back"},
@@ -174,9 +191,12 @@
             "miner_limit": {"icon": "users", "color": [255, 170, 90], "sound": "ui_failure"}
         }
     },
+    "chest_tag": {"font_size": 12, "shadow": [20, 12, 6], "above": 4, "icon_gap": 4, "locked_color": [150, 142, 160],
+                  "bob": {"speed": 3, "height": 2}},
     "player_bar": {
-        "width": 14, "height": 4, "gap": 1,
-        "tag": {"font_size": 12, "shadow": [20, 12, 6], "above": 6},
+        "width": 14, "height": 4, "gap": 1, "margin": 16,
+        "tag": {"font_size": 12, "shadow": [20, 12, 6], "above": 6, "icon_gap": 4,
+                "off_screen": [200, 100], "dead_bob": {"speed": 3, "height": 2}},
         "style": {"outline": [20, 12, 6], "back": [58, 28, 22], "fill": [226, 64, 64], "trail": [240, 200, 160],
                   "light": 0.35, "shade": -0.35}
     },
@@ -227,9 +247,14 @@
         "focus_border": [255, 206, 92],
         "text_color": [255, 238, 212],
         "system_color": [196, 174, 144],
+        "error_color": [255, 120, 100],
         "placeholder_color": [156, 132, 108],
         "hint_color": [186, 160, 132],
         "shadow_color": [18, 10, 5],
+        "lines_height": 260,
+        "hint_offset": [2, 4],
+        "caret_blink": 2.4,
+        "input_border": 2,
         "input_height": 34,
         "input_gap": 6,
         "input_padding_x": 10,
@@ -243,6 +268,10 @@
     "drop_picker": {
         "z": 9,
         "max_visible": 6,
+        "min_name_width": 40,
+        "arrow_room": 8,
+        "arrow": {"half_width": 4, "up": [1, 5], "down": [6, 2]},
+        "selected_radius": 3,
         "padding": [8, 7],
         "gap": 10,
         "margin": 12,

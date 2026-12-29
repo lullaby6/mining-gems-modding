@@ -1,0 +1,1 @@
+{"id": "charm_firefly", "tags": ["charm"], "count": 1, "shape": "square", "size": [1, 1], "colors": [[240, 255, 130], [200, 230, 70]], "speed": [4, 12], "angle": [200, 340], "gravity": -6, "drag": 0.5, "life": [0.8, 1.5], "shrink": true, "fade": true, "spread": 7}

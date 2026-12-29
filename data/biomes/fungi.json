@@ -1,0 +1,57 @@
+{
+    "id": "fungi",
+    "name": "biomes.fungi",
+    "title": {"color": [255, 196, 222], "line": [196, 84, 116]},
+    "tags": ["cave", "tier_1"],
+    "order": 5,
+    "height": 500,
+    "base_block": "stone",
+    "cave_layers": [[4, 0.57, 0.5], [2, 0.6, 0.55], [1, 0.62, 0.6]],
+    "tunnels": 70,
+    "structures": {
+        "dungeon": [6, 8],
+        "temple": [2, 3],
+        "mineshaft": [3, 5]
+    },
+    "boss": "giant_brown_mushroom",
+    "arena_wall": {
+        "rng_salt": 613,
+        "patches": [
+            {"block": "mycelium", "per_1000_tiles": 20, "radius": [1.2, 2.6], "blobs": [2, 5], "spread": 2.5},
+            {"block": "dirt", "per_1000_tiles": 10, "radius": [1.2, 2.4], "blobs": [2, 4], "spread": 2.2}
+        ]
+    },
+    "fog": {"color": [92, 70, 100]},
+    "seal": 8,
+    "cave_surface": {
+        "block": "mycelium",
+        "thickness": 3,
+        "replace": {"glow_lichen_stone": "glow_lichen_mycelium"}
+    },
+    "giant_mushrooms": {
+        "per_1000_floor": 450,
+        "on": ["#mycelium"],
+        "stem": "mushroom_block_base",
+        "height": [1, 6],
+        "clear_above": 2,
+        "clear_sides": 1,
+        "spacing": 3,
+        "caps": [
+            {"block": "mushroom_block_red", "rows": [3, 5, 5]},
+            {"block": "mushroom_block_red", "rows": [3, 5]},
+            {"block": "mushroom_block_brown", "rows": [5]},
+            {"block": "mushroom_block_brown", "rows": [7]}
+        ]
+    },
+    "liquid_pools": {
+        "water": {"per_1000_cave": 0}
+    },
+    "decorations": {
+        "red_mushroom": {"per_1000": 420, "size": [1, 4]},
+        "brown_mushroom": {"per_1000": 260, "size": [1, 4]},
+        "glow_lichen": {"per_1000_surface": 80, "per_1000_open": 14}
+    },
+    "veins": {
+        "glow_lichen_stone": {"per_1000_exposed": 110}
+    }
+}

@@ -1,0 +1,1 @@
+{"id": "charm_trail", "tags": ["charm"], "count": 22, "shape": "square", "size": [1, 3], "colors": [[235, 255, 255], [150, 235, 235], [80, 180, 200]], "speed": [20, 90], "angle": [0, 360], "gravity": -10, "drag": 3, "life": [0.3, 0.7], "shrink": true, "fade": true, "spread": 6}

@@ -9,6 +9,7 @@
     "particle_color": [235, 80, 25],
     "drown": true,
     "damage": 3,
+    "effect": "burning",
     "burns_items": true,
     "burn_particles": "burn",
     "light": {"radius": 56, "color": [255, 110, 40], "intensity": 0.75, "falloff": 1.8, "flicker": 0.04, "flicker_speed": 2},
@@ -29,7 +30,10 @@
         "jump": 0.8,
         "jump_cooldown": 0.4
     },
-    "splash": {"particles": "splash", "min_speed": 40},
+    "splash": {"particles": "splash", "min_speed": 40, "wave_speed": 180, "most_waves": 1},
+    "waves": {"time": 1.6, "reach": 22, "rings": 2, "gap": 8, "width": 5, "color": [255, 214, 110], "alpha": 0.8},
+    "blobs": {"chance": 0.16, "life": [0.5, 1.2], "size": [2, 4.4], "color": [255, 150, 48], "shine": [255, 236, 150], "particles": "lava_pop", "sound": "lava_plop"},
+    "heat": {"chance": 0.9, "life": [0.8, 1.6], "height": 9, "rise": 12, "sway": 1.2, "curl": 0.45, "speed": 7, "color": [255, 190, 120], "alpha": 0.26},
     "sparks": {"particles": "lava_spark", "chance": 0.12},
     "contact": {
         "water": {"block": "stone", "min_amount": 32, "particles": "burn", "sound": "sizzle"}

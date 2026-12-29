@@ -1,0 +1,1 @@
+{"id": "charm_magpie", "tags": ["charm"], "count": 12, "shape": "square", "size": [1, 2], "colors": [[255, 211, 74], [255, 244, 190], [90, 140, 220]], "speed": [30, 80], "angle": [200, 340], "gravity": 130, "drag": 1, "life": [0.4, 0.8], "shrink": true, "fade": true, "spread": 4}

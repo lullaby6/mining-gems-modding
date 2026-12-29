@@ -1,0 +1,15 @@
+{
+    "id": "brown_mushroom_hop",
+    "tags": ["creature"],
+    "count": 6,
+    "shape": "square",
+    "size": [1.5, 1.5],
+    "colors": [[165, 115, 80], [115, 80, 56]],
+    "speed": [20, 50],
+    "angle": [170, 370],
+    "gravity": 200,
+    "drag": 2,
+    "life": [0.25, 0.45],
+    "shrink": false,
+    "spread": 4
+}

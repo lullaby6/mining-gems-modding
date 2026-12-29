@@ -1,0 +1,16 @@
+{
+    "id": "trap_smoke",
+    "tags": ["block"],
+    "count": 9,
+    "size": [1.5, 3.25],
+    "colors": [[150, 146, 140], [186, 182, 174], [116, 112, 108]],
+    "speed": [18, 75],
+    "angle": [0, 360],
+    "gravity": -22,
+    "drag": 3,
+    "life": [0.4, 0.95],
+    "shrink": true,
+    "fade": true,
+    "spread": 2,
+    "shape": "square"
+}

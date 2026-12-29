@@ -28,7 +28,8 @@
         "pause": [0.8, 2.2]
     },
     "panel": {
-        "width": 440
+        "width": 440,
+        "style": {"border_radius": 0, "shadow_offset": [8, 0], "highlight_color": null}
     },
     "title": {
         "font_size": 68,

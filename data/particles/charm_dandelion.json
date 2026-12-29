@@ -1,0 +1,1 @@
+{"id": "charm_dandelion", "tags": ["charm"], "count": 1, "shape": "square", "size": [1, 1], "colors": [[251, 251, 242], [207, 214, 196]], "speed": [6, 18], "angle": [200, 340], "gravity": 14, "drag": 1, "life": [0.7, 1.3], "shrink": true, "fade": true, "spread": 5}

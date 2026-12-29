@@ -9,7 +9,7 @@
     ],
     "category": "charm",
     "rarity": "epic",
-    "image": "item/charms/dash.png",
+    "image": "item/charm/dash.png",
     "stack": 1,
     "held_scale": 1.15,
     "particle_color": [
@@ -20,13 +20,14 @@
     "charm": {
         "dash": {
             "speed": 390,
-            "duration": 0.14,
+            "duration": 0.181,
             "cooldown": 0.7,
-            "double_tap": 0.25,
             "air_uses": 1,
             "end_factor": 0.45,
             "particles": "charm_dash",
             "trail_interval": 0.025,
+            "trail_count": 3,
+            "climb_ignore": 0.2,
             "squash": [
                 1.35,
                 0.75
@@ -45,11 +46,6 @@
         "dash_key": [
             "keys",
             "charm_activate"
-        ],
-        "keys": [
-            "keys",
-            "left",
-            "right"
         ],
         "cooldown": "charm.dash.cooldown"
     },

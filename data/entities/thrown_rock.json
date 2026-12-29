@@ -1,5 +1,6 @@
 {
     "id": "thrown_rock",
+    "streak": true,
     "class": "ThrownRock",
     "script": "thrown_rock",
     "name": "items.rock",

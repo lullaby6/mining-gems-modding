@@ -1,107 +1,125 @@
 # Modding Mining Gems
 
-Mods live in the `mods/` folder next to the game executable (or in the project root when running from source). Each mod can be either:
+A mod adds or changes blocks, items, creatures, biomes, sounds, images and languages, using only JSON files, PNG images and sound files. There's no programming: you combine the behaviours that the game already has.
 
-- a **folder** containing a `mod.json` file (e.g. `mods/bloody_dagger/mod.json`), or
-- a **`.zip` archive** containing `mod.json` (e.g. `mods/bloody_dagger.zip`).
+- [Quick start](#quick-start)
+- [Folders](#folders)
+- [mod.json](#modjson)
+- [Turning mods on](#turning-mods-on)
+- [Adding content](#adding-content)
+- [Patching the game](#patching-the-game)
+- [Images](#images)
+- [Sounds](#sounds)
+- [Languages](#languages)
+- [Behaviours](#behaviours)
+- [Testing and fixing mistakes](#testing-and-fixing-mistakes)
+- [Multiplayer](#multiplayer)
+- [What a mod can't do](#what-a-mod-cant-do)
 
-Reference repository: https://github.com/lullaby6/mining-gems-modding — browse all vanilla `data/` configs, `src/` scripts, example mods, language files, and asset/sound paths to see how base game features work.
+Every file of the game is written the same way as yours, so the best reference is [data/](data): find something similar to what you want, copy it, and change it.
 
-Engine reference: [ENGINE.md](ENGINE.md) documents the part of the game's engine that mod scripts use (`GameObject`, `Sprite`, scene, camera, input, world/tiles, lighting, particles, drawing, timers, the `engine.gfx` / `mixer` / `system` facades). The engine's source is not public, but it ships inside the game, so mods can `import engine`.
+## Quick start
 
-> Note: in LAN multiplayer everyone plays with the host world's gameplay mods. A player who lacks a mod (or has a different version) is asked to download it when joining; downloads go to `lan_mods/` and can be installed or deleted from the Mods browser. Language packs are not synced. Mods may contain Python scripts, so players only download them from hosts they trust.
-
-## Folder or `.zip` layout
-
-```text
-mods/
-  my_mod/                     # unzipped folder
-    mod.json
-    data/
-      items/
-      blocks/
-      entities/
-      liquids/
-      biomes/
-      structures/
-      particles/
-      loot/
-      potion_effects/
-      languages/
-      sounds/
-      patches/
-        entities/
-          seller.json
-    src/
-      mod.py
-      items/
-      blocks/
-      entities/
-      liquids/
-      potion_effects/
-    assets/
-      images/
-      sounds/
-  bloody_dagger.zip           # or packaged directly as a .zip
-    mod.json
-    data/...
-    src/...
-    assets/...
-```
-
-Only `mod.json` is required. Create the rest of the folders as you need them.
-
-### Packaging as a `.zip`
-
-Players can drop a `.zip` file straight into `mods/` without extracting it — JSON definitions, patches, languages, Python scripts, PNG images, and sounds/music are all read directly from the archive:
-
-- **Direct root**: `bloody_dagger.zip` containing `mod.json`, `data/`, `src/`, `assets/` at the top level.
-- **Single wrapper folder**: `bloody_dagger.zip` containing `bloody_dagger/mod.json`, `bloody_dagger/data/`, etc. (what Windows/macOS produce when you right-click a mod folder and compress it).
-- **Mod ID & save compatibility**: a `.zip` mod's ID is its filename without `.zip` (so `mods/bloody_dagger.zip` has ID `bloody_dagger`, matching `mods/bloody_dagger/`). Switching between a folder and a `.zip` with the same name keeps existing saves compatible.
-- **Priority**: if both a folder (`mods/bloody_dagger/`) and a `.zip` (`mods/bloody_dagger.zip`) exist at the same time, the unzipped folder takes precedence.
-
-## mod.json
+1. Open the `mods` folder, next to the game's executable. Create it if it isn't there.
+2. Inside, create a folder for your mod, for example `my_mod`.
+3. Create `mods/my_mod/mod.json`:
 
 ```json
 {
-  "name": "Bloody Dagger",
-  "author": "YourName",
+  "name": "My Mod",
+  "author": "Your name",
   "version": "1.0.0",
-  "game_version": "0.0.21",
-  "description": "Adds a crimson dagger that can make enemies bleed."
+  "game_version": "0.0.*",
+  "description": "Sharper daggers."
 }
 ```
 
-- `name`, `author`, `version`, `description`: shown in the Mods menu.
-- `game_version`: either a single string (`"0.0.10"`) or a list of supported versions (`["0.0.10", "0.0.11"]`).
-
-If a mod's `game_version` does not match the current game version, it is forced off and cannot be enabled.
-
-## Enabling mods
-
-When at least one mod is installed in `mods/`:
-
-- **Main Menu -> Mods** lets you browse installed mods, search/filter/sort them, and inspect their details and compatibility.
-- **Saves -> Mods** (per slot) lets you enable or disable gameplay mods per world. Editing mods on an already-created world shows a warning since missing blocks, items, or entities can break an existing save.
-- **Language packs** (mods that add a new `data/languages/<code>.json` with a `"language"` key) are automatically added to **Options -> Language** as long as their `game_version` matches.
-
-## Adding new content
-
-Any `.json` placed under `data/<kind>/` is loaded the same way as base game content. If you reuse an existing file name or `id`, your file replaces the base definition.
-
-Example item (`mods/my_mod/data/items/ruby_blade.json`):
+4. Create `mods/my_mod/data/patches/items/dagger.json`:
 
 ```json
 {
-  "id": "ruby_blade",
-  "name": "items.ruby_blade",
-  "description": "items.ruby_blade.description",
-  "tags": ["weapon", "rare", "melee"],
+  "damage": 5
+}
+```
+
+5. Start the game and create a new world. The dagger does 5 of damage there.
+
+## Folders
+
+```text
+mods/
+  my_mod/
+    mod.json                 required
+    data/
+      items/  blocks/  entities/  liquids/  biomes/  structures/
+      loot/  particles/  potion_effects/  rigs/
+      sounds/                sound definitions
+      languages/             texts
+      patches/<kind>/        changes to things that already exist
+    assets/
+      images/
+      sounds/
+  another_mod.zip            the same, packed
+```
+
+- The name of the folder is the **id** of the mod. Worlds remember it, so don't rename it after publishing. It can have letters, digits, spaces, `.`, `-` and `_`.
+- A mod can also be a **`.zip`** with those files at its root, or inside a single folder. Its id is the name of the `.zip`. A folder and a `.zip` with the same name are the same mod for a world; if both are there, the game uses the folder.
+- Only `.json`, `.png`, `.ogg`, `.wav` and `.mp3` files are used. A mod can take up to 256 MB unpacked, and up to 64 MB packed to be shared in multiplayer.
+
+## mod.json
+
+| Key | What it is |
+|---|---|
+| `name`, `author`, `version`, `description` | What the Mods screen shows |
+| `game_version` | The versions of the game it works with |
+
+`game_version` is a version (`"0.0.28"`), a list of them (`["0.0.28", "0.0.29"]`), or a start followed by `*`: `"0.0.*"` is any version that starts with `0.0.`, and `"*"` is all of them. The version of the game is in the corner of the main menu.
+
+A mod for another version can't be turned on. Use `*` for languages and small changes. For big mods, list the versions you tried.
+
+## Turning mods on
+
+- **Mods**, in the main menu, shows what's installed. It appears when there's at least one mod.
+- **Each world has its own mods.** In **Saves**, the mods button of a slot turns them on and off. A new world starts with all of them on.
+- Changing the mods of a world that already exists can break it: blocks and items of a mod that's off are lost.
+- Mods that only have languages are always on, in every world.
+
+## Adding content
+
+A file in `data/<kind>/` adds one thing. Its **id** is the name of the file, and it must not be one that the game or another mod uses, unless you want to replace it. A good habit is to start your ids with the name of your mod.
+
+These are the keys that every file of a kind needs. The game checks them when the mod is turned on:
+
+| Kind | Required keys |
+|---|---|
+| `items` | `name`, `category`, `image`, `tags` |
+| `blocks` | `name`, `image`, `solid`, `breakable`, `particle_color`, `sounds`, `tags` |
+| `entities` | `class`, `script`, `size`, `tags` |
+| `potion_effects` | `name`, `description`, `color`, `duration`, `tags` |
+| `loot` | `rolls`, `entries`, `tags` |
+| `particles` | `count`, `life`, `speed`, `angle` |
+| `structures` | `script`, `stage`, `tags` |
+| `biomes`, `liquids`, `rigs` | Many: start from a copy of one of the game |
+
+**Tags** matter: the game asks for them instead of asking for ids. An item with the `charm` tag can come out of any chest that gives charms, and a creature with `enemy` is hunted by the miners you hire.
+
+The next examples are parts of one mod. You can copy them as they are.
+
+### A weapon
+
+`mods/my_mod/data/items/jade_blade.json`:
+
+```json
+{
+  "id": "jade_blade",
+  "name": "items.jade_blade",
+  "description": "items.jade_blade.description",
+  "tags": ["weapon", "rare", "usable", "melee"],
   "image": "item/iron_sword.png",
   "category": "weapon",
   "rarity": "rare",
   "stack": 1,
-  "held_scale": 1.6,
+  "held_scale": 1.5,
   "tool": "sword",
   "mining_speed": 0.4,
   "damage": 4,
@@ -109,56 +127,149 @@ Example item (`mods/my_mod/data/items/ruby_blade.json`):
   "attack_cooldown": 0.35,
   "swing_time": 0.18,
   "attack": {
-    "reach": 2.9,
-    "cone": 45,
-    "slash": "particle/slash.png",
+    "reach": 3.2,
+    "cone": 50,
+    "slash": "particle/long_slash.png",
     "slash_angle": 0,
     "slash_life": 0.16
   },
-  "sounds": { "swing": "swing", "hit": "hit", "pickup": "pickup" }
+  "sounds": {"swing": "swing", "hit": "hit", "pickup": "pickup"}
 }
 ```
 
-Add its text under `data/languages/en.json` (and any other language code you want, like `es.json`):
+Its texts go in the languages. `mods/my_mod/data/languages/en.json`:
 
 ```json
 {
-  "items": {
-    "ruby_blade": "Ruby Blade",
-    "ruby_blade.description": "A heavy blade cut from cave ruby."
-  }
+  "items.jade_blade": "Jade Blade",
+  "items.jade_blade.description": "Cut from a single stone.",
+  "items.jade": "Jade",
+  "blocks.jade_ore": "Jade ore",
+  "items.charm_jade": "Jade Charm",
+  "items.charm_jade.description": "You mine {percent}% faster."
 }
 ```
 
-`en.json` is loaded first as a fallback, then the active language file overrides any matching keys.
+### An ore
 
-## Patching existing JSON
+The block says where it appears, with `veins`. `mods/my_mod/data/blocks/jade_ore.json`:
 
-If you want to add something to an existing definition without copying the whole file, put a partial JSON under `data/patches/<kind>/<id>.json`.
+```json
+{
+  "id": "jade_ore",
+  "name": "blocks.jade_ore",
+  "tags": ["ore", "gem"],
+  "image": "block/stone.png",
+  "overlay": "block/emerald.png",
+  "flip": "none",
+  "solid": true,
+  "breakable": true,
+  "mine_time": 0.6,
+  "drops": {"item": "jade", "count": [1, 2], "bonus_chance": 0, "bonus_count": [1, 1]},
+  "particle_color": [90, 200, 140],
+  "break_particles": ["gem_shards", "debris"],
+  "mine_particles": "mining_chips",
+  "mine_particle_interval": 0.07,
+  "veins": {
+    "per_1000_exposed": 6,
+    "size": [2, 5],
+    "depth": [0, 1000],
+    "max_depth": 2,
+    "replace": ["stone"]
+  },
+  "sounds": {"step": "step_stone", "mine": "mine_ore", "break": "break_gem"}
+}
+```
 
-Merge rules:
+`depth` is in blocks from the surface, and `replace` says which blocks the ore takes the place of: each biome has its own stone.
 
-- Objects are merged recursively.
-- Lists are appended to the existing list.
-- Strings, numbers, and booleans replace the existing value.
+What it drops is an item. `mods/my_mod/data/items/jade.json`:
 
-For example, adding a weapon to the cave merchant (`data/patches/entities/seller.json`):
+```json
+{
+  "id": "jade",
+  "name": "items.jade",
+  "tags": ["ore", "sellable", "gem"],
+  "category": "ore",
+  "image": ["block/stone.png", "block/emerald.png", "block/block_outline.png"],
+  "stack": 999,
+  "particle_color": [90, 200, 140],
+  "sounds": {"pickup": "pickup_gem"}
+}
+```
+
+### A charm, with numbers in its description
+
+`mods/my_mod/data/items/charm_jade.json`:
+
+```json
+{
+  "id": "charm_jade",
+  "name": "items.charm_jade",
+  "description": "items.charm_jade.description",
+  "tags": ["charm", "rare", "mining"],
+  "category": "charm",
+  "rarity": "rare",
+  "image": "item/charm/pick.png",
+  "stack": 1,
+  "held_scale": 1.15,
+  "particle_color": [90, 200, 140],
+  "charm": {"mining_speed": 1.25},
+  "script": "charm",
+  "sounds": {"pickup": "pickup_gem"},
+  "desc_vars": {"percent": ["pct", "charm.mining_speed"]},
+  "tooltip_stats": [
+    ["held.mod.mining_speed", {"percent": ["pct", "charm.mining_speed"]}]
+  ]
+}
+```
+
+`desc_vars` fills the `{names}` of the description, and `tooltip_stats` adds lines to the tooltip: the key of a text and its values. A value is one of these:
+
+| Value | Result |
+|---|---|
+| `"charm.mining_speed"` | The number at that path of the same file |
+| `["pct", path]` | How much more than 1 it is, as a percentage: 1.25 → 25 |
+| `["chance_pct", path]` | A chance as a percentage: 0.1 → 10 |
+| `["keys", "charm_activate"]` | The keys of an action |
+
+### Creatures
+
+Copy a creature from [data/entities/](data/entities) and change it: `health`, `damage`, `size`, `image`, `light`, its `sounds`, and its `ai`. `class` and `script` choose how it moves, and have to go together as in the file you copied. `spawn` says how many there are, how far and how deep they appear. A creature that only appears in some biomes names them in `spawn.biomes`, like [red_mushroom.json](data/entities/red_mushroom.json).
+
+### Potions
+
+A potion is two files: an item with `"script": "potion"` and `"effect": "<id>"`, and the effect in `data/potion_effects/`. See [potion_rage.json](data/items/potion_rage.json) and [rage.json](data/potion_effects/rage.json).
+
+- `color` tints the bottle and the particles of whoever drinks it.
+- `duration` is in seconds; 0 is for effects that happen at once.
+- `modifiers` multiply what the player has, such as `mining_speed`, `run_speed`, `jump_height`, `crit_chance`, `light_radius` or `damage_taken`. In the description, `{percent}` is the biggest one.
+
+## Patching the game
+
+To change something without copying its whole file, put only what changes in `data/patches/<kind>/<id>.json`:
+
+- An object changes only the keys that you write.
+- A **list is added** after the one that's there.
+- Any other value takes the place of the old one.
+
+A patch can't remove things or shorten a list. For that, replace the whole file with one of yours in `data/<kind>/`. Prefer patches when you can: several mods can patch the same file, but only one can replace it.
+
+The merchant buys what `trade.buys` says and sells what `trade.stock` says. `mods/my_mod/data/patches/entities/seller.json`:
 
 ```json
 {
   "trade": {
+    "buys": {
+      "jade": {"price": 1, "lot": 8}
+    },
     "stock": {
       "cave": {
         "random": [
           {
             "weight": 2,
             "offers": [
-              {
-                "item": "bloody_dagger",
-                "count": 1,
-                "price": [14, 20],
-                "max": 1
-              }
+              {"item": "jade_blade", "count": 1, "price": [14, 18], "max": 1}
             ]
           }
         ]
@@ -168,170 +279,96 @@ For example, adding a weapon to the cave merchant (`data/patches/entities/seller
 }
 ```
 
-What the merchant buys from you, and for how much, is one table in the same file, `trade.buys`: `{item id: {"price": coins, "lot": how many for that price}}`. To make your mod's ore sellable, patch it in:
+`lot` is how many of them he wants for that price. A pair of numbers, such as `[14, 18]`, is a value between the two, chosen every time.
+
+Chests work the same way. `mods/my_mod/data/patches/loot/chest.json`:
 
 ```json
 {
-  "trade": {
-    "buys": {
-      "my_ore": {"price": 1, "lot": 8}
-    }
+  "entries": [
+    {"item": "jade", "weight": 8, "count": [1, 3]}
+  ]
+}
+```
+
+**Order:** mods change the game in alphabetical order of their ids. If two of them change the same value, the last one wins.
+
+## Images
+
+Put them in `assets/images/`, and name them in the JSON by their path from there: `assets/images/item/jade_blade.png` is `"image": "item/jade_blade.png"`. An image with the same path as one of the game takes its place, so a texture pack only needs images.
+
+- Blocks are 16 × 16 pixels, and items 8 × 8. Creatures can be any size.
+- A list of images draws one over another, as in the jade above.
+
+## Sounds
+
+Put the files in `assets/sounds/`, and describe them in `data/sounds/<any name>.json`:
+
+```json
+{
+  "jade_swing": {
+    "files": ["my_mod/swing_1.ogg", "my_mod/swing_2.ogg"],
+    "volume": 0.4,
+    "pitch": 1.1,
+    "cooldown": 0.05,
+    "max_instances": 2
   }
 }
 ```
 
-## Scripts
+Then use the name in any `sounds`: `"sounds": {"swing": "jade_swing"}`. With several files, one is chosen every time. Using the name of a sound of the game replaces it. The sounds of the game are in [data/sounds/](data/sounds).
 
-Every content JSON can point to one or more Python scripts via `"script"`:
+## Languages
 
-```json
-"script": "bloody_dagger"
-```
+Texts go in `data/languages/<code>.json`. English is used for whatever a language doesn't have, so always write `en.json`.
 
-or a list to combine base scripts with your own:
-
-```json
-"script": ["throwable", "bloody_dagger"]
-```
-
-Script paths are relative to `src/<kind>/`. The loader checks your mod's `src/` first, then falls back to the base game's `src/`. So `["throwable", "bloody_dagger"]` on an item uses the base game's `throwable` script plus your `mods/bloody_dagger/src/items/bloody_dagger.py`.
-
-If you want to see how any vanilla item, block, liquid, structure, or enemy works, check the base scripts under `src/items/`, `src/blocks/`, `src/liquids/`, `src/entities/`, and `src/world/` in the [modding reference repo](https://github.com/lullaby6/mining-gems-modding).
-
-### Definition hooks (attached via `"script"` in JSON)
-
-- **Items**:
-  - `on_image(item, surface)` -> return a modified image (e.g. using `art.tint_surface(surface, (220, 34, 34), 0.8)`). Don't import pygame in mods: draw with the engine's `engine.gfx` facade (`gfx.new`, `gfx.rect`, `gfx.scale`, `gfx.flip`...), so mods keep working if the engine changes backend.
-  - `on_hit(item, attacker, target, damage, crit)` -> runs when a melee hit lands.
-  - `on_use(item, player)` / `on_primary(item, player)` / `on_select(item, player, slot)` / `trajectory_spec(item, player)`.
-  - `on_hotkey(item, player, slot)`: called when the key of the item's `"hotkey"` action is pressed (the map uses `"hotkey": "map"`, M). `slot` is its hotbar slot, or `None` if it's in the main inventory. The action needs a key in `config.json > controls` (add it to `rebindable` to show it in Options).
-  - `on_charm_update(item, player, dt)` / `on_charm_damaged(item, player, amount)` / `charm_overlay(item, player)`.
-  - `on_charm_activate(item, player)`: the charm key (`charm_activate`, C by default) was pressed; every equipped charm gets it (the Dashmaster dashes).
-  - `on_charm_event(item, player, event)`: something happened to the player that a charm may react to; today `'pogo'` (the Dashmaster gives the midair dash back).
-  - `desc_values(item)` / `tooltip_stats(item)` -> dynamic tooltip placeholders or extra stat lines (or use declarative `"desc_vars"` and `"tooltip_stats"` directly in item JSON).
-- **Entities & projectiles**:
-  - `on_image(entity_def, surface)` -> modify the entity sprite in code.
-  - `on_hit(entity_def, projectile, target, damage, crit)` -> runs when an `Arrow` projectile hits a target.
-- **Blocks**:
-  - `on_tick`, `on_mined`, `on_placed`, `on_overlap`, `on_ceiling_hit`, `on_land_hit`, `on_land_damage`, `mine_rate`.
-  - `on_interact(block, player, tx, ty)` -> right click on the block within reach (return `True` to consume the click). In LAN a client's click is sent to the host (`block_interact`), which runs the hook with the remote player; change tiles with `world.set` so the change is broadcast. See `src/blocks/waystone.py`.
-  - `on_travel(block, player, tx, ty)` -> used by the waystone travel map: teleport `player` next to this block (return `False` if there is no room).
-- **Structures** (`data/structures/`, scripts in `src/world/`):
-  - `place(d, ctx, rng, count)` -> carve the structure into the biome arrays and return the placed instances; `shift(d, item, offset)` and `spawn_tile(d, world, liquids, item)`.
-  - `on_tick(d, scene, dt)` -> runs every frame during play, on the host only (a structure that keeps creatures or state, like the goblin settlements' hives). Keep that state in `scene.structure_runtime[d.id]`.
-  - `on_save(d, scene)` -> return JSON data to store with the save; on load it comes back in `scene.structure_saves[d.id]`. See `src/world/goblin_settlement.py` and `src/entities/goblin.py`.
-- **Liquids**:
-  - `on_entity_touch(liquid, entity, dt)`, `on_item_touch(liquid, drop)`, `on_wet_block(liquid, world, tx, ty, block)`, `on_contact(liquid, liquids, tx, ty, ox, oy, other)`.
-- **Potion effects** (`data/potion_effects/`, scripts in `src/potion_effects/`):
-  - `on_effect_damaged(effect, player, amount)` -> the player who has the effect took damage (see `src/potion_effects/thorns.py`).
-  - `on_effect_land(effect, player, height)` -> the player landed after falling `height` blocks (see `src/potion_effects/bounce.py`).
-  - `on_effect_update(effect, player, dt)` -> every frame while the player has the effect (see `src/potion_effects/poison.py`).
-  - `on_status_tick(effect, creature, dt)` -> a creature that isn't the player got the effect from `src.effects.inflict(target, effect_id, scene)` (a projectile's `hit.effect`): it runs as a status every `status.interval` seconds, tinted with the effect's `tint`.
-
-### Global event hooks (`src/mod.py` + `src.hooks`)
-
-If your mod needs to react to anything in the game — kills, damage, stats, loot rolls, shop trades, world generation, bosses, or custom UI tooltips — add `mods/<your_mod>/src/mod.py` with `on_load(mod)` (and optional `on_unload(mod)`) and subscribe to generic hooks via `src.hooks`:
-
-```python
-from src import hooks
-
-def _on_player_kill(player, victim, scene):
-    if 'enemy' in victim.tags and player.has_charm('charm_greed'):
-        scene.add_drop('coin', victim.center_x, victim.center_y)
-
-def _on_before_damage(ctx, victim):
-    # ctx = {'amount', 'source_x', 'knockback', 'crit', 'attacker', 'cancel'}
-    return ctx
-
-def on_load(mod):
-    hooks.on('player_kill', _on_player_kill)
-    hooks.on('before_damage', _on_before_damage, priority=10)
-```
-
-All registered listeners are cleared automatically when switching worlds or returning to the menu.
-
-Available global hooks:
-
-- **World & scene**: `world_generated(world, seed)` (always on the main thread, even when the world was generated on a worker thread while the screen faded out; structure scripts, `place` / `shift`, can run on that thread, so they should only work on the arrays they're given; only the biomes near the players are generated at first, the rest later: see `biome_loaded`), `biome_loaded(scene, world, index, biome)` (a biome was generated and put in the world when a player got near it, or came back; `index` in `world.biomes`), `biome_unloaded(scene, world, index, biome)` (every player left it: its rows hold filler until it loads again), `game_start(scene)`, `game_update(scene, dt)`, `entity_spawned(scene, entity)`, `lan_chat(scene, pid, name, text)`, `lan_ping(scene, pid, x, y)` (a co-op pin, world point)
-- **Blocks**: `block_mined(scene, block, tx, ty, player)`, `block_placed(scene, block, tx, ty, player)`
-- **Combat & entities**: `before_damage(ctx, victim)` _(modify)_, `after_damage(victim, amount, source_x, crit)`, `entity_killed(victim, scene)`, `melee_hit(attacker, item, target, amount, crit)`, `projectile_hit(proj, target, amount, crit)`, `player_parry(player, attacker, scene)` (experimental melee parry: a swing toward an enemy cancelled its blow), `projectile_parried(attacker, projectile, scene)` (a player's swing knocked an enemy arrow away)
-- **Player**: `player_update(player, dt)`, `player_jump(player)`, `player_land(player, height)`, `player_pogo(player)`, `player_hurt(player, amount)`, `player_kill(player, victim, scene)`, `player_death(player)`, `player_revived(player, reviver)`, `player_pickup(player, item_id, count)`, `player_stat(value, player, stat)` _(modify: `'damage'`, `'mining_speed'`, `'crit_chance'`, `'invulnerability'`, `'knockback_stun'`, `'recoil'`)_
-- **Loot & economy**: `loot_rolled(items, table, depth)` _(modify)_, `shop_stock(offers, seller)` _(modify)_, `shop_buy(player, seller, offer)`, `shop_sell(player, seller, item_id, count, earned)`
-- **Bosses & temples**: `boss_start(scene, boss, biome)`, `boss_defeated(scene, boss, biome)`, `temple_start(scene, raid)`, `temple_cleared(scene, raid)`
-- **Tooltips**: `item_desc_values(vals, item)` _(modify)_, `item_tooltip(lines, item)` _(modify)_
-
-### Declarative tooltips in item JSON
-
-Items and charms do not need Python just to show numbers in their description or stat lines. Add `"desc_vars"` and `"tooltip_stats"` directly to the item JSON:
-
-```json
-"desc_vars": {
-    "percent": ["chance_pct", "charm.greed.chance"]
-},
-"tooltip_stats": [
-    ["held.charm_greed", {"percent": ["chance_pct", "charm.greed.chance"]}]
-]
-```
-
-Supported value specs: a dot-path string (e.g. `"charm.max_health"`), `["pct", path]` (`round((v - 1) * 100)`), `["chance_pct", path]` (`v * 100`), or `["keys", action1, ...]`.
-
-### Potion effects
-
-A potion is an item with `"effect": "<id>"` and `"script": "potion"`; its bottle is tinted with the effect's `color` (`"image": [["item/potion_content.png", "effect"], "item/potion.png"]`). The effect itself is `data/potion_effects/<id>.json`:
+To add a **new language**, the file needs a `"language"` key with its own name:
 
 ```json
 {
-  "id": "bouncy",
-  "name": "effects.bouncy",
-  "tags": ["potion", "timed"],
-  "description": "effects.bouncy.description",
-  "color": [255, 150, 200],
-  "duration": 90,
-  "grants": ["no_fall_damage"],
-  "script": "bounce",
-  "bounce": {
-    "min_height": 1.5,
-    "restitution": 0.7,
-    "max_height": 8,
-    "squash": [1.25, 0.75]
-  }
+  "language": "Polski",
+  "menu.continue": "Kontynuuj",
+  "menu.options": "Opcje"
 }
 ```
 
-- `color`: the bottle, the HUD and the particles that rise from whoever has the effect (each effect on adds its color; teammates see them too).
-- `duration` in seconds (0 = instant, like `heal`).
-- `modifiers` multiply player stats: `mining_speed`, `damage`, `run_speed`, `light_radius`, `light_intensity`, `jump_height`, `max_fall`, `crit_chance`, `damage_taken` (0.5 = every 1-damage hit has a 50% chance to be ignored).
-- `grants`: `no_fall_damage`, `no_drown`.
-- `immune`: tags of what can't hurt (`["hot"]` = lava and any liquid tagged `hot`).
-- Anything else goes in a script with the effect hooks above. `{percent}` in the description is the first modifier as a percentage.
+It shows up in Options → Language after restarting the game. [mods/polish_lang/](mods/polish_lang) is a complete example, with every text of the game. To make your own:
 
-### Status effects on creatures
+1. Copy that folder, change its name, and edit `mod.json`.
+2. Copy [data/languages/en.json](data/languages/en.json) over the texts, with the code of your language as its name (`cs.json`, `tr.json`...).
+3. Add `"language"` and translate. Leave the `{names}` between braces as they are: the game puts a value there.
 
-Any `Living` creature supports timed statuses with `add_status`:
+The pixel font has the letters of western Europe and Cyrillic. The game builds other Latin letters with accents, such as `ł`, `ğ` or `ő`. Languages with another alphabet may show `?`.
 
-```python
-def _tick(target, st, dt):
-    prev_inv = target.invulnerable
-    target.damage(1, ignore_invulnerability=True)
-    target.invulnerable = prev_inv
+## Behaviours
 
-def on_hit(item, attacker, target, damage, crit):
-    if hasattr(target, 'add_status'):
-        target.add_status('bleed', 4.0, speed_mult=0.72, interval=1.0, on_tick=_tick)
-```
+`script` names what something does, and it can be a list to combine several: `"script": ["placeable", "throwable"]`. Each one reads its own keys, so look at a file of the game that uses it.
 
-- `speed_mult` scales movement speed while the status is active (multiple statuses multiply together).
-- `interval` and `on_tick(target, state, dt)` run periodic logic.
-- `on_end(target, state)` runs when the timer expires.
+| Kind | Scripts |
+|---|---|
+| `items` | `placeable`, `throwable`, `ranged`, `boomerang`, `potion`, `charm`, `grappling_hook`, `map`, `whistle`, `waystone`, `hearth` |
+| `blocks` | `bouncy`, `slow`, `spike`, `prick`, `fast_break`, `unstable_drop`, `arrow_trap`, `wake`, `waystone`, `temple_chest` |
+| `liquids` | `burn`, `contact`, `cure`, `wash` |
+| `potion_effects` | `bounce`, `poison`, `burning`, `thorns` |
 
-## Assets and sounds
+Weapons don't need one: `attack` and `damage` are enough. Creatures and structures use the script of the one you copied.
 
-- Put PNGs in `assets/images/` using the same relative path you reference in JSON (for example `assets/images/item/my_sword.png` -> `"image": "item/my_sword.png"`). Matching a vanilla path overrides the vanilla sprite.
-- Put audio files in `assets/sounds/` and register sound keys in `data/sounds/<name>.json`.
+## Testing and fixing mistakes
 
-## Example mods
+- When a world opens, the game checks its mods: missing keys, values of the wrong type, and names of things that don't exist. If something is wrong it goes back to the menu and says where, for example `items/jade_blade: "damage" is a text, not a number`.
+- A mod whose files can't be read shows up as incompatible, with the reason, in the Mods screen.
+- After changing your files, go back to the main menu and open the world again. There's no need to restart, except for languages.
+- An image that isn't found is drawn as a flat color.
+- To try something quickly, use `/spawn` and `/structure` in the chat of a multiplayer game that you host.
 
-- `mods/bloody_dagger/`: adds the Bloody Dagger by reusing `item/dagger.png` with a red tint in Python, adds a chance to inflict bleeding (extra blood particles, slow, and damage over time) on melee and thrown hits, and patches the cave seller so you can buy it in a run.
-- `mods/greed_charm/`: adds a custom-sprited charm (`assets/images/item/charms/greed.png`) using `src/mod.py` + the generic `player_kill` hook (`hooks.on('player_kill', ...)`) and declarative `desc_vars` / `tooltip_stats` in JSON so enemies defeated by a player wearing the charm have a small chance to drop an extra coin.
-- `mods/signal_flare/`: adds the Signal Flare, a throwable that sticks where it lands and lights up the cave. Its entity (`src/entities/signal_flare.py`) is a `Sprite` built directly on the engine API (own flight, block collision, `light`, particles, `draw_hires`), reuses the base `throwable` script for aiming and multiplayer, and adds its own particle preset in `data/particles/`. See [ENGINE.md](ENGINE.md).
-- `mods/polish_lang/`: a pure language-pack mod that adds full Polish (`Polski`) translations to **Options -> Language**.
+## Multiplayer
+
+Everyone plays with the mods of the host. Whoever joins without them is asked to download them; the copies stay in `lan_mods/`, and the Mods screen can install or delete them. Mods have no code, so downloading them doesn't run anything. Languages aren't shared: each player has their own.
+
+A dedicated server uses the mods of its world. To choose others, start it with `-mods my_mod,another_mod`, or with `-mods none`.
+
+## What a mod can't do
+
+- **Run code.** Mods of the old Python version of the game that have a `src/` folder don't work here. The ones that only have `data/` and `assets/` can be adapted by changing `game_version`.
+- Change the settings of the game (`data/config.json`) or its interface (`data/ui/`).
+- Add a behaviour that doesn't exist.

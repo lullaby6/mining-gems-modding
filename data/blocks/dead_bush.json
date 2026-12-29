@@ -1,0 +1,26 @@
+{
+    "id": "dead_bush",
+    "name": "blocks.dead_bush",
+    "tags": ["plant", "trample", "decoration"],
+    "image": "block/dead_bush.png",
+    "solid": false,
+    "breakable": true,
+    "breaks_in_liquid": true,
+    "mine_time": 0.05,
+    "particle_color": [130, 95, 55],
+    "break_particles": ["leaves"],
+    "mine_particles": "mining_chips",
+    "mine_particle_interval": 0.07,
+    "needs_support": "below",
+    "decoration": {
+        "biomes": ["desert"],
+        "spawn": "floor",
+        "rng_salt": 907,
+        "per_1000": 70,
+        "size": [1, 1],
+        "min_depth": 2,
+        "on": ["sand", "sandstone", "dirt"]
+    },
+    "sounds": {"break": "break_plant"},
+    "script": null
+}

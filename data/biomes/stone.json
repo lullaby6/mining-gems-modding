@@ -1,6 +1,8 @@
 {
     "id": "stone",
     "name": "biomes.stone",
+    "title": {"color": [226, 230, 236], "line": [138, 146, 160]},
+    "crumbles": {"interval": [1.5, 5], "attempts": 12, "max_height": 16, "particles": "pebble", "dust": "pebble_dust", "land": "pebble_dust", "sound": "pebble"},
     "tags": [
         "cave",
         "tier_1"
@@ -41,6 +43,14 @@
         ]
     },
     "boss": "giant_wall_spider",
+    "arena_wall": {
+        "rng_salt": 613,
+        "patches": [
+            {"block": "dirt", "per_1000_tiles": 10, "radius": [1.2, 2.4], "blobs": [2, 4], "spread": 2.2},
+            {"block": "gravel", "per_1000_tiles": 6, "radius": [1, 2], "blobs": [2, 4], "spread": 2.2},
+            {"block": "andesite", "per_1000_tiles": 6, "radius": [1, 2.2], "blobs": [2, 4], "spread": 2.2}
+        ]
+    },
     "fog": {
         "color": [
             72,

@@ -1,0 +1,17 @@
+{
+    "id": "leaves",
+    "tags": ["block"],
+    "cut": [[2, 1], [2, 2], [3, 2]],
+    "variants": 3,
+    "colors": "block",
+    "count": 9,
+    "speed": [15, 60],
+    "angle": [190, 350],
+    "rotation": [0, 360],
+    "spin": [-260, 260],
+    "gravity": 45,
+    "drag": 2.2,
+    "life": [0.7, 1.5],
+    "shrink": false,
+    "spread": 6
+}

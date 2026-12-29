@@ -1,0 +1,27 @@
+{
+    "id": "red_spore_shot",
+    "class": "WebShot",
+    "script": "web_shot",
+    "name": "entities.red_spore_shot",
+    "tags": ["projectile", "no_flip", "deflectable"],
+    "size": [6, 6],
+    "z": 6,
+    "radius": 4,
+    "color": [240, 74, 52],
+    "outline": [98, 18, 16],
+    "gravity_scale": 0.0,
+    "max_fall": 1000,
+    "life": 6,
+    "hit_tags": ["enemy", "ally"],
+    "light": {"radius": 22, "color": [255, 96, 70], "intensity": 0.3},
+    "trail": {"particles": "red_spore_trail", "interval": 0.1},
+    "hit": {
+        "particles": "red_spore_pop",
+        "sound": "poison_splat",
+        "damage": 1,
+        "parried_damage": 3,
+        "effect": "",
+        "parried_effect": ""
+    },
+    "ignore_tags": ["mushroom"]
+}

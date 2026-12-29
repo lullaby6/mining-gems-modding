@@ -1,0 +1,41 @@
+{
+    "id": "charm_gills",
+    "name": "items.charm_gills",
+    "description": "items.charm_gills.description",
+    "tags": [
+        "charm",
+        "rare",
+        "mobility"
+    ],
+    "category": "charm",
+    "rarity": "rare",
+    "image": "item/charm/gills.png",
+    "stack": 1,
+    "held_scale": 1.15,
+    "particle_color": [
+        127,
+        216,
+        238
+    ],
+    "charm": {
+        "grants": [
+            "no_drown"
+        ],
+        "swim_speed": 1.3,
+        "aura": {
+            "particles": "charm_gills",
+            "interval": 0.25,
+            "in_liquid": true
+        }
+    },
+    "sounds": {
+        "pickup": "pickup_gem"
+    },
+    "script": "charm",
+    "desc_vars": {
+        "percent": [
+            "pct",
+            "charm.swim_speed"
+        ]
+    }
+}

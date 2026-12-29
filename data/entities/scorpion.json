@@ -6,6 +6,7 @@
     "tags": ["enemy", "no_flip", "crawler"],
 
     "image": "entity/scorpion.png",
+    "rig": "scorpion",
     "image_offset": [-3, -5],
     "size": [10, 10],
     "corner_radius": 1,

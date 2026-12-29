@@ -1,6 +1,7 @@
 {
     "id": "desert",
     "name": "biomes.desert",
+    "title": {"color": [255, 230, 160], "line": [222, 168, 74]},
     "tags": [
         "cave",
         "tier_1"
@@ -40,7 +41,14 @@
             5
         ]
     },
-    "boss": "giant_wall_spider",
+    "boss": "giant_worm",
+    "arena_wall": {
+        "rng_salt": 613,
+        "patches": [
+            {"block": "sand", "per_1000_tiles": 12, "radius": [1.2, 2.6], "blobs": [2, 4], "spread": 2.2},
+            {"block": "dirt", "per_1000_tiles": 5, "radius": [1, 2], "blobs": [2, 4], "spread": 2.2}
+        ]
+    },
     "fog": {
         "color": [
             112,
@@ -49,5 +57,39 @@
         ]
     },
     "seal": 8,
-    "block_swap": {"stone_brick": "sandstone_brick", "arena_brick": "sandstone_arena_brick"}
+    "block_swap": {"stone_brick": "sandstone_brick", "arena_brick": "sandstone_arena_brick"},
+    "patches": [
+        {
+            "block": "sand",
+            "layer": "front",
+            "per_1000_tiles": 0.4,
+            "radius": [2.0, 4.0],
+            "blobs": [3, 7],
+            "spread": 3.0
+        },
+        {
+            "block": "dirt",
+            "layer": "front",
+            "per_1000_tiles": 0.3,
+            "radius": [2.0, 4.0],
+            "blobs": [3, 7],
+            "spread": 3.0
+        },
+        {
+            "block": "sand",
+            "layer": "back",
+            "per_1000_tiles": 0.4,
+            "radius": [2.0, 4.0],
+            "blobs": [3, 7],
+            "spread": 3.0
+        },
+        {
+            "block": "dirt",
+            "layer": "back",
+            "per_1000_tiles": 0.3,
+            "radius": [2.0, 4.0],
+            "blobs": [3, 7],
+            "spread": 3.0
+        }
+    ]
 }

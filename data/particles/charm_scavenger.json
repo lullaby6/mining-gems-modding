@@ -1,0 +1,1 @@
+{"id": "charm_scavenger", "tags": ["charm"], "count": 12, "shape": "square", "size": [1, 2], "colors": [[255, 170, 170], [214, 64, 70], [130, 226, 110]], "speed": [20, 60], "angle": [50, 130], "gravity": -50, "drag": 2, "life": [0.5, 0.9], "shrink": true, "fade": true, "spread": 6}

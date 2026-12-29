@@ -1,0 +1,44 @@
+{
+    "id": "charm_pick",
+    "name": "items.charm_pick",
+    "description": "items.charm_pick.description",
+    "tags": [
+        "charm",
+        "rare",
+        "mining"
+    ],
+    "category": "charm",
+    "rarity": "rare",
+    "image": "item/charm/pick.png",
+    "stack": 1,
+    "held_scale": 1.15,
+    "particle_color": [
+        181,
+        124,
+        72
+    ],
+    "charm": {
+        "mining_speed": 1.5
+    },
+    "sounds": {
+        "pickup": "pickup_gem"
+    },
+    "script": "charm",
+    "desc_vars": {
+        "percent": [
+            "pct",
+            "charm.mining_speed"
+        ]
+    },
+    "tooltip_stats": [
+        [
+            "held.mod.mining_speed",
+            {
+                "percent": [
+                    "pct",
+                    "charm.mining_speed"
+                ]
+            }
+        ]
+    ]
+}

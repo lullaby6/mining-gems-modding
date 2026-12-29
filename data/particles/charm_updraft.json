@@ -1,0 +1,1 @@
+{"id": "charm_updraft", "tags": ["charm"], "count": 18, "shape": "square", "size": [1, 3], "colors": [[255, 255, 255], [214, 246, 234], [160, 220, 205]], "speed": [40, 120], "angle": [200, 340], "gravity": -20, "drag": 3, "life": [0.3, 0.6], "shrink": true, "fade": true, "spread": 6}

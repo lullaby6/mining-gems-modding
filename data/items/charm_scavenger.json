@@ -1,0 +1,44 @@
+{
+    "id": "charm_scavenger",
+    "name": "items.charm_scavenger",
+    "description": "items.charm_scavenger.description",
+    "tags": [
+        "charm",
+        "epic",
+        "health"
+    ],
+    "category": "charm",
+    "rarity": "epic",
+    "image": "item/charm/scavenger.png",
+    "stack": 1,
+    "held_scale": 1.15,
+    "particle_color": [
+        190,
+        60,
+        64
+    ],
+    "charm": {
+        "scavenger": {
+            "kills": 10,
+            "amount": 1,
+            "number_color": [
+                120,
+                230,
+                110
+            ],
+            "particles": "charm_scavenger",
+            "sound": "charm_scavenger"
+        }
+    },
+    "sounds": {
+        "pickup": "pickup_gem"
+    },
+    "script": [
+        "charm",
+        "charms/scavenger"
+    ],
+    "desc_vars": {
+        "kills": "charm.scavenger.kills",
+        "amount": "charm.scavenger.amount"
+    }
+}

@@ -1,0 +1,29 @@
+{
+    "id": "scorpion",
+    "tags": [],
+    "rate": 18,
+    "follow": 24,
+    "jump": 40,
+    "spring": {"pull": 420, "damp": 17, "most": 0.3},
+    "kick": 2,
+    "kick_lean": 10,
+    "kick_time": 0.2,
+    "hit_squash": 3,
+    "poses": {
+        "idle": {},
+        "walk": {},
+        "windup": {"body": [-1, 0], "parts": {"tail": [-1, -1, -28], "claw_up": [0, 0, -22], "claw_low": [0, 0, 18]}},
+        "strike": {"body": [2, 0], "parts": {"tail": [3, 1, 48], "claw_up": [1, 0, 14]}, "rate": 45, "snap": 2},
+        "dead": {"parts": {"tail": [0, 2, -60], "leg_1": [1, 0, -45], "leg_3": [-1, 0, 45]}}
+    },
+    "parts": {
+        "tail": {"on": "body", "box": [1, 4, 7, 7], "joint": [3, 11], "z": 1, "keep": false, "wave": {"speed": 0.45, "angle": 6, "moving": 2}},
+        "leg_1": {"box": [1, 13, 3, 3], "phase": 0, "joint": [4, 13]},
+        "leg_2": {"box": [4, 13, 3, 3], "phase": 0.5, "joint": [6, 13]},
+        "leg_3": {"box": [7, 13, 3, 3], "phase": 0.2, "joint": [8, 13]},
+        "claw_up": {"on": "body", "box": [10, 6, 6, 4], "joint": [10, 10], "wave": {"speed": 0.6, "angle": 6}},
+        "claw_low": {"on": "body", "box": [11, 12, 5, 4], "joint": [11, 13], "wave": {"speed": 0.6, "phase": 0.5, "angle": 6}}
+    },
+    "gait": {"from": 3, "full": 35, "stride": 5, "length": 1.2, "lift": 1.5, "swing": 16},
+    "breath": {"speed": 0.5, "pixels": 0, "size": 0.02}
+}

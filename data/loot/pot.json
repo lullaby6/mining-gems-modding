@@ -2,6 +2,7 @@
     "id": "pot",
     "tags": ["container"],
     "rolls": [1, 3],
+    "never_empty": true,
     "entries": [
         {"empty": true, "weight": 45},
         {"item": "coal", "weight": 30, "count": [1, 4]},
@@ -27,6 +28,8 @@
         {"item": "potion_water_breathing", "weight": 0.15, "count": [1, 1]},
         {"item": "potion_jump_boost", "weight": 0.15, "count": [1, 1]},
         {"item": "potion_rage", "weight": 0.15, "count": [1, 1]},
+        {"item": "potion_frenzy", "weight": 0.15, "count": [1, 1]},
+        {"item": "potion_invulnerability", "weight": 0.05, "count": [1, 1]},
         {"item": "potion_thorns", "weight": 0.15, "count": [1, 1]},
         {"item": "potion_bouncy", "weight": 0.15, "count": [1, 1]},
         {"item": "coin", "weight": 3, "count": [1, 1], "max": 1}

@@ -1,0 +1,47 @@
+{
+    "id": "charm_fever",
+    "name": "items.charm_fever",
+    "description": "items.charm_fever.description",
+    "tags": [
+        "charm",
+        "epic",
+        "mining"
+    ],
+    "category": "charm",
+    "rarity": "epic",
+    "image": "item/charm/fever.png",
+    "stack": 1,
+    "held_scale": 1.15,
+    "particle_color": [
+        246,
+        196,
+        60
+    ],
+    "charm": {
+        "fever": {
+            "tags": [
+                "ore"
+            ],
+            "each": 0.2,
+            "max": 5,
+            "time": 5,
+            "particles": "charm_fever",
+            "sound": "charm_fever"
+        }
+    },
+    "sounds": {
+        "pickup": "pickup_gem"
+    },
+    "script": [
+        "charm",
+        "charms/fever"
+    ],
+    "desc_vars": {
+        "percent": [
+            "chance_pct",
+            "charm.fever.each"
+        ],
+        "time": "charm.fever.time",
+        "times": "charm.fever.max"
+    }
+}

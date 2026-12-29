@@ -1,0 +1,16 @@
+{
+    "id": "giant_plant_bite",
+    "tags": ["creature"],
+    "count": 18,
+    "shape": "square",
+    "size": [1, 2.5],
+    "colors": [[200, 30, 36], [142, 16, 22], [240, 236, 230], [98, 124, 40]],
+    "speed": [60, 160],
+    "angle": [0, 360],
+    "gravity": 260,
+    "drag": 0.9,
+    "life": [0.25, 0.5],
+    "shrink": false,
+    "fade": true,
+    "spread": 5
+}

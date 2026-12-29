@@ -1,0 +1,33 @@
+{
+    "id": "charm_rat_king",
+    "name": "items.charm_rat_king",
+    "description": "items.charm_rat_king.description",
+    "tags": [
+        "charm",
+        "epic",
+        "combat"
+    ],
+    "category": "charm",
+    "rarity": "epic",
+    "image": "item/charm/rat_king.png",
+    "stack": 1,
+    "held_scale": 1.15,
+    "particle_color": [
+        150,
+        150,
+        160
+    ],
+    "charm": {
+        "pets": {
+            "entity": "pet_rat",
+            "count": 2
+        }
+    },
+    "sounds": {
+        "pickup": "pickup_gem"
+    },
+    "script": "charm",
+    "desc_vars": {
+        "count": "charm.pets.count"
+    }
+}

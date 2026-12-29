@@ -1,0 +1,16 @@
+{
+    "id": "waystone_portal",
+    "tags": ["sparkle", "block"],
+    "count": 6,
+    "shape": "square",
+    "size": [0.75, 1.75],
+    "colors": [[190, 90, 255], [150, 60, 230], [225, 170, 255], [120, 40, 200]],
+    "speed": [18, 56],
+    "angle": [0, 360],
+    "gravity": -70,
+    "drag": 2.4,
+    "life": [0.35, 0.7],
+    "spread": 7,
+    "shrink": true,
+    "fade": true
+}

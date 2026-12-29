@@ -10,6 +10,7 @@
         "digger"
     ],
     "image": "entity/goblin.png",
+    "rig": "goblin",
     "image_offset": [
         -4,
         -6

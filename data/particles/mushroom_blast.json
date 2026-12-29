@@ -1,0 +1,15 @@
+{
+    "id": "mushroom_blast",
+    "tags": ["fire"],
+    "count": 64,
+    "shape": "square",
+    "size": [1, 4],
+    "colors": [[255, 230, 150], [255, 170, 70], [230, 70, 50], [190, 40, 40], [245, 235, 225], [90, 74, 70]],
+    "speed": [60, 280],
+    "angle": [0, 360],
+    "gravity": 120,
+    "drag": 2.2,
+    "life": [0.35, 1.0],
+    "shrink": true,
+    "spread": 10
+}

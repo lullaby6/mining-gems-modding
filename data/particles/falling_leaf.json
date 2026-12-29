@@ -1,0 +1,16 @@
+{
+    "id": "falling_leaf",
+    "tags": ["plant"],
+    "ambient": {"rate": 16, "spawn": "cave_ceiling", "min_depth": 4, "attempts": 10, "biomes": ["lush"]},
+    "count": 1,
+    "size": [1, 1.75],
+    "colors": [[104, 158, 62], [136, 186, 78], [78, 124, 50], [176, 170, 72]],
+    "speed": [8, 20],
+    "angle": [40, 140],
+    "gravity": 9,
+    "drag": 0.3,
+    "life": [2.5, 5],
+    "shrink": false,
+    "fade": true,
+    "shape": "square"
+}

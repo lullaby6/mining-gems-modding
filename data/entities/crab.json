@@ -6,6 +6,7 @@
     "tags": ["enemy", "walker", "aquatic"],
 
     "image": "entity/crab.png",
+    "rig": "crab",
     "image_offset": [-2, -8],
     "size": [12, 7],
     "corner_radius": 1,

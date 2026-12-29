@@ -5,6 +5,7 @@
     "name": "entities.carnivorous_plant",
     "tags": ["enemy", "plant", "melee"],
     "image": "entity/carnivorous_plant.png",
+    "rig": "carnivorous_plant",
     "size": [14, 14],
     "corner_radius": 0,
     "mass": 50,
@@ -41,13 +42,16 @@
         ],
         "first_cooldown": [0.2, 0.8],
         "pose_rate": 14,
+        "min_scale": 0.2,
         "idle": {
+            "thin": 0.5,
             "speed": 0.45,
             "stretch": 0.05,
             "lean": 4
         },
         "bite": {
             "notice": 4.5,
+            "mouth": 0.3,
             "notice_lean": 8,
             "range": 2.6,
             "windup": 0.5,
@@ -60,6 +64,7 @@
             "chew": {
                 "time": 0.5,
                 "speed": 5,
+                "lean": 0.4,
                 "squash": 0.12
             },
             "cooldown": 0.9,

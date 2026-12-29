@@ -1,0 +1,26 @@
+{
+    "id": "glow_lichen_mycelium",
+    "name": "blocks.glow_lichen_stone",
+    "tags": ["natural", "plant", "light", "mycelium"],
+    "image": "block/mycelium.png",
+    "flip": "h",
+    "solid": true,
+    "breakable": true,
+    "mine_time": 0.3,
+    "particle_color": [110, 150, 120],
+    "break_particles": ["crumbs", "break_dust"],
+    "mine_particles": "mining_chips",
+    "mine_particle_interval": 0.07,
+    "sounds": {
+        "step": "step_grass",
+        "break": "break_dirt"
+    },
+    "overlay": "block/glow_lichen.png",
+    "light": {
+        "radius": 40,
+        "color": [120, 230, 170],
+        "intensity": 0.18,
+        "falloff": 1.6
+    },
+    "script": null
+}

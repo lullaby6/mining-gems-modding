@@ -1,6 +1,8 @@
 {
     "id": "deep",
     "name": "biomes.deep",
+    "title": {"color": [206, 190, 255], "line": [112, 92, 190]},
+    "crumbles": {"interval": [1.5, 5], "attempts": 12, "max_height": 16, "particles": "pebble", "dust": "pebble_dust", "land": "pebble_dust", "sound": "pebble"},
     "tags": [
         "cave",
         "tier_2"
@@ -42,6 +44,9 @@
         ]
     },
     "boss": "giant_wall_spider",
+    "arena_wall": {
+        "rng_salt": 613
+    },
     "fog": {
         "color": [
             70,

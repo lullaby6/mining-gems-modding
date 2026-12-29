@@ -1,0 +1,19 @@
+{
+    "id": "cactus",
+    "name": "blocks.cactus",
+    "tags": ["cactus", "natural"],
+    "image": "block/cactus.png",
+    "flip": "none",
+    "solid": true,
+    "see_through": true,
+    "breakable": true,
+    "mine_time": 0.3,
+    "particle_color": [86, 142, 62],
+    "break_particles": ["crumbs", "cactus_spines"],
+    "mine_particles": "mining_chips",
+    "mine_particle_interval": 0.07,
+    "needs_support": "below",
+    "sounds": {"step": "step_grass", "mine": "step_grass", "break": "break_plant"},
+    "script": "prick",
+    "prick": {"damage": 1, "knockback": [120, 110], "particles": "cactus_spines", "sound": "cactus_prick"}
+}

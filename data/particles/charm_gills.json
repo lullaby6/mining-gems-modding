@@ -1,0 +1,1 @@
+{"id": "charm_gills", "tags": ["charm"], "count": 1, "shape": "square", "size": [1, 2], "colors": [[182, 242, 244], [127, 216, 238]], "speed": [10, 22], "angle": [255, 285], "gravity": -25, "drag": 2, "life": [0.5, 0.9], "shrink": true, "fade": true, "spread": 3}

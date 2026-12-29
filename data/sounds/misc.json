@@ -1,7 +1,9 @@
 {
+    "lava_plop": {"files": ["misc/lava_plop_1.ogg", "misc/lava_plop_2.ogg"], "volume": 0.16, "range": 14, "cooldown": 0.35, "max_instances": 2},
+    "biome_enter": {"files": ["ambients/biome_enter.ogg"], "volume": 0.7, "max_instances": 1},
     "splash": {
         "files": ["misc/splash_1.ogg", "misc/splash_2.ogg", "misc/splash_3.ogg"],
-        "volume": 0.45
+        "volume": 0.55
     },
     "swim": {
         "files": ["misc/swim_1.ogg"],

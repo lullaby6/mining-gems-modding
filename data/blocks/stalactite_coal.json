@@ -10,7 +10,7 @@
     "mine_time": 0.45,
     "drops": {"item": "coal", "count": [1, 1], "bonus_chance": 0.15, "bonus_count": [2, 2]},
     "particle_color": [83, 83, 83],
-    "break_particles": "debris",
+    "break_particles": ["debris", "break_dust", "ore_sparkle"],
     "break_shake": {"intensity": 1.0, "duration": 0.07, "decay": true},
     "mine_particles": "mining_chips",
     "mine_particle_interval": 0.07,

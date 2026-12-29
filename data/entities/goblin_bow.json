@@ -10,6 +10,7 @@
         "ranged"
     ],
     "image": "entity/goblin.png",
+    "rig": "goblin",
     "image_offset": [
         -4,
         -6
@@ -161,6 +162,8 @@
         "min_rise": 2,
         "max_range": 0.85,
         "repick": 1.2,
+        "edge": 0.12,
+        "lean_speed": 0.35,
         "arrive": 0.6
     }
 }

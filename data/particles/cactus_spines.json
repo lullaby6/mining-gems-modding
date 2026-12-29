@@ -1,0 +1,14 @@
+{
+    "id": "cactus_spines",
+    "count": 9,
+    "shape": "square",
+    "size": [1, 2],
+    "colors": [[244, 238, 200], [214, 204, 150], [86, 142, 62]],
+    "speed": [50, 140],
+    "angle": [190, 350],
+    "gravity": 380,
+    "life": [0.25, 0.55],
+    "shrink": false,
+    "fade": true,
+    "spread": 5
+}

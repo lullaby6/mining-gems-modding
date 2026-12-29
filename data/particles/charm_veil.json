@@ -1,0 +1,1 @@
+{"id": "charm_veil", "tags": ["charm"], "count": 1, "shape": "square", "size": [1, 2], "colors": [[107, 74, 156], [59, 42, 98], [150, 110, 210]], "speed": [4, 14], "angle": [230, 310], "gravity": -14, "drag": 1, "life": [0.6, 1.1], "shrink": true, "fade": true, "spread": 4}

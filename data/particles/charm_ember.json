@@ -1,0 +1,1 @@
+{"id": "charm_ember", "tags": ["charm"], "count": 10, "shape": "square", "size": [1, 2.5], "colors": [[255, 240, 160], [255, 176, 60], [240, 96, 36]], "speed": [25, 80], "angle": [200, 340], "gravity": -30, "drag": 2, "life": [0.25, 0.55], "shrink": true, "fade": true, "spread": 4}

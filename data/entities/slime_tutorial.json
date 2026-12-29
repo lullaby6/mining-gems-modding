@@ -5,6 +5,7 @@
     "name": "entities.slime",
     "tags": ["enemy", "slime", "tutorial"],
     "image": "entity/slime.png",
+    "rig": "slime",
     "image_offset": [
         -1,
         -6

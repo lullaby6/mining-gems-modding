@@ -1,0 +1,1 @@
+{"id": "fire_out", "tags": ["fire"], "count": 12, "shape": "square", "size": [1, 2.5], "colors": [[230, 236, 240], [180, 190, 198], [120, 126, 134]], "speed": [10, 40], "angle": [235, 305], "gravity": -35, "drag": 1.5, "life": [0.4, 0.9], "shrink": true, "fade": true, "spread": 5}

@@ -5,6 +5,7 @@
     "name": "entities.stalactite_golem",
     "tags": ["enemy", "walker", "golem", "ranged", "heavy"],
     "image": "entity/stalactite_golem.png",
+    "rig": "stalactite_golem",
     "image_offset": [-2, -2],
     "size": [12, 13],
     "corner_radius": 1,
@@ -28,7 +29,7 @@
     "walk_particle_interval": 0.2,
     "walk_particle_min_speed": 0.5,
     "jump_particles": "land_dust",
-    "health": 10,
+    "health": 6,
     "damage": 1,
     "contact_damage": false,
     "contact_knockback": [200, 170],
@@ -94,6 +95,7 @@
         "orbit": {
             "image": "item/stalactite_golem_rock.png",
             "rocks": 6,
+            "break_count": 3,
             "radius": 13,
             "squash": 0.75,
             "offset_y": -1,
@@ -127,6 +129,7 @@
         "reload": {
             "delay": 0.5,
             "per_rock": 0.45,
+            "dust_spread": 6,
             "rise_time": 0.4,
             "rise_arc": 6,
             "shake": 1,

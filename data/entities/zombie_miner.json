@@ -5,6 +5,7 @@
     "name": "entities.zombie_miner",
     "tags": ["enemy", "walker", "undead", "digger"],
     "image": "entity/zombie_miner.png",
+    "rig": "zombie_miner",
     "image_offset": [-4, -5],
     "size": [8, 10],
     "corner_radius": 1,

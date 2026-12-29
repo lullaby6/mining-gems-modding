@@ -5,6 +5,7 @@
     "name": "entities.silverfish",
     "tags": ["enemy", "walker", "emerges"],
     "image": "entity/silverfish.png",
+    "rig": "silverfish",
     "image_offset": [-4, -10],
     "size": [12, 5],
     "corner_radius": 1,

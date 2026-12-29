@@ -1,0 +1,67 @@
+{
+    "id": "charm_meteor",
+    "name": "items.charm_meteor",
+    "description": "items.charm_meteor.description",
+    "tags": [
+        "charm",
+        "epic",
+        "combat"
+    ],
+    "category": "charm",
+    "rarity": "epic",
+    "image": "item/charm/meteor.png",
+    "stack": 1,
+    "held_scale": 1.15,
+    "particle_color": [
+        240,
+        120,
+        50
+    ],
+    "charm": {
+        "meteor": {
+            "min_height": 4,
+            "per_block": 0.5,
+            "damage": [
+                2,
+                8
+            ],
+            "radius": 3,
+            "knockback": [
+                230,
+                200
+            ],
+            "interval": 0.03,
+            "trail": "charm_meteor_trail",
+            "particles": "charm_meteor",
+            "sound": "charm_meteor",
+            "shake": {
+                "intensity": 1,
+                "duration": 0.2,
+                "decay": true
+            },
+            "crash": {
+                "intensity": 4.5,
+                "duration": 0.3,
+                "decay": true
+            },
+            "squash": [
+                1.4,
+                0.6
+            ]
+        }
+    },
+    "sounds": {
+        "pickup": "pickup_gem"
+    },
+    "script": [
+        "charm",
+        "charms/meteor"
+    ],
+    "desc_vars": {
+        "key": [
+            "keys",
+            "down"
+        ],
+        "height": "charm.meteor.min_height"
+    }
+}

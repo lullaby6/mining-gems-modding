@@ -43,6 +43,19 @@
         8,
         11
     ],
+    "level_clearance": 4,
+    "min_galleries": 3,
+    "min_shafts": 2,
+    "layout": {
+        "edge": 4,
+        "gallery_reach": 5,
+        "shrink_step": 3,
+        "shaft_inset": 3,
+        "side_tries": 5,
+        "connect_tries": 4,
+        "connect_gap": 2
+    },
+    "entrance_height": 3,
     "shaft_width": 3,
     "side_shafts": [
         2,
@@ -66,11 +79,13 @@
         "chest": "chest"
     },
     "chest": {
+        "per_floor": 1,
         "count": [
             2,
             5
         ],
-        "min_spacing": 9
+        "min_spacing": 9,
+        "far_share": 0.6
     },
     "decor": {
         "floor": {
@@ -83,7 +98,8 @@
                 5
             ]
         },
-        "cobweb": {
+        "webs": {
+            "block": "cobweb",
             "clusters": [
                 4,
                 7

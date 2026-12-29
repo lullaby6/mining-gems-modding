@@ -1,0 +1,37 @@
+{
+    "id": "charm_cat",
+    "name": "items.charm_cat",
+    "description": "items.charm_cat.description",
+    "tags": [
+        "charm",
+        "rare",
+        "mobility"
+    ],
+    "category": "charm",
+    "rarity": "rare",
+    "image": "item/charm/cat.png",
+    "stack": 1,
+    "held_scale": 1.15,
+    "particle_color": [
+        247,
+        194,
+        188
+    ],
+    "charm": {
+        "grants": [
+            "no_fall_damage"
+        ],
+        "soft_landing": {
+            "min_height": 8,
+            "particles": "charm_cat",
+            "sound": "charm_cat"
+        }
+    },
+    "sounds": {
+        "pickup": "pickup_gem"
+    },
+    "script": [
+        "charm",
+        "charms/soft_landing"
+    ]
+}

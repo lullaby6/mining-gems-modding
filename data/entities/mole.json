@@ -6,6 +6,7 @@
     "tags": ["enemy", "burrower"],
 
     "image": "entity/mole.png",
+    "rig": "mole",
     "image_offset": [-2, -8],
     "size": [12, 7],
     "corner_radius": 1,
@@ -49,7 +50,7 @@
         "avoid_tags": ["stalactite", "stalagmite"],
         "emerge_range": 1.2,
         "burst_particles": "debris",
-        "peek": {"fraction": 0.4, "when": "moving", "bob": 1, "bob_speed": 12},
+        "peek": {"fraction": 0.5, "when": "always", "bob": 1, "bob_speed": 12},
         "trail": {
             "particles": "mole_dirt",
             "move_interval": 0.12,

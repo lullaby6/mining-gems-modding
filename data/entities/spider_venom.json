@@ -1,0 +1,58 @@
+{
+    "id": "spider_venom",
+    "class": "WebShot",
+    "script": "web_shot",
+    "name": "entities.spider_venom",
+    "tags": [
+        "projectile",
+        "no_flip",
+        "deflectable"
+    ],
+    "size": [
+        6,
+        6
+    ],
+    "z": 6,
+    "radius": 4,
+    "color": [
+        236,
+        52,
+        52
+    ],
+    "outline": [
+        104,
+        10,
+        18
+    ],
+    "gravity_scale": 0.0,
+    "max_fall": 1000,
+    "life": 5,
+    "hit_tags": [
+        "enemy",
+        "ally"
+    ],
+    "light": {
+        "radius": 22,
+        "color": [
+            255,
+            80,
+            70
+        ],
+        "intensity": 0.3
+    },
+    "trail": {
+        "particles": "venom_trail",
+        "interval": 0.09
+    },
+    "hit": {
+        "particles": "venom_splash",
+        "sound": "poison_splat",
+        "damage": 1,
+        "parried_damage": 3,
+        "effect": "",
+        "parried_effect": ""
+    },
+    "ignore_tags": [
+        "spider"
+    ]
+}

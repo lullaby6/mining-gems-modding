@@ -1,0 +1,49 @@
+{
+    "id": "charm_firefly",
+    "name": "items.charm_firefly",
+    "description": "items.charm_firefly.description",
+    "tags": [
+        "charm",
+        "rare",
+        "utility"
+    ],
+    "category": "charm",
+    "rarity": "rare",
+    "image": "item/charm/firefly.png",
+    "stack": 1,
+    "held_scale": 1.15,
+    "particle_color": [
+        236,
+        236,
+        90
+    ],
+    "charm": {
+        "light_radius": 1.7,
+        "light_intensity": 1.2,
+        "aura": {
+            "particles": "charm_firefly",
+            "interval": 0.7
+        }
+    },
+    "sounds": {
+        "pickup": "pickup_gem"
+    },
+    "script": "charm",
+    "desc_vars": {
+        "percent": [
+            "pct",
+            "charm.light_radius"
+        ]
+    },
+    "tooltip_stats": [
+        [
+            "held.mod.light_radius",
+            {
+                "percent": [
+                    "pct",
+                    "charm.light_radius"
+                ]
+            }
+        ]
+    ]
+}

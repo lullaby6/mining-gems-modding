@@ -1,0 +1,14 @@
+{
+    "id": "red_spore_drip",
+    "tags": ["creature"],
+    "count": 2,
+    "shape": "square",
+    "size": [1, 2],
+    "colors": [[240, 74, 52], [190, 40, 36], [255, 150, 110]],
+    "speed": [4, 18],
+    "angle": [60, 120],
+    "gravity": 130,
+    "life": [0.4, 0.8],
+    "shrink": true,
+    "spread": 4
+}

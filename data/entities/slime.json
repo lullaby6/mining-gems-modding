@@ -6,6 +6,7 @@
     "tags": ["enemy", "slime"],
 
     "image": "entity/slime.png",
+    "rig": "slime",
     "image_offset": [-1, -6],
     "size": [14, 9],
     "corner_radius": 1,

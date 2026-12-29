@@ -1,0 +1,15 @@
+{
+    "id": "worm_goo",
+    "tags": ["death"],
+    "count": 4,
+    "shape": "square",
+    "size": [1, 2.5],
+    "colors": [[222, 176, 118], [184, 138, 92], [104, 70, 40], [170, 60, 62]],
+    "speed": [30, 110],
+    "angle": [190, 350],
+    "gravity": 420,
+    "life": [0.35, 0.75],
+    "shrink": true,
+    "fade": true,
+    "spread": 3
+}

@@ -17,7 +17,7 @@
         104,
         56
     ],
-    "break_particles": "debris",
+    "break_particles": ["splinters"],
     "mine_particles": "mining_chips",
     "mine_particle_interval": 0.07,
     "drops": {

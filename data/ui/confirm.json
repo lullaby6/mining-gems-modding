@@ -9,7 +9,10 @@
         "edit_world_mods": "mods",
         "delete_screenshot": "trash",
         "delete_lan_mod": "trash",
-        "lan_mods": "download"
+        "lan_mods": "download",
+        "install_mod": "download",
+        "missing_mods": "play",
+        "mods_broken": "mods"
     },
     "panel": {
         "padding_x": 40,

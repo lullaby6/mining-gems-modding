@@ -1,0 +1,16 @@
+{
+    "id": "giant_mushroom_burst",
+    "tags": ["death"],
+    "count": 70,
+    "shape": "square",
+    "size": [1, 4],
+    "colors": [[165, 108, 77], [122, 78, 52], [220, 190, 170], [130, 110, 98], [240, 74, 52]],
+    "speed": [50, 210],
+    "angle": [0, 360],
+    "gravity": 240,
+    "drag": 0.8,
+    "life": [0.5, 1.2],
+    "shrink": false,
+    "fade": true,
+    "spread": 18
+}

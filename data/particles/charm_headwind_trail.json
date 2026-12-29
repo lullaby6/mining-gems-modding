@@ -1,0 +1,1 @@
+{"id": "charm_headwind_trail", "tags": ["charm"], "count": 1, "shape": "square", "size": [1, 1.5], "colors": [[255, 255, 255], [214, 246, 234], [160, 220, 205]], "speed": [10, 30], "angle": [0, 360], "gravity": 0, "drag": 2, "life": [0.2, 0.4], "shrink": true, "fade": true, "spread": 3}

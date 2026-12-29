@@ -1,0 +1,145 @@
+{
+    "id": "pet_bat",
+    "class": "PetBat",
+    "script": "pet_bat",
+    "tags": [
+        "npc",
+        "pet"
+    ],
+    "immune": ["hot"],
+    "image": "entity/pet_bat.png",
+    "rig": "bat",
+    "image_offset": [
+        -4,
+        -1
+    ],
+    "size": [
+        10,
+        5
+    ],
+    "corner_radius": 1,
+    "mass": 0.5,
+    "friction": 0,
+    "gravity_scale": 0,
+    "track_radius": 4,
+    "health": 2,
+    "damage": 1,
+    "contact_knockback": [
+        110,
+        90
+    ],
+    "invulnerability": 0.3,
+    "knockback_stun": 0.3,
+    "hurt_blink": {
+        "color": [
+            255,
+            40,
+            40,
+            170
+        ],
+        "speed": 10
+    },
+    "hit_color": [
+        149,
+        110,
+        138
+    ],
+    "hit_particles": "hit",
+    "death_particles": "bat_death",
+    "sounds": {
+        "flap": "bat_flap"
+    },
+    "flap_sound_interval": [
+        4,
+        8
+    ],
+    "death_animation": {
+        "duration": 0.6,
+        "spin": 60,
+        "hop": 60,
+        "flash": [
+            255,
+            255,
+            255,
+            200
+        ]
+    },
+    "motion": {
+        "speed": 150,
+        "accel": 700,
+        "slow_radius": 10,
+        "flap_speed": 13,
+        "bob": 55,
+        "sway": 18,
+        "sway_speed": 2.2,
+        "turn_speed": 8,
+        "flap_squash": 0,
+        "hang_fold": 0.8,
+        "roost_after": 6,
+        "roost_reach": 24,
+        "perch_distance": 3
+    },
+    "ai": {
+        "follow_range": 40,
+        "stop_follow_range": 60,
+        "repath_interval": 0.3,
+        "max_nodes": 400,
+        "lunge_range": 1.4,
+        "attack_cooldown": 0.9,
+        "wander": {
+            "walk": [
+                1,
+                2.5
+            ],
+            "idle": [
+                0.5,
+                1.5
+            ],
+            "radius": 4,
+            "attempts": 8
+        },
+        "telegraph": {
+            "windup": 0.16,
+            "lunge": 0.15,
+            "rest": 1.2,
+            "shake": 0,
+            "color": [
+                0,
+                0,
+                0,
+                0
+            ]
+        }
+    },
+    "contact_damage": false,
+    "poof": {
+        "particles": "pet_poof",
+        "sound": "pet_poof"
+    },
+    "pet": {
+        "guards": 8,
+        "look": 0.3,
+        "near": 3,
+        "away": 7,
+        "patience": 3,
+        "teleport": 18,
+        "bite_reach": 8,
+        "knockback": [
+            50,
+            30
+        ],
+        "bite_particles": "pet_bite",
+        "hop": [
+            20,
+            60
+        ],
+        "orbit": {
+            "size": [
+                20,
+                6
+            ],
+            "height": 18,
+            "speed": 1.3
+        }
+    }
+}

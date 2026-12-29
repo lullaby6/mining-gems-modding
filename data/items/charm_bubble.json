@@ -1,0 +1,59 @@
+{
+    "id": "charm_bubble",
+    "name": "items.charm_bubble",
+    "description": "items.charm_bubble.description",
+    "tags": [
+        "charm",
+        "epic",
+        "combat"
+    ],
+    "category": "charm",
+    "rarity": "epic",
+    "image": "item/charm/bubble.png",
+    "stack": 1,
+    "held_scale": 1.15,
+    "particle_color": [
+        130,
+        214,
+        240
+    ],
+    "charm": {
+        "bubble": {
+            "cooldown": 8,
+            "radius": 12,
+            "grows": 0.35,
+            "color": [
+                150,
+                224,
+                248
+            ],
+            "alpha": 150,
+            "shine": [
+                255,
+                255,
+                255,
+                210
+            ],
+            "shine_at": 0.55,
+            "shine_size": 2,
+            "speed": 0.5,
+            "bob": 1,
+            "particles": "charm_bubble",
+            "sound": "charm_bubble",
+            "back": {
+                "particles": "charm_bubble_back",
+                "sound": "charm_bubble_back"
+            }
+        }
+    },
+    "sounds": {
+        "pickup": "pickup_gem"
+    },
+    "script": [
+        "charm",
+        "charms/bubble"
+    ],
+    "desc_vars": {
+        "seconds": "charm.bubble.cooldown"
+    }
+}

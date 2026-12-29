@@ -1,0 +1,15 @@
+{
+    "id": "lava_pop",
+    "tags": ["fire"],
+    "count": 5,
+    "size": [0.75, 1.25],
+    "colors": [[255, 220, 110], [255, 140, 44], [226, 70, 24]],
+    "speed": [25, 70],
+    "angle": [225, 315],
+    "gravity": 280,
+    "life": [0.3, 0.65],
+    "shrink": true,
+    "fade": true,
+    "spread": 2,
+    "shape": "square"
+}

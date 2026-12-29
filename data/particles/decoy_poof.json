@@ -1,0 +1,1 @@
+{"id": "decoy_poof", "tags": ["charm"], "count": 20, "shape": "square", "size": [1, 3], "colors": [[240, 244, 255], [170, 186, 240], [110, 120, 190]], "speed": [20, 80], "angle": [0, 360], "gravity": -20, "drag": 3, "life": [0.3, 0.7], "shrink": true, "fade": true, "spread": 6}

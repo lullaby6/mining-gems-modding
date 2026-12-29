@@ -1,0 +1,16 @@
+{
+    "id": "chest_glint",
+    "tags": ["sparkle"],
+    "count": 16,
+    "shape": "square",
+    "size": [0.75, 1.5],
+    "colors": [[255, 240, 170], [255, 206, 90], [255, 255, 255]],
+    "speed": [30, 95],
+    "angle": [230, 310],
+    "gravity": 90,
+    "drag": 1.2,
+    "life": [0.5, 1.1],
+    "shrink": true,
+    "fade": true,
+    "spread": 5
+}

@@ -1,5 +1,6 @@
 {
     "id": "thrown_boomerang",
+    "streak": true,
     "class": "Boomerang",
     "script": "boomerang",
     "name": "items.boomerang",

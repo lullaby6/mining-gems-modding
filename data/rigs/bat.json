@@ -1,0 +1,27 @@
+{
+    "id": "bat",
+    "tags": [],
+    "rate": 18,
+    "follow": 24,
+    "jump": 40,
+    "spring": {"pull": 420, "damp": 17, "most": 0.3},
+    "kick": 2,
+    "kick_lean": 10,
+    "kick_time": 0.2,
+    "hit_squash": 3,
+    "poses": {
+        "idle": {},
+        "walk": {"lean": 8},
+        "hang": {"wave": 0, "parts": {"wing_l": [2, 0, 0], "wing_r": [-2, 0, 0]}},
+        "windup": {"lean": -20, "wave": 1.2},
+        "strike": {"lean": 25, "wave": 0.3, "size": [1.1, 0.9], "rate": 40},
+        "dead": {"wave": 0.2, "parts": {"wing_l": [2, 0, 50], "wing_r": [-2, 0, -50]}}
+    },
+    "flies": true,
+    "parts": {
+        "wing_l": {"on": "body", "box": [0, 0, 6, 6], "joint": [6, 4], "wave": {"speed": 5, "angle": 34, "moving": 1.4}},
+        "wing_r": {"on": "body", "box": [13, 0, 5, 5], "joint": [13, 3], "wave": {"speed": 5, "angle": -34, "moving": 1.4}}
+    },
+    "gait": {"from": 4, "full": 60, "stride": 30},
+    "breath": {"speed": 2.5, "size": 0.04}
+}

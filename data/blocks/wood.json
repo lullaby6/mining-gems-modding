@@ -9,7 +9,7 @@
     "flip": "h",
     "mine_time": 1.2,
     "particle_color": [156, 118, 66],
-    "break_particles": "debris",
+    "break_particles": ["splinters"],
     "mine_particles": "mining_chips",
     "mine_particle_interval": 0.07,
     "sounds": {

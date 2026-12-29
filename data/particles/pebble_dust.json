@@ -1,0 +1,15 @@
+{
+    "id": "pebble_dust",
+    "tags": ["block"],
+    "count": 4,
+    "size": [0.5, 1],
+    "colors": "block",
+    "speed": [8, 30],
+    "angle": [200, 340],
+    "gravity": 120,
+    "life": [0.25, 0.5],
+    "shrink": false,
+    "fade": true,
+    "spread": 1.5,
+    "shape": "square"
+}

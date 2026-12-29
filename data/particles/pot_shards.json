@@ -1,0 +1,16 @@
+{
+    "id": "pot_shards",
+    "tags": ["block"],
+    "cut": [[4, 3], [3, 4], [5, 3], [3, 2]],
+    "variants": 3,
+    "colors": "block",
+    "count": 10,
+    "speed": [60, 160],
+    "angle": [195, 345],
+    "rotation": [0, 360],
+    "spin": [-600, 600],
+    "gravity": 640,
+    "life": [0.5, 1.0],
+    "shrink": false,
+    "spread": 4
+}

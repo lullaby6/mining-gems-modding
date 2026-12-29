@@ -6,6 +6,7 @@
     "tags": ["enemy", "walker", "undead"],
 
     "image": "entity/skeleton.png",
+    "rig": "skeleton",
     "image_offset": [-4, -5],
     "size": [8, 10],
     "corner_radius": 1,

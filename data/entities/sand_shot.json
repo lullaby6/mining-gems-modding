@@ -1,0 +1,27 @@
+{
+    "id": "sand_shot",
+    "class": "WebShot",
+    "script": "web_shot",
+    "name": "entities.sand_shot",
+    "tags": ["projectile", "no_flip", "deflectable"],
+    "size": [6, 6],
+    "z": 6,
+    "radius": 4,
+    "color": [232, 186, 116],
+    "outline": [96, 60, 34],
+    "gravity_scale": 0.0,
+    "max_fall": 1000,
+    "life": 6,
+    "hit_tags": ["enemy", "ally"],
+    "light": {"radius": 22, "color": [255, 200, 130], "intensity": 0.3},
+    "trail": {"particles": "sand_trail", "interval": 0.1},
+    "hit": {
+        "particles": "sand_pop",
+        "sound": "sand_splat",
+        "damage": 1,
+        "parried_damage": 3,
+        "effect": "",
+        "parried_effect": ""
+    },
+    "ignore_tags": ["burrower"]
+}

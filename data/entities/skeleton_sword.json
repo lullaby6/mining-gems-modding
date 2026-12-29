@@ -5,6 +5,7 @@
     "name": "entities.skeleton_sword",
     "tags": ["enemy", "walker", "undead", "melee", "armed"],
     "image": "entity/skeleton.png",
+    "rig": "skeleton",
     "image_offset": [
         -4,
         -5

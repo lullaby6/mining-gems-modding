@@ -1,0 +1,15 @@
+{
+    "id": "giant_mushroom_crash",
+    "tags": ["creature"],
+    "count": 50,
+    "shape": "square",
+    "size": [1, 4],
+    "colors": [[214, 160, 100], [165, 115, 80], [115, 80, 56], [90, 74, 70]],
+    "speed": [80, 300],
+    "angle": [180, 360],
+    "gravity": 320,
+    "drag": 2,
+    "life": [0.35, 0.9],
+    "shrink": true,
+    "spread": 18
+}

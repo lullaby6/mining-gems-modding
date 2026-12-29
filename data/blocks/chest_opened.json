@@ -1,8 +1,10 @@
 {
     "id": "chest_opened",
     "name": "blocks.chest_opened",
-    "tags": ["container"],
+    "tags": ["container", "falls"],
+    "falls": {"damage": 1, "min_drop": 1, "whole": true},
     "image": "block/chest_opened.png",
+    "pours": "open",
     "solid": false,
     "breakable": true,
     "mine_time": 0.4,
@@ -11,7 +13,7 @@
         84,
         46
     ],
-    "break_particles": "debris",
+    "break_particles": ["splinters"],
     "mine_particles": "mining_chips",
     "mine_particle_interval": 0.07,
     "break_shake": {

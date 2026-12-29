@@ -27,6 +27,8 @@
         {"item": "potion_water_breathing", "weight": 1, "count": [1, 1]},
         {"item": "potion_jump_boost", "weight": 1, "count": [1, 1]},
         {"item": "potion_rage", "weight": 1, "count": [1, 1]},
+        {"item": "potion_frenzy", "weight": 1, "count": [1, 1]},
+        {"item": "potion_invulnerability", "weight": 0.4, "count": [1, 1]},
         {"item": "potion_thorns", "weight": 1, "count": [1, 1]},
         {"item": "potion_bouncy", "weight": 1, "count": [1, 1]},
         {"item": "dynamite", "weight": 4, "count": [1, 3]},

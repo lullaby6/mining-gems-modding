@@ -1,0 +1,47 @@
+{
+    "id": "charm_echo",
+    "name": "items.charm_echo",
+    "description": "items.charm_echo.description",
+    "tags": [
+        "charm",
+        "epic",
+        "combat"
+    ],
+    "category": "charm",
+    "rarity": "epic",
+    "image": "item/charm/echo.png",
+    "stack": 1,
+    "held_scale": 1.15,
+    "particle_color": [
+        111,
+        142,
+        230
+    ],
+    "charm": {
+        "echo": {
+            "delay": 0.16,
+            "damage": 0.5,
+            "knockback": [
+                60,
+                40
+            ],
+            "turn": 1,
+            "slash": 0.8,
+            "particles": "charm_echo",
+            "sound": "charm_echo"
+        }
+    },
+    "sounds": {
+        "pickup": "pickup_gem"
+    },
+    "script": [
+        "charm",
+        "charms/echo"
+    ],
+    "desc_vars": {
+        "percent": [
+            "chance_pct",
+            "charm.echo.damage"
+        ]
+    }
+}

@@ -1,6 +1,8 @@
 {
     "id": "stalactite",
     "name": "biomes.stalactite",
+    "title": {"color": [240, 214, 190], "line": [176, 128, 96]},
+    "crumbles": {"interval": [1.5, 5], "attempts": 12, "max_height": 16, "particles": "pebble", "dust": "pebble_dust", "land": "pebble_dust", "sound": "pebble"},
     "tags": [
         "cave",
         "tier_2"
@@ -41,6 +43,12 @@
         ]
     },
     "boss": "giant_wall_spider",
+    "arena_wall": {
+        "rng_salt": 613,
+        "patches": [
+            {"block": "stone", "per_1000_tiles": 10, "radius": [1, 2.4], "blobs": [2, 4], "spread": 2.2}
+        ]
+    },
     "fog": {
         "color": [
             98,

@@ -1,5 +1,6 @@
 {
     "id": "slingshot_rock",
+    "streak": true,
     "class": "ThrownRock",
     "script": "thrown_rock",
     "name": "items.rock",

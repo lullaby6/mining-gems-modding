@@ -1,0 +1,48 @@
+{
+    "id": "decoy",
+    "class": "Decoy",
+    "script": "decoy",
+    "tags": [
+        "npc",
+        "decoy"
+    ],
+    "immune": ["hot"],
+    "image": "entity/player.png",
+    "rig": "player",
+    "image_offset": [
+        -4,
+        -5
+    ],
+    "size": [
+        8,
+        10
+    ],
+    "corner_radius": 1,
+    "mass": 1,
+    "max_fall": 720,
+    "health": 1,
+    "alpha": 190,
+    "light": {
+        "radius": 38,
+        "color": [
+            150,
+            170,
+            235
+        ],
+        "intensity": 0.35
+    },
+    "hop": 0.7,
+    "hop_interval": [
+        0.5,
+        1.1
+    ],
+    "looks": 12,
+    "last": {
+        "time": 1.2,
+        "blinks": 10
+    },
+    "poof": {
+        "particles": "decoy_poof",
+        "sound": "charm_decoy"
+    }
+}

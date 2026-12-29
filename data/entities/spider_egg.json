@@ -1,0 +1,44 @@
+{
+    "id": "spider_egg",
+    "class": "Egg",
+    "script": "egg",
+    "name": "entities.spider_egg",
+    "tags": ["enemy", "no_flip", "spider", "egg"],
+
+    "image": "entity/spider_egg.png",
+    "image_offset": [-2, -2],
+    "size": [12, 12],
+    "corner_radius": 0,
+    "mass": 1,
+    "friction": 0,
+    "gravity_scale": 0,
+    "sensor": true,
+    "track_radius": 1,
+
+    "health": 3,
+    "damage": 0,
+    "invulnerability": 0.2,
+    "knockback_taken": 0,
+    "knockback_stun": 0,
+    "light": {"radius": 26, "color": [255, 90, 80], "intensity": 0.3, "falloff": 1.5, "flicker": 0.15, "flicker_speed": 3.0},
+    "hurt_blink": {"color": [255, 40, 40, 170], "speed": 10},
+    "hit_color": [226, 226, 236],
+    "hit_particles": "hit",
+    "death_particles": "web_burst",
+    "sounds": {"hurt": "giant_spider_lay", "death": "spider_egg_break"},
+    "death_animation": {"duration": 0.25, "spin": 0, "hop": 0, "flash": [255, 255, 255, 200]},
+
+    "hatch": {
+        "time": [4.5, 6.0],
+        "soon": 1.8,
+        "beat": 0.8,
+        "last_beat": 5,
+        "pulse": 0.07,
+        "shake": 1.4,
+        "grow": 0.3,
+        "entities": ["wall_spider", "spider"],
+        "delay": 0.5,
+        "particles": "web_burst",
+        "sound": "spider_egg_break"
+    }
+}

@@ -1,0 +1,38 @@
+{
+    "id": "charm_ember",
+    "name": "items.charm_ember",
+    "description": "items.charm_ember.description",
+    "tags": [
+        "charm",
+        "epic",
+        "combat"
+    ],
+    "category": "charm",
+    "rarity": "epic",
+    "image": "item/charm/ember.png",
+    "stack": 1,
+    "held_scale": 1.15,
+    "particle_color": [
+        255,
+        140,
+        44
+    ],
+    "charm": {
+        "sting": {
+            "effect": "burning",
+            "chance": 0.35,
+            "particles": "charm_ember",
+            "sound": "charm_ember"
+        }
+    },
+    "sounds": {
+        "pickup": "pickup_gem"
+    },
+    "script": [
+        "charm",
+        "charms/sting"
+    ],
+    "desc_vars": {
+        "percent": ["chance_pct", "charm.sting.chance"]
+    }
+}

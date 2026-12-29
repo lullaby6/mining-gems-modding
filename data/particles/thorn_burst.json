@@ -1,0 +1,15 @@
+{
+    "id": "thorn_burst",
+    "tags": ["block"],
+    "count": 5,
+    "shape": "square",
+    "size": [1, 2],
+    "colors": "block",
+    "speed": [50, 130],
+    "angle": [230, 310],
+    "gravity": 420,
+    "life": [0.3, 0.6],
+    "shrink": false,
+    "fade": true,
+    "spread": 5
+}

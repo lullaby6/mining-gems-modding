@@ -4,7 +4,7 @@
     "count": 6,
     "shape": "square",
     "size": [1, 1.75],
-    "colors": [[160, 150, 138], [120, 112, 102]],
+    "colors": "block",
     "speed": [25, 70],
     "angle": [160, 380],
     "gravity": 120,

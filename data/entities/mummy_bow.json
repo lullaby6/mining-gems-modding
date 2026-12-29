@@ -11,6 +11,7 @@
         "mummy"
     ],
     "image": "entity/mummy.png",
+    "rig": "mummy",
     "image_offset": [
         -4,
         -5
@@ -65,7 +66,7 @@
         160
     ],
     "hit_particles": "hit",
-    "death_particles": "skeleton_death",
+    "death_particles": "mummy_sand",
     "surface_steps": true,
     "step_gain": 0.6,
     "sounds": {

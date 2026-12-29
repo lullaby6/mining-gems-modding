@@ -13,7 +13,7 @@
         160,
         110
     ],
-    "break_particles": "debris",
+    "break_particles": ["leaves"],
     "mine_particles": "mining_chips",
     "mine_particle_interval": 0.07,
     "light": {"radius": 72, "color": [255, 255, 255], "intensity": 0.42, "falloff": 1.5},

@@ -19,7 +19,7 @@
         83,
         83
     ],
-    "break_particles": "debris",
+    "break_particles": ["debris", "break_dust", "ore_sparkle"],
     "mine_particles": "mining_chips",
     "mine_particle_interval": 0.07,
     "sounds": {

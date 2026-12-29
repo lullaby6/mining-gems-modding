@@ -1,0 +1,16 @@
+{
+    "id": "break_dust",
+    "tags": ["block"],
+    "count": 5,
+    "shape": "square",
+    "size": [1.5, 3],
+    "colors": "block",
+    "speed": [8, 34],
+    "angle": [180, 360],
+    "gravity": -14,
+    "drag": 3,
+    "life": [0.3, 0.65],
+    "shrink": true,
+    "fade": true,
+    "spread": 6
+}

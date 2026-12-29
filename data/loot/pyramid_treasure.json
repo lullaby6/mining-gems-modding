@@ -123,6 +123,16 @@
             "count": [1, 1]
         },
         {
+            "item": "potion_frenzy",
+            "weight": 1,
+            "count": [1, 1]
+        },
+        {
+            "item": "potion_invulnerability",
+            "weight": 0.4,
+            "count": [1, 1]
+        },
+        {
             "item": "potion_thorns",
             "weight": 1,
             "count": [1, 1]

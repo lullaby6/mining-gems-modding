@@ -12,7 +12,7 @@
         40,
         78
     ],
-    "break_particles": "debris",
+    "break_particles": ["debris", "break_dust"],
     "mine_particles": "mining_chips",
     "mine_particle_interval": 0.07,
     "light": {

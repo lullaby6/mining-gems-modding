@@ -1,0 +1,33 @@
+{
+    "id": "charm_bats",
+    "name": "items.charm_bats",
+    "description": "items.charm_bats.description",
+    "tags": [
+        "charm",
+        "epic",
+        "combat"
+    ],
+    "category": "charm",
+    "rarity": "epic",
+    "image": "item/charm/bats.png",
+    "stack": 1,
+    "held_scale": 1.15,
+    "particle_color": [
+        149,
+        110,
+        138
+    ],
+    "charm": {
+        "pets": {
+            "entity": "pet_bat",
+            "count": 2
+        }
+    },
+    "sounds": {
+        "pickup": "pickup_gem"
+    },
+    "script": "charm",
+    "desc_vars": {
+        "count": "charm.pets.count"
+    }
+}

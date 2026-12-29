@@ -1,0 +1,1 @@
+{"id": "charm_mirror_trail", "tags": ["charm"], "count": 1, "shape": "square", "size": [1, 2], "colors": [[255, 255, 255], [186, 226, 240]], "speed": [0, 10], "angle": [0, 360], "gravity": 0, "drag": 2, "life": [0.2, 0.35], "shrink": true, "fade": true, "spread": 1}

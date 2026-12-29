@@ -1,0 +1,1 @@
+{"id": "charm_salamander", "tags": ["charm"], "count": 1, "shape": "square", "size": [1, 1], "colors": [[255, 198, 72], [244, 130, 44], [217, 84, 30]], "speed": [8, 20], "angle": [250, 290], "gravity": -20, "drag": 2, "life": [0.4, 0.8], "shrink": true, "fade": true, "spread": 4}

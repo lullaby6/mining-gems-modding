@@ -1,0 +1,39 @@
+{
+    "id": "charm_cloud",
+    "name": "items.charm_cloud",
+    "description": "items.charm_cloud.description",
+    "tags": [
+        "charm",
+        "epic",
+        "mobility"
+    ],
+    "category": "charm",
+    "rarity": "epic",
+    "image": "item/charm/cloud.png",
+    "stack": 1,
+    "held_scale": 1.15,
+    "particle_color": [
+        190,
+        226,
+        250
+    ],
+    "charm": {
+        "air_jump": {
+            "times": 1,
+            "power": 0.95,
+            "squash": [
+                0.75,
+                1.3
+            ],
+            "particles": "charm_cloud",
+            "sound": "charm_cloud"
+        }
+    },
+    "sounds": {
+        "pickup": "pickup_gem"
+    },
+    "script": [
+        "charm",
+        "charms/air_jump"
+    ]
+}

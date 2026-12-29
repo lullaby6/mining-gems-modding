@@ -1,0 +1,13 @@
+{
+    "id": "sand_line",
+    "tags": ["creature"],
+    "shape": "square",
+    "count": 1,
+    "size": [1, 2],
+    "colors": [[242, 208, 146], [214, 168, 110]],
+    "speed": [4, 18],
+    "angle": [0, 360],
+    "life": [0.2, 0.45],
+    "fade": true,
+    "spread": 3
+}

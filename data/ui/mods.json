@@ -2,6 +2,9 @@
     "z": 185,
     "overlay_color": [12, 7, 4, 155],
     "close_sound": "ui_back",
+    "select_sound": "ui_hover",
+    "sorts": ["az", "za", "status"],
+    "filters": ["all", "compat", "incompat", "active"],
     "panel": {
         "width": 920,
         "height": 620,
@@ -28,6 +31,10 @@
         "gap": 10,
         "sort_width": 176,
         "filter_width": 196,
+        "search_signs": "-_.",
+        "search_length": 24,
+        "icon_size": 15,
+        "icon_color": [255, 214, 120],
         "margin_bottom": 12
     },
     "body": {
@@ -51,6 +58,8 @@
         "visible_rows": 5,
         "row_height": 70,
         "row_gap": 8,
+        "line_gap": 8,
+        "status_gap": 12,
         "padding_x": 14,
         "name_size": 16,
         "meta_size": 12,
@@ -146,7 +155,8 @@
     "footer": {
         "font_size": 12,
         "note_color": [176, 144, 114],
-        "warn_color": [255, 156, 108]
+        "warn_color": [255, 156, 108],
+        "gap": 24
     },
     "back": {
         "min_width": 152,

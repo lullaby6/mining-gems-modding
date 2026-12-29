@@ -1,0 +1,57 @@
+{
+    "id": "charm_trail",
+    "name": "items.charm_trail",
+    "description": "items.charm_trail.description",
+    "tags": [
+        "charm",
+        "epic",
+        "mobility"
+    ],
+    "category": "charm",
+    "rarity": "epic",
+    "image": "item/charm/trail.png",
+    "stack": 1,
+    "held_scale": 1.15,
+    "particle_color": [
+        130,
+        220,
+        220
+    ],
+    "charm": {
+        "trail": {
+            "time": 3,
+            "least": 0.8,
+            "cooldown": 6,
+            "interval": 0.05,
+            "gap": 0.5,
+            "shows_from": 1.2,
+            "color": [
+                120,
+                235,
+                235,
+                120
+            ],
+            "squash": [
+                0.6,
+                1.4
+            ],
+            "particles": "charm_trail",
+            "sound": "charm_trail"
+        }
+    },
+    "sounds": {
+        "pickup": "pickup_gem"
+    },
+    "script": [
+        "charm",
+        "charms/trail"
+    ],
+    "desc_vars": {
+        "key": [
+            "keys",
+            "charm_activate"
+        ],
+        "cooldown": "charm.trail.cooldown",
+        "time": "charm.trail.time"
+    }
+}

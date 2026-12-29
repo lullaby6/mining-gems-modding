@@ -1,12 +1,19 @@
 {
     "id": "pot",
     "name": "blocks.pot",
-    "tags": ["container", "falls", "decoration"],
+    "tags": ["container", "falls", "decoration", "wobbles"],
     "image": "block/pot.png",
     "solid": false,
     "breakable": true,
     "mine_time": 0.15,
     "loot": "pot",
+    "spawns": {
+        "entity": "rat",
+        "chance": 0.15,
+        "delay": 0,
+        "particles": "creature_burst",
+        "launch": {"height": 3, "side": [10, 45], "time": 0.6, "sound": "rat_squeak"}
+    },
     "falls": {
         "damage": 1,
         "min_drop": 1,
@@ -20,7 +27,7 @@
         66,
         53
     ],
-    "break_particles": "debris",
+    "break_particles": ["pot_shards", "break_dust"],
     "mine_particles": "mining_chips",
     "mine_particle_interval": 0.07,
     "break_shake": {

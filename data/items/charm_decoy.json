@@ -1,0 +1,46 @@
+{
+    "id": "charm_decoy",
+    "name": "items.charm_decoy",
+    "description": "items.charm_decoy.description",
+    "tags": [
+        "charm",
+        "epic",
+        "defense"
+    ],
+    "category": "charm",
+    "rarity": "epic",
+    "image": "item/charm/decoy.png",
+    "stack": 1,
+    "held_scale": 1.15,
+    "particle_color": [
+        150,
+        170,
+        235
+    ],
+    "charm": {
+        "decoy": {
+            "entity": "decoy",
+            "time": 5,
+            "cooldown": 12,
+            "squash": [
+                0.7,
+                1.3
+            ]
+        }
+    },
+    "sounds": {
+        "pickup": "pickup_gem"
+    },
+    "script": [
+        "charm",
+        "charms/decoy"
+    ],
+    "desc_vars": {
+        "key": [
+            "keys",
+            "charm_activate"
+        ],
+        "cooldown": "charm.decoy.cooldown",
+        "time": "charm.decoy.time"
+    }
+}

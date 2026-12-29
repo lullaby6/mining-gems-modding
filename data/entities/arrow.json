@@ -1,5 +1,6 @@
 {
     "id": "arrow",
+    "streak": true,
     "class": "Arrow",
     "script": "arrow",
     "name": "entities.arrow",

@@ -1,0 +1,1 @@
+{"id": "charm_cloud", "tags": ["charm"], "count": 14, "shape": "square", "size": [1, 3], "colors": [[255, 255, 255], [214, 234, 250], [170, 210, 240]], "speed": [25, 70], "angle": [150, 390], "gravity": -10, "drag": 3, "life": [0.3, 0.6], "shrink": true, "fade": true, "spread": 5}

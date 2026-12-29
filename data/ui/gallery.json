@@ -8,6 +8,7 @@
     "name_pattern": "^(\\d{4})-(\\d{2})-(\\d{2})_(\\d{2})-(\\d{2})-(\\d{2})",
     "time_format": "%H:%M:%S",
     "double_click": 0.35,
+    "aspect": 0.5625,
     "thumbs_per_frame": 2,
     "sorts": ["newest", "oldest"],
     "filters": [
@@ -39,6 +40,8 @@
         "margin_bottom": 12
     },
     "toolbar": {
+        "search_signs": "-/",
+        "search_length": 24,
         "height": 34,
         "gap": 10,
         "sort_width": 220,
@@ -110,6 +113,7 @@
         "min_thumb": 26
     },
     "footer": {
+        "gap": 16,
         "font_size": 12,
         "hint_color": [176, 144, 114],
         "ok_color": [146, 226, 162],
@@ -127,6 +131,8 @@
         "margin_top": 56,
         "margin_bottom": 64,
         "border_color": [96, 66, 42],
+        "line_gap": 4,
+        "hint_margin": 20,
         "title_size": 15,
         "title_color": [255, 214, 120],
         "info_size": 12,

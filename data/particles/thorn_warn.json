@@ -1,0 +1,15 @@
+{
+    "id": "thorn_warn",
+    "tags": ["block"],
+    "count": 2,
+    "shape": "square",
+    "size": [1, 2],
+    "colors": [[164, 110, 62], [118, 74, 42], [82, 50, 30]],
+    "speed": [25, 65],
+    "angle": [235, 305],
+    "gravity": 300,
+    "life": [0.25, 0.5],
+    "shrink": false,
+    "fade": true,
+    "spread": 6
+}

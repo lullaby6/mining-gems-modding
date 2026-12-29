@@ -9,6 +9,7 @@
     },
     "title": {
         "font_size": 38,
+        "min_size": 12,
         "color": [255, 206, 92],
         "shadow_color": [38, 20, 8],
         "shadow_offset": [0, 5],
@@ -39,6 +40,7 @@
         "biome_size": 13,
         "biome_color": [212, 184, 152],
         "active_color": [146, 232, 162],
+        "busy_color": [255, 170, 110],
         "mp_color": [116, 212, 255],
         "mods_color": [228, 174, 255],
         "time_size": 12,

@@ -1,0 +1,45 @@
+{
+    "id": "spider_shock",
+    "tags": [
+        "creature"
+    ],
+    "shape": "square",
+    "count": 40,
+    "size": [
+        1,
+        3
+    ],
+    "colors": [
+        [
+            200,
+            196,
+            190
+        ],
+        [
+            150,
+            144,
+            138
+        ],
+        [
+            110,
+            104,
+            100
+        ]
+    ],
+    "speed": [
+        90,
+        260
+    ],
+    "angle": [
+        0,
+        360
+    ],
+    "gravity": 60,
+    "drag": 4,
+    "life": [
+        0.25,
+        0.55
+    ],
+    "shrink": true,
+    "spread": 8
+}

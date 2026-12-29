@@ -11,5 +11,6 @@
     "inventory_slot": {"files": ["ui/inventory_slot.ogg"], "volume": 0.3},
     "hotbar_select": {"files": ["ui/inventory_slot.ogg"], "volume": 0.15, "cooldown": 0.04},
     "ui_warning": {"files": ["ui/warning.ogg"], "volume": 0.4, "cooldown": 0.5},
+    "danger": {"files": ["ui/warning.ogg"], "volume": 0.12, "pitch": 0.6, "cooldown": 1, "max_instances": 1},
     "ui_failure": {"files": ["ui/failure.ogg"], "volume": 0.45}
 }

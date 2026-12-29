@@ -1,0 +1,39 @@
+{
+    "id": "spider_drool",
+    "tags": [
+        "creature"
+    ],
+    "shape": "square",
+    "count": 2,
+    "size": [
+        1,
+        2
+    ],
+    "colors": [
+        [
+            236,
+            52,
+            52
+        ],
+        [
+            160,
+            20,
+            28
+        ]
+    ],
+    "speed": [
+        2,
+        14
+    ],
+    "angle": [
+        60,
+        120
+    ],
+    "gravity": 300,
+    "life": [
+        0.4,
+        0.8
+    ],
+    "shrink": true,
+    "spread": 4
+}

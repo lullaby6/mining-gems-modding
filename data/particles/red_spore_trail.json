@@ -1,0 +1,14 @@
+{
+    "id": "red_spore_trail",
+    "tags": ["creature"],
+    "count": 1,
+    "shape": "square",
+    "size": [1, 2],
+    "colors": [[240, 74, 52], [170, 34, 30], [245, 225, 205]],
+    "speed": [3, 14],
+    "angle": [0, 360],
+    "gravity": 20,
+    "life": [0.25, 0.5],
+    "shrink": true,
+    "spread": 1
+}

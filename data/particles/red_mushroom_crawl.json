@@ -1,0 +1,14 @@
+{
+    "id": "red_mushroom_crawl",
+    "tags": ["creature"],
+    "count": 1,
+    "shape": "square",
+    "size": [1.5, 1.5],
+    "colors": [[200, 60, 55], [140, 42, 38]],
+    "speed": [4, 14],
+    "angle": [200, 340],
+    "gravity": 90,
+    "life": [0.3, 0.55],
+    "shrink": false,
+    "spread": 3
+}

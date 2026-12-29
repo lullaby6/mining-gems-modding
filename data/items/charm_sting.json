@@ -1,0 +1,38 @@
+{
+    "id": "charm_sting",
+    "name": "items.charm_sting",
+    "description": "items.charm_sting.description",
+    "tags": [
+        "charm",
+        "epic",
+        "combat"
+    ],
+    "category": "charm",
+    "rarity": "epic",
+    "image": "item/charm/sting.png",
+    "stack": 1,
+    "held_scale": 1.15,
+    "particle_color": [
+        128,
+        204,
+        72
+    ],
+    "charm": {
+        "sting": {
+            "effect": "poison",
+            "chance": 0.35,
+            "particles": "charm_sting",
+            "sound": "charm_sting"
+        }
+    },
+    "sounds": {
+        "pickup": "pickup_gem"
+    },
+    "script": [
+        "charm",
+        "charms/sting"
+    ],
+    "desc_vars": {
+        "percent": ["chance_pct", "charm.sting.chance"]
+    }
+}

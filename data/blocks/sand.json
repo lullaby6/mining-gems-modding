@@ -1,5 +1,6 @@
 {
     "id": "sand",
+    "dust": 2.5,
     "name": "blocks.sand",
     "tags": ["soil", "natural"],
     "image": "block/sand.png",
@@ -13,7 +14,7 @@
         235,
         176
     ],
-    "break_particles": "debris",
+    "break_particles": ["crumbs", "break_dust"],
     "mine_particles": "mining_chips",
     "mine_particle_interval": 0.07,
     "patches": {

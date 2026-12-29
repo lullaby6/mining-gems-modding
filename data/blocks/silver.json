@@ -25,7 +25,7 @@
         200,
         208
     ],
-    "break_particles": "debris",
+    "break_particles": ["debris", "break_dust", "ore_sparkle"],
     "break_shake": {
         "intensity": 1.6,
         "duration": 0.1,

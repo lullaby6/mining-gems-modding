@@ -1,0 +1,15 @@
+{
+    "id": "bow_glint",
+    "tags": ["combat", "sparkle"],
+    "count": 6,
+    "shape": "square",
+    "size": [1, 1.5],
+    "colors": [[255, 255, 255], [255, 240, 190], [255, 214, 110]],
+    "speed": [20, 55],
+    "angle": [0, 360],
+    "gravity": 0,
+    "drag": 3,
+    "life": [0.12, 0.25],
+    "shrink": true,
+    "fade": true
+}

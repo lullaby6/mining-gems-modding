@@ -1,0 +1,52 @@
+{
+    "id": "charm_updraft",
+    "name": "items.charm_updraft",
+    "description": "items.charm_updraft.description",
+    "tags": [
+        "charm",
+        "epic",
+        "mobility"
+    ],
+    "category": "charm",
+    "rarity": "epic",
+    "image": "item/charm/updraft.png",
+    "stack": 1,
+    "held_scale": 1.15,
+    "particle_color": [
+        190,
+        240,
+        220
+    ],
+    "charm": {
+        "updraft": {
+            "time": 0.7,
+            "least": 0.12,
+            "speed": 185,
+            "accel": 1500,
+            "end_factor": 0.45,
+            "cooldown": 5,
+            "interval": 0.03,
+            "squash": [
+                0.75,
+                1.3
+            ],
+            "wind": "charm_updraft_wind",
+            "particles": "charm_updraft",
+            "sound": "charm_updraft"
+        }
+    },
+    "sounds": {
+        "pickup": "pickup_gem"
+    },
+    "script": [
+        "charm",
+        "charms/updraft"
+    ],
+    "desc_vars": {
+        "key": [
+            "keys",
+            "charm_activate"
+        ],
+        "cooldown": "charm.updraft.cooldown"
+    }
+}

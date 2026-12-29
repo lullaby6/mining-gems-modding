@@ -1,0 +1,45 @@
+{
+    "id": "venom_splash",
+    "tags": [
+        "creature"
+    ],
+    "shape": "square",
+    "count": 12,
+    "size": [
+        1,
+        2
+    ],
+    "colors": [
+        [
+            236,
+            52,
+            52
+        ],
+        [
+            160,
+            20,
+            28
+        ],
+        [
+            255,
+            140,
+            120
+        ]
+    ],
+    "speed": [
+        30,
+        110
+    ],
+    "angle": [
+        0,
+        360
+    ],
+    "gravity": 260,
+    "drag": 1,
+    "life": [
+        0.2,
+        0.5
+    ],
+    "shrink": true,
+    "spread": 2
+}

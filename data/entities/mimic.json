@@ -5,6 +5,7 @@
     "name": "entities.mimic",
     "tags": ["enemy", "emerges"],
     "image": "entity/mimic.png",
+    "rig": "mimic",
     "image_flip": [true, false],
     "image_offset": [-1, -6],
     "size": [14, 9],

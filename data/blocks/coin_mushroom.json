@@ -1,0 +1,28 @@
+{
+    "id": "coin_mushroom",
+    "name": "blocks.coin_mushroom",
+    "tags": ["plant", "trample", "decoration", "mushroom", "light"],
+    "image": "block/coin_mushroom.png",
+    "solid": false,
+    "breakable": true,
+    "breaks_in_liquid": true,
+    "mine_time": 0.05,
+    "drops": {"item": "coin", "chance": 0.15, "count": [1, 1]},
+    "particle_color": [240, 180, 50],
+    "break_particles": ["leaves"],
+    "mine_particles": "mining_chips",
+    "mine_particle_interval": 0.07,
+    "needs_support": "below",
+    "light": {"radius": 57, "color": [255, 200, 80], "intensity": 1.0, "falloff": 1.4},    "decoration": {
+        "spawn": "floor",
+        "biomes": ["fungi"],
+        "per_1000": 40,
+        "size": [1, 1],
+        "min_depth": 6,
+        "on": ["mycelium", "glow_lichen_mycelium"]
+    },
+    "sounds": {
+        "break": "break_plant"
+    },
+    "script": null
+}

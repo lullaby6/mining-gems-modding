@@ -1,0 +1,46 @@
+{
+    "id": "mummy_sand",
+    "tags": [
+        "death"
+    ],
+    "count": 34,
+    "shape": "square",
+    "size": [
+        1,
+        2.5
+    ],
+    "colors": [
+        [
+            222,
+            200,
+            150
+        ],
+        [
+            196,
+            170,
+            118
+        ],
+        [
+            236,
+            222,
+            186
+        ]
+    ],
+    "speed": [
+        10,
+        70
+    ],
+    "angle": [
+        180,
+        360
+    ],
+    "gravity": 300,
+    "drag": 1.2,
+    "life": [
+        0.6,
+        1.2
+    ],
+    "shrink": true,
+    "fade": true,
+    "spread": 7
+}

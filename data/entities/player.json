@@ -5,6 +5,7 @@
     "script": "player",
 
     "image": "entity/player.png",
+    "rig": "player",
     "image_offset": [-4, -5],
     "size": [8, 10],
     "weight": 3,
@@ -16,7 +17,7 @@
     "coop_mining": {"per_player": 1.0},
     "sneak": {"speed": 0.45, "edge_margin": 2, "max_rise": 60},
     "sprint": {"speed": 1.55, "stamina": 3, "drain": 2, "refill": 0.9, "delay": 0.6, "exhausted_until": 0.3,
-               "min_speed": 10, "particles": "player_sprint", "particle_interval": 0.04,
+               "min_speed": 10, "particles": "player_sprint", "particle_interval": 0.04, "particle_behind": 0.3333333333333333,
                "hit_knockback": [1.8, 1.3], "double_tap": 0.25},
     "autojump": {"cooldown": 0.2, "probe": 2, "lift": 4, "hold": 0.15},
     "ground_accel": 1400,
@@ -38,6 +39,7 @@
     "long_jump": {"speed": 320, "height": 1.4, "air_accel": 120, "grace": 0.25},
     "fall_damage": {"min_height": 8, "per_block": 0.2},
     "head_offset": 2,
+    "revive_invulnerable": 2,
     "bubble_offset": [3, 1],
     "breath": {"seconds": 8, "refill": 4, "damage": 1, "interval": 1.0, "gasp_below": 0.5},
     "hurt_feedback": {
@@ -55,7 +57,9 @@
     "land_dust": {"min_height": 0.6, "max_height": 8, "scale": [0.4, 2.5]},
     "squash": {"jump": [0.8, 1.22], "land": [1.32, 0.72], "land_height": 5, "min_land": 0.25, "recover": 14,
                "drink": [0.88, 1.14]},
-    "fall_feedback": {"shake": {"intensity": 4.5, "duration": 0.32, "decay": true}, "hit_stop": 0.08, "squash": [1.5, 0.55]},
+    "fall_feedback": {"shake": {"intensity": 4.5, "duration": 0.32, "decay": true}, "hit_stop": 0.08, "squash": [1.5, 0.55],
+                      "death_squash": [1.25, 0.75]},
+    "gestures": {"throw": 0.18, "drink": 0.4},
     "teleport_fx": {"particles": "creature_burst", "color": [180, 230, 255]},
     "death_animation": {"duration": 0.45, "tip": 90, "friction": 6, "flash": [255, 255, 255, 220]},
 
@@ -64,7 +68,7 @@
     "knockback_stun": 0.25,
     "unstuck": {"inset": 2, "delay": 0.1, "radius": 4, "push": 60},
     "recoil": {"speed": 190, "time": 0.08, "max_angle": 55},
-    "pogo": {"height": 1.6, "max_angle": 40, "block_tags": ["pogo"], "scan_step": 4},
+    "pogo": {"jump": 1, "max_angle": 40, "block_tags": ["pogo"], "scan_step": 4},
     "hurt_blink": {"color": [255, 40, 40, 170], "speed": 8},
     "hit_color": [210, 50, 50],
     "blood": {"color": [170, 24, 30], "stains": [2, 3]},
@@ -76,6 +80,7 @@
     "step_interval": 0.3,
     "attack_aim_margin": 3,
     "attack_ahead": true,
+    "mine_first_tags": ["sticky"],
 
     "light": {"radius": 120, "color": [255, 225, 185], "intensity": 1.0, "falloff": 2.6},
 

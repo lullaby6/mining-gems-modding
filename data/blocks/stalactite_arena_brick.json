@@ -6,9 +6,9 @@
     "wall": true,
     "solid": true,
     "breakable": false,
-    "mine_time": 15,
+    "mine_time": 10,
     "particle_color": [137, 103, 97],
-    "break_particles": "debris",
+    "break_particles": ["debris", "break_dust"],
     "mine_particles": "mining_chips",
     "mine_particle_interval": 0.07,
     "sounds": {

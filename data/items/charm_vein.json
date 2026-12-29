@@ -1,0 +1,41 @@
+{
+    "id": "charm_vein",
+    "name": "items.charm_vein",
+    "description": "items.charm_vein.description",
+    "tags": [
+        "charm",
+        "epic",
+        "mining"
+    ],
+    "category": "charm",
+    "rarity": "epic",
+    "image": "item/charm/vein.png",
+    "stack": 1,
+    "held_scale": 1.15,
+    "particle_color": [
+        255,
+        220,
+        92
+    ],
+    "charm": {
+        "vein": {
+            "tags": [
+                "ore"
+            ],
+            "max": 8,
+            "interval": 0.07,
+            "particles": "charm_vein",
+            "sound": "charm_vein"
+        }
+    },
+    "sounds": {
+        "pickup": "pickup_gem"
+    },
+    "script": [
+        "charm",
+        "charms/vein"
+    ],
+    "desc_vars": {
+        "amount": "charm.vein.max"
+    }
+}

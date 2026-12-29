@@ -1,0 +1,15 @@
+{
+    "id": "giant_mushroom_puff",
+    "tags": ["creature"],
+    "count": 26,
+    "shape": "square",
+    "size": [1, 3],
+    "colors": [[214, 160, 100], [186, 124, 70], [150, 88, 40], [240, 110, 80]],
+    "speed": [30, 130],
+    "angle": [0, 360],
+    "gravity": 30,
+    "drag": 2.2,
+    "life": [0.4, 0.9],
+    "shrink": true,
+    "spread": 14
+}

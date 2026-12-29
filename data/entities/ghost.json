@@ -5,6 +5,7 @@
     "name": "entities.ghost",
     "tags": ["enemy", "flying", "undead"],
     "image": "entity/ghost.png",
+    "rig": "ghost",
     "image_offset": [-3, -3],
     "size": [10, 10],
     "corner_radius": 1,

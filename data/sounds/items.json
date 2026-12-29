@@ -1,25 +1,57 @@
 {
+    "chest_item": {"files": ["items/pickup_1.ogg", "items/pickup_2.ogg", "items/pickup_3.ogg"], "volume": 0.18, "pitch": 0.85},
+    "charm_fever": {"files": ["blocks/break_gem_1.ogg", "blocks/break_gem_2.ogg"], "volume": 0.14, "pitch": 1.0, "cooldown": 0.05, "max_instances": 2},
+    "charm_bubble": {"files": ["misc/lava_plop_1.ogg", "misc/lava_plop_2.ogg"], "volume": 0.5, "pitch": 1.5, "cooldown": 0.05, "max_instances": 2},
+    "charm_bubble_back": {"files": ["misc/lava_plop_1.ogg", "misc/lava_plop_2.ogg"], "volume": 0.16, "pitch": 1.9, "cooldown": 0.05, "max_instances": 2},
+    "charm_headwind": {"files": ["entities/long_jump_1.ogg", "entities/long_jump_2.ogg"], "volume": 0.14, "pitch": 0.7, "cooldown": 0.3, "max_instances": 2},
+    "charm_sting": {"files": ["entities/poison_splat_1.ogg", "entities/poison_splat_2.ogg"], "volume": 0.14, "pitch": 1.0, "cooldown": 0.12, "max_instances": 2},
+    "charm_ember": {"files": ["items/burn_1.ogg", "items/burn_2.ogg", "items/burn_3.ogg"], "volume": 0.2, "pitch": 1.0, "cooldown": 0.12, "max_instances": 2},
+    "fire_out": {"files": ["misc/sizzle_1.ogg", "misc/sizzle_2.ogg", "misc/sizzle_3.ogg"], "volume": 0.22, "pitch": 1.1, "cooldown": 0.2, "max_instances": 2},
+    "charm_mirror": {"files": ["entities/parry_1.ogg", "entities/parry_2.ogg"], "volume": 0.3, "pitch": 0.8, "cooldown": 0.05, "max_instances": 2},
+    "charm_meteor": {"files": ["blocks/rock_collapse_1.ogg", "blocks/rock_collapse_2.ogg", "blocks/rock_collapse_3.ogg"], "volume": 0.5, "pitch": 0.75, "cooldown": 0.1, "max_instances": 2},
+    "charm_scavenger": {"files": ["items/heart_up_1.ogg"], "volume": 0.35, "pitch": 1.0, "cooldown": 0.1, "max_instances": 2},
+    "charm_embrace": {"files": ["items/heart_up_1.ogg"], "volume": 0.6, "pitch": 0.85, "cooldown": 0.1, "max_instances": 2},
+    "charm_trail": {"files": ["blocks/waystone_teleport_1.ogg"], "volume": 0.35, "pitch": 1.15, "cooldown": 0.1, "max_instances": 2},
+    "charm_ricochet": {"files": ["entities/parry_1.ogg", "entities/parry_2.ogg"], "volume": 0.14, "pitch": 1.0, "cooldown": 0.05, "max_instances": 2},
+    "charm_updraft": {"files": ["entities/long_jump_1.ogg", "entities/long_jump_2.ogg"], "volume": 0.45, "pitch": 0.75, "cooldown": 0.1, "max_instances": 2},
+    "charm_decoy": {"files": ["entities/player_swing_1.ogg", "entities/player_swing_2.ogg"], "volume": 0.35, "pitch": 0.65, "cooldown": 0.05, "max_instances": 2},
+    "pet_poof": {"files": ["entities/player_swing_1.ogg", "entities/player_swing_2.ogg"], "volume": 0.2, "pitch": 0.8, "cooldown": 0.1, "max_instances": 2},
+    "charm_cloud": {"files": ["entities/long_jump_1.ogg", "entities/long_jump_2.ogg"], "volume": 0.32, "pitch": 1.2, "cooldown": 0.05, "max_instances": 2},
+    "charm_phoenix": {"files": ["items/heart_up_1.ogg"], "volume": 0.8, "pitch": 0.7, "cooldown": 0.05, "max_instances": 2},
+    "charm_vein": {"files": ["blocks/break_gem_1.ogg", "blocks/break_gem_2.ogg"], "volume": 0.22, "pitch": 1.1, "cooldown": 0.05, "max_instances": 2},
+    "charm_magpie": {"files": ["items/coins_1.ogg", "items/coins_2.ogg"], "volume": 0.25, "pitch": 1.1, "cooldown": 0.05, "max_instances": 2},
+    "charm_thread": {"files": ["entities/player_swing_1.ogg", "entities/player_swing_2.ogg"], "volume": 0.2, "pitch": 1.3, "cooldown": 0.05, "max_instances": 2},
+    "charm_cat": {"files": ["entities/land_1.ogg", "entities/land_2.ogg"], "volume": 0.2, "pitch": 0.8, "cooldown": 0.05, "max_instances": 2},
+    "charm_echo": {"files": ["entities/hit_1.ogg", "entities/hit_2.ogg", "entities/hit_3.ogg"], "volume": 0.28, "pitch": 0.75, "cooldown": 0.05, "max_instances": 2},
+    "charm_jelly": {"files": ["entities/slime_step_1.ogg", "entities/slime_step_2.ogg", "entities/slime_step_3.ogg"], "volume": 0.4, "pitch": 0.9, "cooldown": 0.05, "max_instances": 2},
     "pickup": {
-        "files": ["items/pickup_1.ogg", "items/pickup_2.ogg", "items/pickup_3.ogg", "items/pickup_4.ogg"],
-        "volume": 0.35,
-        "cooldown": 0.06
+        "files": ["items/pickup_1.ogg", "items/pickup_2.ogg", "items/pickup_3.ogg"],
+        "volume": 0.3,
+        "cooldown": 0.06,
+        "max_instances": 3
     },
     "pickup_ore": {
-        "files": ["items/pickup_ore_1.ogg", "items/pickup_ore_2.ogg", "items/pickup_ore_3.ogg"],
-        "volume": 0.4,
-        "cooldown": 0.08,
-        "max_instances": 2
+        "files": ["items/pickup_1.ogg", "items/pickup_2.ogg", "items/pickup_3.ogg"],
+        "volume": 0.3,
+        "cooldown": 0.06,
+        "max_instances": 3
     },
     "pickup_gem": {
+        "files": ["items/pickup_1.ogg", "items/pickup_2.ogg", "items/pickup_3.ogg"],
+        "volume": 0.3,
+        "cooldown": 0.06,
+        "max_instances": 3
+    },
+    "pickup_bottle": {
+        "files": ["items/pickup_1.ogg", "items/pickup_2.ogg", "items/pickup_3.ogg"],
+        "volume": 0.3,
+        "cooldown": 0.06,
+        "max_instances": 3
+    },
+    "revive_channel": {
         "files": ["items/pickup_gem_1.ogg"],
         "volume": 0.4,
         "cooldown": 0.12,
-        "max_instances": 2
-    },
-    "pickup_bottle": {
-        "files": ["items/pickup_bottle_1.ogg", "items/pickup_bottle_2.ogg"],
-        "volume": 0.4,
-        "cooldown": 0.08,
         "max_instances": 2
     },
     "heart_up": {
@@ -54,7 +86,8 @@
     "pickup_coin": {
         "files": ["items/pickup_coin_1.ogg"],
         "volume": 0.4,
-        "cooldown": 0.06
+        "cooldown": 0.14,
+        "max_instances": 2
     },
     "place_torch": {
         "files": ["items/fuse_1.ogg"],

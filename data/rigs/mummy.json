@@ -1,0 +1,49 @@
+{
+    "id": "mummy",
+    "tags": ["biped"],
+    "rate": 20,
+    "follow": 30,
+    "jump": 40,
+    "pivot": 5,
+    "wave": 0,
+    "lid": 0.9,
+    "parts": {
+        "rear_foot": {"box": [2, 12, 5, 4], "phase": 0, "wave": {"speed": 2.5, "move": [1.5, 1], "angle": 20}},
+        "front_foot": {"box": [9, 12, 5, 4], "phase": 0.5, "wave": {"speed": 2.5, "phase": 0.5, "move": [1.5, 1], "angle": 20}}
+    },
+    "eyes": [],
+    "blink": {"every": [1.8, 5], "time": [0.09, 0.14]},
+    "gait": {"from": 6, "run": 130, "full": 45, "stride": 6, "length": 1.6, "lift": 0.8, "swing": 0, "rate": 16},
+    "breath": {"speed": 0.2, "pixels": 1},
+    "spring": {"pull": 420, "damp": 17, "most": 0.3},
+    "kick": 2,
+    "kick_lean": 14,
+    "kick_time": 0.2,
+    "hit_squash": 2.5,
+    "land": {"speed": 330, "least": 0.25, "squash": 6.5, "leap": 3.5, "particles": "cave_dust"},
+    "poses": {
+        "idle": {"lean": 0},
+        "walk": {"lean": -5, "body": [0, 0]},
+        "run": {"lean": -6, "body": [1, 0]},
+        "rise": {"lean": -3, "body": [0, -1], "parts": {"rear_foot": [-1, 1, 25], "front_foot": [1, -1, -15]}, "size": [0.95, 1.05]},
+        "fall": {"lean": 3, "body": [0, 0], "parts": {"rear_foot": [-2, -1, 20], "front_foot": [2, 0, -20]}, "size": [0.97, 1.03]},
+        "swim": {"lean": 18, "wave": 1},
+        "climb": {"lean": 0, "body": [1, 0]},
+        "windup": {
+            "lean": -18,
+            "body": [-1, 0],
+            "parts": {"rear_foot": [-1, 0, 0], "front_foot": [0, 0, 0]},
+            "size": [1.06, 0.93],
+            "rate": 14
+        },
+        "strike": {
+            "lean": 18,
+            "body": [3, 0],
+            "parts": {"rear_foot": [-1, 0, 10], "front_foot": [2, -0.5, -10]},
+            "rate": 40,
+            "snap": 3
+        },
+        "mine": {"lean": 12, "body": [1.5, 1], "beat": 4.4, "rate": 30},
+        "dead": {"rate": 12}
+    }
+}

@@ -1,0 +1,25 @@
+{
+    "id": "slime",
+    "tags": [],
+    "rate": 18,
+    "follow": 24,
+    "jump": 40,
+    "spring": {"pull": 260, "damp": 6, "most": 0.4},
+    "kick": 0,
+    "kick_lean": 0,
+    "kick_time": 0.2,
+    "hit_squash": 5,
+    "poses": {
+        "idle": {},
+        "rise": {"size": [0.87, 1.15]},
+        "fall": {"size": [0.94, 1.08]},
+        "windup": {"size": [1.2, 0.76], "rate": 10},
+        "strike": {"size": [0.9, 1.12]},
+        "dead": {"size": [1.3, 0.6]}
+    },
+    "eyes": [[5, 10, 1, 1], [12, 10, 1, 1]],
+    "blink": {"every": [1.5, 4], "time": [0.1, 0.16]},
+    "lid": 0.7,
+    "breath": {"speed": 0.55, "size": 0.045},
+    "land": {"speed": 320, "least": 0.1, "squash": 7, "leap": 5, "particles": "slime_crawl"}
+}

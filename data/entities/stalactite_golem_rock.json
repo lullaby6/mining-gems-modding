@@ -1,5 +1,6 @@
 {
     "id": "stalactite_golem_rock",
+    "streak": true,
     "class": "ThrownRock",
     "script": "thrown_rock",
     "name": "items.stalactite_golem_rock",

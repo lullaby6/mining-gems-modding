@@ -1,0 +1,51 @@
+{
+    "id": "charm_jelly",
+    "name": "items.charm_jelly",
+    "description": "items.charm_jelly.description",
+    "tags": [
+        "charm",
+        "rare",
+        "mobility"
+    ],
+    "category": "charm",
+    "rarity": "rare",
+    "image": "item/charm/jelly.png",
+    "stack": 1,
+    "held_scale": 1.15,
+    "particle_color": [
+        240,
+        120,
+        180
+    ],
+    "charm": {
+        "grants": [
+            "no_fall_damage"
+        ],
+        "bounce": {
+            "min_height": 3.5,
+            "restitution": 0.65,
+            "max_height": 7,
+            "squash": [
+                1.3,
+                0.7
+            ],
+            "particles": "charm_jelly",
+            "sound": "charm_jelly",
+            "shake": {
+                "intensity": 0,
+                "duration": 0.1,
+                "decay": true
+            }
+        }
+    },
+    "sounds": {
+        "pickup": "pickup_gem"
+    },
+    "script": [
+        "charm",
+        "charms/bounce"
+    ],
+    "desc_vars": {
+        "height": "charm.bounce.min_height"
+    }
+}

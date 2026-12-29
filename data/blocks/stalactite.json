@@ -19,7 +19,7 @@
         116,
         112
     ],
-    "break_particles": "debris",
+    "break_particles": ["debris", "break_dust"],
     "mine_particles": "mining_chips",
     "mine_particle_interval": 0.07,
     "decoration": {
@@ -44,6 +44,7 @@
             "obsidian",
             "sandstone",
             "moss",
+            "mycelium",
             "#stalactite_block"
         ],
         "body": {
@@ -55,6 +56,7 @@
         }
     },
     "falls": {
+        "parry_breaks": true,
         "break_height": 0,
         "break_in": [
             "lava",

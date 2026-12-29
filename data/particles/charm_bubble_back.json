@@ -1,0 +1,1 @@
+{"id": "charm_bubble_back", "tags": ["charm"], "count": 10, "shape": "square", "size": [1, 1.5], "colors": [[255, 255, 255], [190, 238, 252], [120, 200, 236]], "speed": [8, 24], "angle": [240, 300], "gravity": -20, "drag": 2, "life": [0.3, 0.6], "shrink": true, "fade": true, "spread": 9}

@@ -1,0 +1,15 @@
+{
+    "id": "red_spore_pop",
+    "tags": ["creature"],
+    "count": 12,
+    "shape": "square",
+    "size": [1, 3],
+    "colors": [[240, 74, 52], [190, 40, 36], [255, 150, 110], [245, 235, 225]],
+    "speed": [30, 120],
+    "angle": [0, 360],
+    "gravity": 140,
+    "drag": 1.6,
+    "life": [0.25, 0.6],
+    "shrink": true,
+    "spread": 3
+}

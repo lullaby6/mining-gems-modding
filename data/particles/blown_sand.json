@@ -1,0 +1,15 @@
+{
+    "id": "blown_sand",
+    "tags": ["block"],
+    "ambient": {"rate": 120, "spawn": "cave_air", "min_depth": 4, "attempts": 4, "biomes": ["desert"], "gust": [9, 0.45]},
+    "count": 1,
+    "size": [0.75, 1.25],
+    "colors": [[250, 235, 176], [226, 196, 128], [204, 170, 104]],
+    "speed": [60, 130],
+    "angle": [-6, 10],
+    "gravity": 6,
+    "life": [0.6, 1.5],
+    "shrink": false,
+    "fade": true,
+    "shape": "square"
+}
