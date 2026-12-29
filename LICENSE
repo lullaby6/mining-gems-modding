@@ -4,18 +4,34 @@ Copyright (c) 2026 Luciano Brumer ("lullaby6"). All rights reserved.
 This software, including its source code, game data, images, texts and other
 original content (the "Game"), is proprietary and is protected by copyright.
 
-1. No permission is given to copy, modify, publish, distribute, sublicense,
-   sell or create derivative works of the Game, in whole or in part, without
-   the prior written permission of the copyright holder.
+1. Except as section 3 allows, no permission is given to copy, modify,
+   publish, distribute, sublicense, sell or create derivative works of the
+   Game, in whole or in part, without the prior written permission of the
+   copyright holder.
 
 2. If you obtained the Game from the copyright holder or from an authorized
    store, you may install and play it for personal use, under the terms of that
    store. You may record, stream and share videos and screenshots of the Game,
    and earn money from them.
 
-3. Having access to the source code does not grant any right to use it.
+3. You may create mods for the Game and share them, free of charge, under these
+   conditions:
+   a. A mod may include modified copies of the data files, texts and images of
+      the Game, only as far as the mod needs them. It may not include the
+      program, its source code, or enough of the Game to play without it.
+   b. Mods may not be sold, nor offered only in exchange for payment.
+   c. A mod must not be presented as official or as made by the copyright
+      holder.
+   d. You keep the rights to your own original work in a mod, and you are
+      responsible for having the rights to everything else you put in it.
+   e. The Game may copy mods between players who play together, as part of its
+      multiplayer.
+   This permission does not cover third-party components: see section 5.
 
-4. Third-party components (fonts, icons, sounds and software libraries) belong
+4. Having access to the source code does not grant any right to use it, other
+   than what section 3 allows.
+
+5. Third-party components (fonts, icons, sounds and software libraries) belong
    to their respective owners and remain under their own licenses. See
    CREDITS.md and THIRD_PARTY_LICENSES.txt.
 

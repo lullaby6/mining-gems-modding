@@ -15,6 +15,7 @@ A mod adds or changes blocks, items, creatures, biomes, sounds, images and langu
 - [Testing and fixing mistakes](#testing-and-fixing-mistakes)
 - [Multiplayer](#multiplayer)
 - [What a mod can't do](#what-a-mod-cant-do)
+- [Sharing your mods](#sharing-your-mods)
 
 Every file of the game is written the same way as yours, so the best reference is [data/](data): find something similar to what you want, copy it, and change it.
 
@@ -369,6 +370,10 @@ A dedicated server uses the mods of its world. To choose others, start it with `
 
 ## What a mod can't do
 
-- **Run code.** Mods of the old Python version of the game that have a `src/` folder don't work here. The ones that only have `data/` and `assets/` can be adapted by changing `game_version`.
+- Run code.
 - Change the settings of the game (`data/config.json`) or its interface (`data/ui/`).
 - Add a behaviour that doesn't exist.
+
+## Sharing your mods
+
+You can create mods and share them for free, and they can include modified copies of the game's data, texts and images. You can't sell them or present them as official. The sounds, fonts and icons made by other people have their own licenses: they're listed in [CREDITS.md](CREDITS.md). The full terms are in section 3 of the [LICENSE](LICENSE).

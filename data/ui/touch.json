@@ -15,6 +15,7 @@
     "menu_scroll_step": 36,
     "menu_drag_slop": 14,
     "stick": {
+        "actions": {"left": "left", "right": "right", "up": "jump", "down": "down", "run": "sprint"},
         "zone": [0.0, 0.3, 0.4, 1.0],
         "rest": [170, 160],
         "radius": 30,
