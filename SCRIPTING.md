@@ -14,7 +14,7 @@ A script says: **when** something happens, **if** some things are true, **do** o
 - [Limits and mistakes](#limits-and-mistakes)
 - [Triggers](#triggers) · [Conditions](#conditions) · [Effects](#effects) · [Values](#values) · [Who](#who) · [Where](#where)
 
-[examples/script_examples/](examples/script_examples) is a mod that uses most of this. Copy that folder to `mods/` to try it.
+The example mods of [mods/](mods) use scripts, except the language. [bounty_charm](mods/bounty_charm) has the shortest one: start there.
 
 ## Your first script
 

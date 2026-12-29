@@ -373,7 +373,7 @@ Weapons don't need one: `attack` and `damage` are enough. Creatures and structur
 ]
 ```
 
-There are more than 60 triggers, 50 conditions and 70 effects, and a script can be a file of `scripts/` to use it in many things. [SCRIPTING.md](SCRIPTING.md) explains them all, and [examples/script_examples/](examples/script_examples) is a mod that you can copy to `mods/` to try them.
+There are more than 60 triggers, 50 conditions and 70 effects, and a script can be a file of `scripts/` to use it in many things. [SCRIPTING.md](SCRIPTING.md) explains them all, and most of the [example mods](#mods-to-learn-from) use them.
 
 ## Mods to learn from
 
@@ -413,4 +413,4 @@ A dedicated server uses the mods of its world. To choose others, start it with `
 
 ## Sharing your mods
 
-You can create mods and share them for free, and they can include modified copies of the game's data, texts and images. You can't sell them or present them as official. The sounds, fonts and icons made by other people have their own licenses: they're listed in [CREDITS.md](CREDITS.md). The full terms are in section 3 of the [LICENSE](LICENSE).
+You can create mods and share them for free, and they can include modified copies of the game's data, texts and images. You can't sell them or present them as official. The sounds, fonts and icons made by other people have their own licenses: they're listed in `CREDITS.md`. The full terms are in section 3 of `LICENSE`. Both files are in the folder of the game.
