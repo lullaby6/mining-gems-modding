@@ -1,4 +1,4 @@
-# Modding Mining Gems
+# Mining Gems Modding
 
 A mod adds or changes blocks, items, creatures, biomes, sounds, images and languages, using only JSON files, PNG images and sound files. There's no programming: you combine the behaviours that the game already has, and write your own [scripts](SCRIPTING.md) in JSON: when something happens, do this.
 
