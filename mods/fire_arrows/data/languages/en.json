@@ -1,0 +1,5 @@
+{
+    "items.fire_arrow": "Fire Arrow",
+    "items.fire_arrow.description": "The bow and the crossbow shoot these first. They set enemies on fire.",
+    "entities.fire_arrow": "Fire Arrow"
+}

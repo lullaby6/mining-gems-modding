@@ -1,0 +1,19 @@
+{
+    "description": "What hits with this can poison. Who uses it chooses how often and for how long.",
+    "params": {"chance": 0.25, "time": 4},
+    "rules": [
+        {
+            "on": "hit",
+            "chance": "$chance",
+            "if": [
+                {"condition": "alive", "who": "target"},
+                {"not": {"condition": "has_effect", "who": "target", "effect": "poison"}}
+            ],
+            "do": [
+                {"effect": "apply", "to": "target", "id": "poison", "time": "$time"},
+                {"effect": "particles", "at": "target", "id": "poison_burst"},
+                {"effect": "sound", "at": "target", "id": "poison_splat"}
+            ]
+        }
+    ]
+}

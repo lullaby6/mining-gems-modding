@@ -1,0 +1,11 @@
+{
+    "id": "fire_arrow",
+    "name": "items.fire_arrow",
+    "description": "items.fire_arrow.description",
+    "tags": ["ammo", "ranged"],
+    "image": "item/fire_arrow.png",
+    "category": "ammo",
+    "stack": 64,
+    "drop_light": {"radius": 34, "color": [255, 170, 80], "intensity": 0.5, "flicker": 0.1},
+    "script": null
+}

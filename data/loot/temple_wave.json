@@ -10,9 +10,9 @@
         {"item": "silver", "weight": 8, "count": [1, 2], "min_depth": 60},
         {"item": "gold", "weight": 6, "count": [1, 2], "min_depth": 100},
         {"item": "coin", "weight": 14, "count": [1, 2], "max": 3},
-        {"item": "potion_health", "weight": 5, "count": [1, 1], "max": 1},
+        {"item": "potion_health", "weight": 5, "count": 1, "max": 1},
         {"item": "torch", "weight": 6, "count": [2, 4], "max": 4},
         {"item": "arrow", "weight": 6, "count": [2, 4], "max": 4},
-        {"item": "dynamite", "weight": 3, "count": [1, 1], "max": 1}
+        {"item": "dynamite", "weight": 3, "count": 1, "max": 1}
     ]
 }

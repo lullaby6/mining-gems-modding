@@ -1,0 +1,30 @@
+{
+    "id": "katana",
+    "name": "items.katana",
+    "description": "items.katana.description",
+    "tags": ["weapon", "usable", "melee", "epic"],
+    "image": "item/katana.png",
+    "category": "weapon",
+    "rarity": "epic",
+    "tool": "sword",
+    "mining_speed": 0.3,
+    "held_scale": 1.6,
+    "damage": 3,
+    "knockback": [190, 130],
+    "attack_cooldown": 0.55,
+    "swing_time": 0.26,
+    "hit_stop": 0.06,
+    "hit_shake": {"intensity": 2, "duration": 0.12, "decay": true},
+    "attack": {
+        "reach": 4.4,
+        "cone": 55,
+        "slash": "particle/long_slash.png",
+        "slash_angle": 0,
+        "slash_life": 0.18
+    },
+    "stack": 1,
+    "cooldown": "katana_dash",
+    "sounds": {"swing": "katana_swing", "hit": "hit", "pickup": "pickup"},
+    "script": null,
+    "scripts": [{"script": "dash_cut", "damage": 6, "cooldown": 4}]
+}

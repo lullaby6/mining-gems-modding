@@ -1,0 +1,11 @@
+{
+    "trade": {
+        "stock": {
+            "cave": {
+                "random": [
+                    {"weight": 1, "offers": [{"item": "charm_bounty", "count": 1, "price": [12, 16], "max": 1}]}
+                ]
+            }
+        }
+    }
+}

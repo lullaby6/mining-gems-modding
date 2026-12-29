@@ -1,0 +1,16 @@
+{
+    "id": "lodestone_shards",
+    "tags": ["creature"],
+    "count": 22,
+    "shape": "square",
+    "size": [1, 3],
+    "colors": [[96, 98, 116], [130, 134, 154], [66, 66, 82], [235, 80, 70], [90, 140, 245]],
+    "speed": [40, 150],
+    "angle": [0, 360],
+    "gravity": 380,
+    "drag": 1.5,
+    "life": [0.4, 0.9],
+    "shrink": true,
+    "fade": true,
+    "spread": 4
+}

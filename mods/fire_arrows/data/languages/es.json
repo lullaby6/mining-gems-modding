@@ -1,0 +1,5 @@
+{
+    "items.fire_arrow": "Flecha de fuego",
+    "items.fire_arrow.description": "El arco y la ballesta disparan estas primero. Prenden fuego a los enemigos.",
+    "entities.fire_arrow": "Flecha de fuego"
+}

@@ -1,5 +1,5 @@
 {
-    "z": 20,
+    "z": 250,
     "pixel": 3,
     "fill": [28, 18, 11],
     "pressed_fill": [122, 82, 50],
@@ -14,6 +14,7 @@
     "toggled_ring": [255, 214, 96],
     "menu_scroll_step": 36,
     "menu_drag_slop": 14,
+    "hold": 0.18,
     "stick": {
         "actions": {"left": "left", "right": "right", "up": "jump", "down": "down", "run": "sprint"},
         "zone": [0.0, 0.3, 0.4, 1.0],
@@ -21,7 +22,7 @@
         "radius": 30,
         "knob": 13,
         "dead_zone": 0.28,
-        "run": 0.9,
+        "run": 1.8,
         "up": 0.62,
         "down": 0.62,
         "idle_alpha": 70,
@@ -32,13 +33,15 @@
         "knob_ring": [255, 214, 96]
     },
     "buttons": [
-        {"id": "attack", "icon": "sword", "anchor": "bottom_right", "at": [130, 140], "radius": 21, "aim": "attack"},
+        {"id": "attack", "icon": "sword", "anchor": "bottom_right", "at": [130, 140], "radius": 21, "base": 25,
+         "aim": "attack"},
         {"id": "jump", "icon": "jump", "anchor": "bottom_right", "at": [265, 80], "radius": 16, "action": "jump"},
-        {"id": "use", "icon": "hand", "anchor": "bottom_right", "at": [110, 300], "radius": 16, "aim": "use"},
+        {"id": "use", "icon": "hand", "anchor": "bottom_right", "at": [110, 300], "radius": 16, "base": 20,
+         "aim": "use"},
         {"id": "sneak", "icon": "crouch", "anchor": "bottom_right", "at": [270, 210], "radius": 13, "action": "sneak",
          "toggle": true},
-        {"id": "cycle", "icon": "cycle", "anchor": "bottom_right", "at": [235, 325], "radius": 13,
-         "action": "cycle_item", "drag_mouse": true},
+        {"id": "cycle", "icon": "cycle", "anchor": "bottom_right", "at": [235, 325], "radius": 13, "base": 17,
+         "action": "cycle_item"},
         {"id": "charm", "icon": "bolt", "anchor": "bottom_right", "at": [60, 420], "radius": 13,
          "action": "charm_activate", "when": "charms", "tap": true},
         {"id": "pause", "icon": "pause", "anchor": "top_right", "at": [45, 45], "radius": 13, "action": "pause",

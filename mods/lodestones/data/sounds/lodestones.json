@@ -1,0 +1,7 @@
+{
+    "lodestone_hum": {"files": ["entities/parry_1.ogg", "entities/parry_2.ogg"], "volume": 0.12, "range": 14, "pitch": 0.35, "max_instances": 1},
+    "lodestone_hurt": {"files": ["entities/parry_1.ogg", "entities/parry_2.ogg"], "volume": 0.4, "range": 18, "pitch": 0.6, "max_instances": 2},
+    "lodestone_dash": {"files": ["entities/long_jump_1.ogg", "entities/long_jump_2.ogg"], "volume": 0.4, "range": 18, "pitch": 0.6, "max_instances": 2},
+    "lodestone_charge": {"files": ["items/heart_up_1.ogg"], "volume": 0.5, "range": 20, "pitch": 0.45, "max_instances": 2},
+    "lodestone_shock": {"files": ["blocks/rock_collapse_1.ogg", "blocks/rock_collapse_2.ogg", "blocks/rock_collapse_3.ogg"], "volume": 0.55, "range": 22, "pitch": 1.5, "max_instances": 2}
+}

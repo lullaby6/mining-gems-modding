@@ -7,7 +7,7 @@
     "breakable": true,
     "breaks_in_liquid": true,
     "mine_time": 0.05,
-    "drops": {"item": "coin", "chance": 0.15, "count": [1, 1]},
+    "drops": {"item": "coin", "chance": 0.15, "count": 1},
     "particle_color": [240, 180, 50],
     "break_particles": ["leaves"],
     "mine_particles": "mining_chips",
@@ -17,7 +17,7 @@
         "spawn": "floor",
         "biomes": ["fungi"],
         "per_1000": 40,
-        "size": [1, 1],
+        "size": 1,
         "min_depth": 6,
         "on": ["mycelium", "glow_lichen_mycelium"]
     },

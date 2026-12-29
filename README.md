@@ -1,6 +1,6 @@
 # Modding Mining Gems
 
-A mod adds or changes blocks, items, creatures, biomes, sounds, images and languages, using only JSON files, PNG images and sound files. There's no programming: you combine the behaviours that the game already has.
+A mod adds or changes blocks, items, creatures, biomes, sounds, images and languages, using only JSON files, PNG images and sound files. There's no programming: you combine the behaviours that the game already has, and write your own [scripts](SCRIPTING.md) in JSON: when something happens, do this.
 
 - [Quick start](#quick-start)
 - [Folders](#folders)
@@ -12,6 +12,7 @@ A mod adds or changes blocks, items, creatures, biomes, sounds, images and langu
 - [Sounds](#sounds)
 - [Languages](#languages)
 - [Behaviours](#behaviours)
+- [Scripts](#scripts)
 - [Testing and fixing mistakes](#testing-and-fixing-mistakes)
 - [Multiplayer](#multiplayer)
 - [What a mod can't do](#what-a-mod-cant-do)
@@ -57,6 +58,7 @@ mods/
       sounds/                sound definitions
       languages/             texts
       patches/<kind>/        changes to things that already exist
+    scripts/                 when, if and do: see SCRIPTING.md
     assets/
       images/
       sounds/
@@ -80,7 +82,7 @@ A mod for another version can't be turned on. Use `*` for languages and small ch
 
 ## Turning mods on
 
-- **Mods**, in the main menu, shows what's installed. It appears when there's at least one mod.
+- **Mods**, in the main menu, shows what's installed. **Reload** looks at the folder again.
 - **Each world has its own mods.** In **Saves**, the mods button of a slot turns them on and off. A new world starts with all of them on.
 - Changing the mods of a world that already exists can break it: blocks and items of a mod that's off are lost.
 - Mods that only have languages are always on, in every world.
@@ -166,7 +168,7 @@ The block says where it appears, with `veins`. `mods/my_mod/data/blocks/jade_ore
   "solid": true,
   "breakable": true,
   "mine_time": 0.6,
-  "drops": {"item": "jade", "count": [1, 2], "bonus_chance": 0, "bonus_count": [1, 1]},
+  "drops": {"item": "jade", "count": [1, 2], "bonus_chance": 0, "bonus_count": 1},
   "particle_color": [90, 200, 140],
   "break_particles": ["gem_shards", "debris"],
   "mine_particles": "mining_chips",
@@ -280,7 +282,7 @@ The merchant buys what `trade.buys` says and sells what `trade.stock` says. `mod
 }
 ```
 
-`lot` is how many of them he wants for that price. A pair of numbers, such as `[14, 18]`, is a value between the two, chosen every time.
+`lot` is how many of them he wants for that price. A pair of numbers, such as `[14, 18]`, is a value between the two, chosen every time. Wherever the game takes a pair, a single number also works: `"count": 1` is the same as `"count": [1, 1]`.
 
 Chests work the same way. `mods/my_mod/data/patches/loot/chest.json`:
 
@@ -333,7 +335,7 @@ To add a **new language**, the file needs a `"language"` key with its own name:
 }
 ```
 
-It shows up in Options → Language after restarting the game. [mods/polish_lang/](mods/polish_lang) is a complete example, with every text of the game. To make your own:
+It shows up in Options → Language after restarting the game, or after **Reload** in the Mods screen. [mods/polish_lang/](mods/polish_lang) is a complete example, with every text of the game. To make your own:
 
 1. Copy that folder, change its name, and edit `mod.json`.
 2. Copy [data/languages/en.json](data/languages/en.json) over the texts, with the code of your language as its name (`cs.json`, `tr.json`...).
@@ -354,25 +356,60 @@ The pixel font has the letters of western Europe and Cyrillic. The game builds o
 
 Weapons don't need one: `attack` and `damage` are enough. Creatures and structures use the script of the one you copied.
 
+## Scripts
+
+`scripts`, with an *s*, is for what you make yourself. A script says when something happens, if some things are true, and what to do then. This one, in the key `scripts` of a weapon, poisons one of every four times:
+
+```json
+"scripts": [
+  {
+    "on": "hit",
+    "chance": 0.25,
+    "do": [
+      {"effect": "apply", "to": "target", "id": "poison", "time": 4},
+      {"effect": "particles", "at": "target", "id": "poison_burst"}
+    ]
+  }
+]
+```
+
+There are more than 60 triggers, 50 conditions and 70 effects, and a script can be a file of `scripts/` to use it in many things. [SCRIPTING.md](SCRIPTING.md) explains them all, and [examples/script_examples/](examples/script_examples) is a mod that you can copy to `mods/` to try them.
+
+## Mods to learn from
+
+They are in [mods/](mods), each one with its own images, sounds and texts. Copy one and change it.
+
+| Mod | What it adds | What it teaches |
+|---|---|---|
+| [katana](mods/katana) | A slow, strong sword that dashes with right click | A weapon with an ability and a cooldown |
+| [geysers](mods/geysers) | Blocks in the ground of the caves that throw everything up | A block that appears in the world and does something by itself |
+| [fire_arrows](mods/fire_arrows) | Arrows that set enemies on fire | Ammunition for the weapons of the game |
+| [wisp_charm](mods/wisp_charm) | A charm that leaves orbs of light in the dark | A charm that places blocks |
+| [bounty_charm](mods/bounty_charm) | A charm that sometimes pays a coin for a kill | The shortest script |
+| [lodestones](mods/lodestones) | A living magnet that pulls you and gives a shock | A new enemy, with its animations |
+| [polish_lang](mods/polish_lang) | Polish | A language |
+
+**Ammunition:** a weapon that shoots has `ammos` in its `shoots`, a list of `{"item": ..., "entity": ...}`. The first one that the player carries is shot, before the usual arrows. [mods/fire_arrows/data/patches/](mods/fire_arrows/data/patches) adds one to the bow and the crossbow.
+
 ## Testing and fixing mistakes
 
 - When a world opens, the game checks its mods: missing keys, values of the wrong type, and names of things that don't exist. If something is wrong it goes back to the menu and says where, for example `items/jade_blade: "damage" is a text, not a number`.
 - A mod whose files can't be read shows up as incompatible, with the reason, in the Mods screen.
-- After changing your files, go back to the main menu and open the world again. There's no need to restart, except for languages.
+- After changing your files, go back to the main menu and open the world again. There's no need to restart. **Reload**, in the Mods screen, looks at the folder again: it says what's new, updated or removed, and new languages are ready at once.
 - An image that isn't found is drawn as a flat color.
 - To try something quickly, use `/spawn` and `/structure` in the chat of a multiplayer game that you host.
 
 ## Multiplayer
 
-Everyone plays with the mods of the host. Whoever joins without them is asked to download them; the copies stay in `lan_mods/`, and the Mods screen can install or delete them. Mods have no code, so downloading them doesn't run anything. Languages aren't shared: each player has their own.
+Everyone plays with the mods of the host. Whoever joins without them is asked to download them; the copies stay in `lan_mods/`, and the Mods screen can install or delete them. Mods have no code: their scripts can only do what [SCRIPTING.md](SCRIPTING.md) lists, inside of the game. Languages aren't shared: each player has their own.
 
 A dedicated server uses the mods of its world. To choose others, start it with `-mods my_mod,another_mod`, or with `-mods none`.
 
 ## What a mod can't do
 
-- Run code.
+- Run code: scripts are only JSON, and can't reach your files or the internet.
 - Change the settings of the game (`data/config.json`) or its interface (`data/ui/`).
-- Add a behaviour that doesn't exist.
+- Add a trigger, a condition or an effect that doesn't exist, or a new way for a creature to move.
 
 ## Sharing your mods
 

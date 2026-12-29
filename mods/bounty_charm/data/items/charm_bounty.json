@@ -1,0 +1,16 @@
+{
+    "id": "charm_bounty",
+    "name": "items.charm_bounty",
+    "description": "items.charm_bounty.description",
+    "tags": ["charm", "rare", "utility"],
+    "category": "charm",
+    "rarity": "rare",
+    "image": "item/charm/bounty.png",
+    "stack": 1,
+    "held_scale": 1.15,
+    "particle_color": [255, 206, 60],
+    "charm": {},
+    "sounds": {"pickup": "pickup_gem"},
+    "script": "charm",
+    "scripts": [{"script": "bounty", "chance": 0.15}]
+}

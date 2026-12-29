@@ -1,0 +1,16 @@
+{
+    "id": "bounty_glint",
+    "tags": ["charm"],
+    "count": 10,
+    "shape": "square",
+    "size": [1, 2],
+    "colors": [[255, 246, 190], [255, 210, 70], [222, 150, 30]],
+    "speed": [15, 75],
+    "angle": [200, 340],
+    "gravity": 130,
+    "drag": 1,
+    "life": [0.3, 0.7],
+    "shrink": true,
+    "fade": true,
+    "spread": 3
+}

@@ -1,0 +1,3 @@
+{
+    "fire_arrow_hit": {"files": ["misc/sizzle_1.ogg", "misc/sizzle_2.ogg", "misc/sizzle_3.ogg"], "volume": 0.4, "range": 18, "pitch": 1.2, "max_instances": 2}
+}

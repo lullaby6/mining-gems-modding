@@ -1,0 +1,7 @@
+{
+    "name": "Lodestones",
+    "author": "lullaby6",
+    "version": "1.0.0",
+    "game_version": "*",
+    "description": "A new enemy: a living magnet. It stops, pulls you to it and lets go a shock. Run, hide behind a wall, or kill it before."
+}

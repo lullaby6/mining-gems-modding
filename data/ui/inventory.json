@@ -94,6 +94,7 @@
         "line_gap": 5,
         "description_color": [214, 190, 160],
         "stats_color": [176, 218, 200],
+        "mod_color": [122, 118, 114],
         "duration_color": [150, 200, 255],
         "hint_color": [172, 146, 114],
         "equipped_color": [255, 214, 112]

@@ -1,0 +1,16 @@
+{
+    "id": "katana_cut",
+    "tags": ["weapon"],
+    "count": 14,
+    "shape": "square",
+    "size": [1, 2],
+    "colors": [[255, 255, 255], [255, 210, 210], [220, 50, 60]],
+    "speed": [60, 190],
+    "angle": [0, 360],
+    "gravity": 160,
+    "drag": 3,
+    "life": [0.2, 0.45],
+    "shrink": true,
+    "fade": true,
+    "spread": 3
+}

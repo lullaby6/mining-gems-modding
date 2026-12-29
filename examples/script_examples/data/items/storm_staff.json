@@ -1,0 +1,13 @@
+{
+    "id": "storm_staff",
+    "name": "items.storm_staff",
+    "description": "items.storm_staff.description",
+    "tags": ["weapon", "rare", "usable"],
+    "image": "item/iron_spear.png",
+    "category": "weapon",
+    "rarity": "rare",
+    "stack": 1,
+    "held_scale": 1.5,
+    "sounds": {"pickup": "pickup"},
+    "scripts": ["storm"]
+}

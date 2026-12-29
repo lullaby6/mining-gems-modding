@@ -1,0 +1,13 @@
+{
+    "description": "Some of the enemies it kills are worth coins.",
+    "params": {"chance": 0.15, "coins": 1},
+    "on": {"trigger": "kill", "creature": "enemy"},
+    "chance": "$chance",
+    "do": [
+        {"effect": "coins", "amount": "$coins"},
+        {"effect": "text", "at": "target", "text": "+", "value": "$coins", "color": [255, 214, 70]},
+        {"effect": "particles", "at": "target", "id": "bounty_glint"},
+        {"effect": "line", "at": "target", "to": "self", "id": "bounty_glint", "step": 1},
+        {"effect": "sound", "at": "self", "id": "bounty_paid"}
+    ]
+}

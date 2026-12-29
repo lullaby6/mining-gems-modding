@@ -1,0 +1,46 @@
+{
+    "description": "It stops and warns, pulls the players it sees, and then lets go a shock around it.",
+    "params": {"range": 7, "every": 5.5},
+    "on": {"trigger": "tick", "every": "$every"},
+    "if": ["alive", {"condition": "exists", "who": {"who": "foes", "radius": "$range", "in_sight": true}}],
+    "do": [
+        {"effect": "stun", "to": "self", "time": 2.1},
+        {"effect": "sound", "at": "self", "id": "lodestone_charge"},
+        {
+            "effect": "repeat",
+            "times": 4,
+            "every": 0.2,
+            "do": [
+                {"effect": "ring", "at": "self", "id": "lodestone_red", "radius": "2.4 - index * 0.5", "count": 8},
+                {"effect": "ring", "at": "self", "id": "lodestone_blue", "radius": "2.1 - index * 0.5", "count": 8}
+            ]
+        },
+        {"effect": "tint", "to": "self", "color": [255, 226, 110, 120], "time": 0.8},
+        {"effect": "wait", "time": 0.8},
+        {"effect": "if", "if": "!alive", "do": "stop"},
+        {
+            "effect": "repeat",
+            "times": 6,
+            "every": 0.1,
+            "do": {
+                "effect": "if",
+                "if": "alive",
+                "do": {
+                    "effect": "each",
+                    "of": {"who": "foes", "radius": "$range", "in_sight": true},
+                    "do": [
+                        {"effect": "pull", "to": "target", "from": "self", "speed": 7, "lift": 0.5},
+                        {"effect": "line", "at": "target", "to": "self", "id": "lodestone_red", "step": 0.8}
+                    ]
+                }
+            }
+        },
+        {"effect": "wait", "time": 1.0},
+        {"effect": "if", "if": "!alive", "do": "stop"},
+        {"effect": "sound", "at": "self", "id": "lodestone_shock"},
+        {"effect": "wave", "at": "self", "radius": 1.8},
+        {"effect": "ring", "at": "self", "id": "lodestone_blue", "radius": 1.8, "count": 20},
+        {"effect": "shake", "at": "self", "intensity": 2.5, "time": 0.2},
+        {"effect": "damage", "to": {"who": "foes", "radius": 2, "in_sight": true}, "amount": 1, "push": 14, "from": "self"}
+    ]
+}

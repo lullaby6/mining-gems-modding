@@ -1,0 +1,5 @@
+{
+    "items.charm_wisp": "Wisp",
+    "items.charm_wisp.description": "Leaves an orb of light behind you where it's too dark.",
+    "blocks.light_orb": "Light Orb"
+}

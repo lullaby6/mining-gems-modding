@@ -1,0 +1,16 @@
+{
+    "id": "geyser_steam",
+    "tags": ["block"],
+    "count": 7,
+    "shape": "square",
+    "size": [2, 5],
+    "colors": [[255, 255, 255], [226, 240, 244], [190, 216, 224], [150, 215, 228]],
+    "speed": [110, 270],
+    "angle": [265, 275],
+    "gravity": 0,
+    "drag": 1.4,
+    "life": [0.5, 1.0],
+    "shrink": true,
+    "fade": true,
+    "spread": 4
+}

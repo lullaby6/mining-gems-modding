@@ -1,0 +1,11 @@
+{
+    "trade": {
+        "stock": {
+            "cave": {
+                "random": [
+                    {"weight": 2, "offers": [{"item": "katana", "count": 1, "price": [18, 22], "max": 1}]}
+                ]
+            }
+        }
+    }
+}

@@ -1,0 +1,7 @@
+{
+    "name": "Wisp Charm",
+    "author": "lullaby6",
+    "version": "1.0.0",
+    "game_version": "*",
+    "description": "A charm that leaves an orb of light behind you wherever it's too dark."
+}

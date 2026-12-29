@@ -1,0 +1,42 @@
+{
+    "description": "Right click: it dashes forward, cuts whoever is in the way and nothing hurts it meanwhile.",
+    "params": {"damage": 6, "speed": 26, "cooldown": 4},
+    "rules": [
+        {
+            "on": "use",
+            "do": [
+                {"effect": "cooldown", "time": "$cooldown"},
+                {"effect": "invulnerable", "time": 0.4},
+                {"effect": "sound", "at": "self", "id": "katana_dash"},
+                {"effect": "squash", "x": 1.4, "y": 0.7},
+                {"effect": "ring", "at": "self", "id": "katana_wind", "radius": 0.6, "count": 8},
+                {
+                    "effect": "repeat",
+                    "times": 5,
+                    "every": 0.05,
+                    "do": [
+                        {"effect": "motion", "x": "$speed", "y": 0, "forward": true},
+                        {"effect": "particles", "at": "self", "id": "katana_wind"},
+                        {
+                            "effect": "each",
+                            "of": {"who": "foes", "radius": 1.8},
+                            "do": {
+                                "effect": "if",
+                                "if": {"not": {"condition": "invulnerable", "who": "target"}},
+                                "do": [
+                                    {"effect": "damage", "to": "target", "amount": "$damage", "push": 7, "crit": true},
+                                    {"effect": "hit_flash", "at": "target", "kind": "crit"},
+                                    {"effect": "particles", "at": "target", "id": "katana_cut"},
+                                    {"effect": "sound", "at": "target", "id": "crit_hit"},
+                                    {"effect": "shake", "at": "target", "intensity": 2.5, "time": 0.15}
+                                ]
+                            }
+                        }
+                    ]
+                },
+                {"effect": "wait", "time": 0.26},
+                {"effect": "motion", "x": 6, "forward": true}
+            ]
+        }
+    ]
+}

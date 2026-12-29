@@ -1,0 +1,16 @@
+{
+    "id": "katana_wind",
+    "tags": ["weapon"],
+    "count": 6,
+    "shape": "square",
+    "size": [1, 2.5],
+    "colors": [[255, 255, 255], [200, 220, 245], [240, 90, 100]],
+    "speed": [5, 40],
+    "angle": [0, 360],
+    "gravity": 0,
+    "drag": 3,
+    "life": [0.15, 0.35],
+    "shrink": true,
+    "fade": true,
+    "spread": 6
+}

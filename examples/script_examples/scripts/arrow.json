@@ -1,0 +1,9 @@
+{
+    "description": "It has the name of something of the game, and that's fine: this one is script_examples:arrow. It's for every arrow.",
+    "attach": {"entities": "arrow"},
+    "on": "hit_block",
+    "do": [
+        {"effect": "ring", "at": "event", "id": "ore_sparkle", "radius": 0.8, "count": 8, "color": [255, 220, 130]},
+        {"effect": "flash", "at": "event", "radius": 3, "time": 0.4}
+    ]
+}

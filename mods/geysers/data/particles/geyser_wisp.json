@@ -1,0 +1,16 @@
+{
+    "id": "geyser_wisp",
+    "tags": ["block"],
+    "count": 1,
+    "shape": "square",
+    "size": [1, 2.5],
+    "colors": [[230, 242, 246], [190, 214, 222]],
+    "speed": [8, 20],
+    "angle": [255, 285],
+    "gravity": -12,
+    "drag": 0.8,
+    "life": [0.6, 1.2],
+    "shrink": true,
+    "fade": true,
+    "spread": 2
+}

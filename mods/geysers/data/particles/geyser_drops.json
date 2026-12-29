@@ -1,0 +1,16 @@
+{
+    "id": "geyser_drops",
+    "tags": ["block"],
+    "count": 5,
+    "shape": "square",
+    "size": [1, 2],
+    "colors": [[130, 225, 235], [70, 180, 200], [240, 252, 255]],
+    "speed": [50, 110],
+    "angle": [245, 295],
+    "gravity": 320,
+    "drag": 0.5,
+    "life": [0.3, 0.6],
+    "shrink": true,
+    "fade": true,
+    "spread": 3
+}

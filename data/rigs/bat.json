@@ -19,8 +19,8 @@
     },
     "flies": true,
     "parts": {
-        "wing_l": {"on": "body", "box": [0, 0, 6, 6], "joint": [6, 4], "wave": {"speed": 5, "angle": 34, "moving": 1.4}},
-        "wing_r": {"on": "body", "box": [13, 0, 5, 5], "joint": [13, 3], "wave": {"speed": 5, "angle": -34, "moving": 1.4}}
+        "wing_l": {"on": "body", "box": [0, 0, 7, 6], "joint": [7, 4], "root": 3, "wave": {"speed": 5, "angle": 34, "moving": 1.4}},
+        "wing_r": {"on": "body", "box": [12, 0, 6, 5], "joint": [12, 4], "root": 3, "wave": {"speed": 5, "angle": -34, "moving": 1.4}}
     },
     "gait": {"from": 4, "full": 60, "stride": 30},
     "breath": {"speed": 2.5, "size": 0.04}

@@ -1,0 +1,22 @@
+{
+    "description": "Counts what each player kills. Every tenth one is a prize.",
+    "attach": {"entities": "player"},
+    "rules": [
+        {
+            "on": {"trigger": "kill", "creature": "enemy"},
+            "do": [
+                {"effect": "add_var", "name": "streak"},
+                {
+                    "effect": "if",
+                    "if": "self.var.streak >= 10",
+                    "do": [
+                        {"effect": "set_var", "name": "streak", "value": 0},
+                        {"effect": "coins", "amount": 1},
+                        {"effect": "notice", "title": "script_examples.streak.title", "text": "script_examples.streak.text"}
+                    ]
+                }
+            ]
+        },
+        {"on": "death", "do": {"effect": "set_var", "name": "streak", "value": 0}}
+    ]
+}

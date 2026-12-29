@@ -1,0 +1,26 @@
+{
+    "id": "lodestone",
+    "tags": [],
+    "rate": 16,
+    "follow": 20,
+    "jump": 40,
+    "spring": {"pull": 420, "damp": 17, "most": 0.3},
+    "kick": 2,
+    "kick_lean": 10,
+    "kick_time": 0.2,
+    "hit_squash": 3,
+    "poses": {
+        "idle": {},
+        "walk": {"lean": 6},
+        "windup": {"lean": -20, "size": [1.1, 0.9], "body": [-2, 0]},
+        "strike": {"lean": 25, "size": [0.92, 1.1], "body": [2, 0], "rate": 40},
+        "dead": {"size": [1.15, 0.8]}
+    },
+    "flies": true,
+    "parts": {
+        "red": {"on": "body", "box": [1, 0, 5, 5], "joint": [3.5, 5], "lag": 1, "lag_x": 0.02, "wave": {"speed": 0.9, "angle": 9}},
+        "blue": {"on": "body", "box": [10, 0, 5, 5], "joint": [12.5, 5], "lag": 1, "lag_x": 0.02, "wave": {"speed": 0.9, "angle": -9}}
+    },
+    "gait": {"from": 4, "full": 50, "stride": 30},
+    "breath": {"speed": 0.7, "size": 0.03, "pixels": 1}
+}

@@ -23,7 +23,7 @@
     "hit_particles": "hit",
     "death_particles": "skeleton_death",
     "sounds": {"hurt": "slime_hurt", "death": "break_pot", "jump": "land", "land": "land", "step": "land", "attack": "slime_attack", "emerge": "slime_emerge"},
-    "drops": {"tag": "charm", "chance": 0.12, "count": [1, 1]},
+    "drops": {"tag": "charm", "chance": 0.12, "count": 1},
     "step_interval": 0.6,
     "death_animation": {"duration": 0.55, "spin": 50, "hop": 110, "flash": [255, 255, 255, 200]},
     "fall_damage": {"min_height": 6, "per_block": 0.25},

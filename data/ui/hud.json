@@ -188,7 +188,8 @@
             "lan_temple_tp": {"icon": "warning", "color": [255, 130, 100], "sound": "ui_warning"},
             "miner_died": {"icon": "skull", "color": [255, 120, 110], "sound": "player_death"},
             "miner_no_coins": {"icon": "coins", "color": [255, 170, 90], "sound": "ui_failure"},
-            "miner_limit": {"icon": "users", "color": [255, 170, 90], "sound": "ui_failure"}
+            "miner_limit": {"icon": "users", "color": [255, 170, 90], "sound": "ui_failure"},
+            "script": {"icon": "comment", "color": [255, 214, 120], "sound": "ui_click"}
         }
     },
     "chest_tag": {"font_size": 12, "shadow": [20, 12, 6], "above": 4, "icon_gap": 4, "locked_color": [150, 142, 160],

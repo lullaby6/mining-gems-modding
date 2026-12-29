@@ -67,7 +67,8 @@
             "distance_weight": 0.45,
             "base_score": 1.0,
             "intent_dead_zone": 0.35,
-            "throw_distance": 6
+            "throw_distance": 6,
+            "throw_range": [2, 12]
         }
     },
     "settings": {
@@ -348,6 +349,35 @@
         "name_max": 40,
         "author_max": 40,
         "description_max": 300
+    },
+    "scripts": {
+        "limits": {"depth": 16, "work": 20000, "waiting": 500, "repeat": 200, "steps": 2000},
+        "radius": 10,
+        "widest": 16,
+        "room_radius": 4,
+        "walks": 8,
+        "falls": 40,
+        "least_every": 0.05,
+        "most_places": 64,
+        "most_items": 999,
+        "most_vars": 200,
+        "most_damage": 1000,
+        "most_speed": 4,
+        "most_at_once": 20,
+        "most_creatures": 120,
+        "most_particles": 100,
+        "most_shake": 12,
+        "longest_stop": 0.2,
+        "longest_text": 40,
+        "push_lift": 0.5,
+        "push_stun": 0.15,
+        "block_scan": {"every": 0.25, "radius": 12, "random_ticks": 0.02},
+        "explosion": "dynamite",
+        "heal": {"particles": "charm_blood_heal", "sound": "heart_up", "number_color": [146, 232, 162]},
+        "flash": {"color": [255, 224, 160], "intensity": 0.9, "falloff": 1.4},
+        "beam": {"z": 9, "width": [16, 2], "fade": 24, "flow": 34, "alpha": 90,
+                 "colors": [[255, 214, 110, 90]], "core": [[255, 255, 255, 150], [255, 255, 255, 100]],
+                 "light": {"radius": 90, "color": [255, 255, 255], "intensity": 0.7, "falloff": 1.4}}
     },
     "save": {
         "folder": "save",

@@ -1,0 +1,16 @@
+{
+    "id": "wisp_glint",
+    "tags": ["charm"],
+    "count": 2,
+    "shape": "square",
+    "size": [1, 1.5],
+    "colors": [[255, 255, 255], [185, 242, 252], [110, 205, 235]],
+    "speed": [6, 22],
+    "angle": [0, 360],
+    "gravity": -10,
+    "drag": 1,
+    "life": [0.4, 0.9],
+    "shrink": true,
+    "fade": true,
+    "spread": 5
+}

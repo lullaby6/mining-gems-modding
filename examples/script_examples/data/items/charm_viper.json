@@ -1,0 +1,23 @@
+{
+    "id": "charm_viper",
+    "name": "items.charm_viper",
+    "description": "items.charm_viper.description",
+    "tags": ["charm", "rare"],
+    "category": "charm",
+    "rarity": "rare",
+    "image": "item/charm/pick.png",
+    "stack": 1,
+    "held_scale": 1.15,
+    "particle_color": [120, 200, 90],
+    "charm": {},
+    "script": "charm",
+    "sounds": {"pickup": "pickup_gem"},
+    "scripts": [
+        {"script": "venom", "chance": 0.4, "time": 5},
+        {
+            "on": {"trigger": "fall", "every": 0.1},
+            "if": {"condition": "key_down", "action": "sneak"},
+            "do": {"effect": "motion", "y": 3}
+        }
+    ]
+}

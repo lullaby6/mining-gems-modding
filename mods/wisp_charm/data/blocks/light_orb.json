@@ -1,0 +1,19 @@
+{
+    "id": "light_orb",
+    "name": "blocks.light_orb",
+    "tags": ["light"],
+    "image": "block/light_orb.png",
+    "solid": false,
+    "breakable": true,
+    "breaks_in_liquid": true,
+    "flip": "none",
+    "mine_time": 0.05,
+    "particle_color": [150, 230, 245],
+    "break_particles": ["wisp_glint"],
+    "mine_particles": "wisp_glint",
+    "mine_particle_interval": 0.07,
+    "light": {"radius": 95, "color": [150, 225, 245], "intensity": 0.75, "falloff": 1.4, "flicker": 0.06},
+    "flame": {"particles": "wisp_glint", "rate": 2.5, "at": [8, 8]},
+    "sounds": {"break": "pickup_gem"},
+    "script": null
+}

@@ -1,0 +1,16 @@
+{
+    "description": "Leaves an orb over its head where there's almost no light. The light of the orb itself keeps the next one away.",
+    "on": {"trigger": "tick", "every": 0.35},
+    "if": [
+        "alive",
+        {"condition": "dark", "at": "self", "light": 0.12},
+        {"condition": "block_at", "at": {"from": "self", "y": -1}, "block": "air"},
+        {"not": {"condition": "liquid_at", "at": {"from": "self", "y": -1}}}
+    ],
+    "do": [
+        {"effect": "set_block", "at": {"from": "self", "y": -1}, "block": "light_orb", "only": "air"},
+        {"effect": "ring", "at": {"from": "self", "y": -1}, "id": "wisp_glint", "radius": 0.5, "count": 8},
+        {"effect": "flash", "at": {"from": "self", "y": -1}, "radius": 5, "time": 0.4, "color": [150, 225, 245]},
+        {"effect": "sound", "at": "self", "id": "wisp_leave"}
+    ]
+}

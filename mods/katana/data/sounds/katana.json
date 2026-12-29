@@ -1,0 +1,4 @@
+{
+    "katana_swing": {"files": ["entities/player_swing_1.ogg", "entities/player_swing_2.ogg", "entities/player_swing_3.ogg"], "volume": 0.6, "pitch": 1.25, "max_instances": 2},
+    "katana_dash": {"files": ["entities/long_jump_1.ogg", "entities/long_jump_2.ogg"], "volume": 0.6, "pitch": 1.4, "max_instances": 2}
+}

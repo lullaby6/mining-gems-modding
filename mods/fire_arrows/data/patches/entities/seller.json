@@ -1,0 +1,11 @@
+{
+    "trade": {
+        "stock": {
+            "cave": {
+                "random": [
+                    {"weight": 3, "offers": [{"item": "fire_arrow", "count": 8, "price": [4, 6], "max": [1, 2]}]}
+                ]
+            }
+        }
+    }
+}

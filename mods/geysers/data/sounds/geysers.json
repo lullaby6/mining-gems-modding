@@ -1,0 +1,4 @@
+{
+    "geyser_rumble": {"files": ["blocks/rock_collapse_1.ogg", "blocks/rock_collapse_2.ogg", "blocks/rock_collapse_3.ogg"], "volume": 0.3, "range": 14, "pitch": 0.5, "max_instances": 2},
+    "geyser_burst": {"files": ["misc/sizzle_1.ogg", "misc/sizzle_2.ogg", "misc/sizzle_3.ogg"], "volume": 0.6, "range": 18, "pitch": 0.6, "max_instances": 3}
+}

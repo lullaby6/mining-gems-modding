@@ -1,0 +1,8 @@
+{
+    "items.storm_staff": "Storm Staff",
+    "items.storm_staff.description": "Its lightning finds the closest enemies.",
+    "items.charm_viper": "Viper Charm",
+    "items.charm_viper.description": "Your blows can poison. Sneak in the air to fall slowly.",
+    "script_examples.streak.title": "Ten in a row!",
+    "script_examples.streak.text": "Here's a coin."
+}

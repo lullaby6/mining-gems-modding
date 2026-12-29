@@ -1,0 +1,7 @@
+{
+    "name": "Fire Arrows",
+    "author": "lullaby6",
+    "version": "1.0.0",
+    "game_version": "*",
+    "description": "Arrows for the bow and the crossbow that set enemies on fire. If you carry some, they're shot before the usual ones."
+}

@@ -156,7 +156,14 @@
         "font_size": 12,
         "note_color": [176, 144, 114],
         "warn_color": [255, 156, 108],
+        "said_color": [146, 232, 162],
         "gap": 24
+    },
+    "reload": {
+        "min_width": 152,
+        "gap": 10,
+        "icon_size": 15,
+        "icon_color": [255, 214, 120]
     },
     "back": {
         "min_width": 152,

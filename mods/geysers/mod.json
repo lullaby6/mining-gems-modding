@@ -1,0 +1,7 @@
+{
+    "name": "Geysers",
+    "author": "lullaby6",
+    "version": "1.0.0",
+    "game_version": "*",
+    "description": "Geysers in the ground of the caves. When one rumbles, stand on top: its steam throws up players, enemies, items and arrows."
+}

@@ -1,0 +1,16 @@
+{
+    "id": "charm_wisp",
+    "name": "items.charm_wisp",
+    "description": "items.charm_wisp.description",
+    "tags": ["charm", "rare", "utility"],
+    "category": "charm",
+    "rarity": "rare",
+    "image": "item/charm/wisp.png",
+    "stack": 1,
+    "held_scale": 1.15,
+    "particle_color": [130, 215, 235],
+    "charm": {},
+    "sounds": {"pickup": "pickup_gem"},
+    "script": "charm",
+    "scripts": ["light_the_way"]
+}

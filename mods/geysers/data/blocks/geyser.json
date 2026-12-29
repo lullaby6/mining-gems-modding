@@ -1,0 +1,26 @@
+{
+    "id": "geyser",
+    "name": "blocks.geyser",
+    "tags": ["decoration", "hazard"],
+    "image": "block/geyser.png",
+    "flip": "none",
+    "solid": true,
+    "breakable": true,
+    "mine_time": 0.8,
+    "particle_color": [190, 172, 148],
+    "break_particles": ["debris", "break_dust"],
+    "mine_particles": "mining_chips",
+    "mine_particle_interval": 0.07,
+    "light": {"radius": 26, "color": [120, 220, 235], "intensity": 0.35, "falloff": 1.6},
+    "flame": {"particles": "geyser_wisp", "rate": 2, "at": [8, 0]},
+    "decoration": {
+        "spawn": "ground",
+        "rng_salt": 7341,
+        "per_1000": 90,
+        "front": 3,
+        "min_depth": 10,
+        "on": ["stone", "deepslate", "andesite", "granite", "diorite", "obsidian", "sandstone", "moss", "mycelium", "stalactite_block"]
+    },
+    "sounds": {"step": "step_stone", "mine": "mine_rock"},
+    "scripts": [{"script": "erupt", "height": 8}]
+}

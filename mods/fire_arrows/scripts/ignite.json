@@ -1,0 +1,12 @@
+{
+    "description": "Who it hits burns.",
+    "params": {"time": 5},
+    "on": "hit",
+    "if": {"condition": "alive", "who": "target"},
+    "do": [
+        {"effect": "apply", "to": "target", "id": "burning", "time": "$time"},
+        {"effect": "particles", "at": "target", "id": "burn"},
+        {"effect": "flash", "at": "target", "radius": 4, "time": 0.25, "color": [255, 160, 70]},
+        {"effect": "sound", "at": "target", "id": "fire_arrow_hit"}
+    ]
+}

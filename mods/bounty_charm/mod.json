@@ -1,0 +1,7 @@
+{
+    "name": "Bounty Charm",
+    "author": "lullaby6",
+    "version": "1.0.0",
+    "game_version": "*",
+    "description": "A charm that sometimes pays you a coin for an enemy."
+}

@@ -1,0 +1,3 @@
+{
+    "wisp_leave": {"files": ["items/heart_up_1.ogg"], "volume": 0.18, "pitch": 1.7, "cooldown": 0.2, "max_instances": 2}
+}
